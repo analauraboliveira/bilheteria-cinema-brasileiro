@@ -387,9 +387,9 @@ porque pergunta de banca não respeita a divisão de trabalho.
 - [~] P6 · `src/final/custo.py` — escrito e testado; falta rodar com dado real
 - [~] P7 · `src/final/ablacao.py` — escrito e testado; re-ajuste só nos meus dois
 - [ ] Gates 1–9 verdes
-- [~] §4.1 · desempenho dos modelos — esqueleto escrito, 9 lacunas
-- [~] §4.3 · efeito do pré-processamento — esqueleto escrito, 8 lacunas
-- [~] §4.4 · análise dos resultados — esqueleto escrito, 8 lacunas
+- [~] §4.1 · desempenho dos modelos — esqueleto escrito, 8 lacunas
+- [~] §4.3 · efeito do pré-processamento — esqueleto escrito, 7 lacunas
+- [~] §4.4 · análise dos resultados — esqueleto escrito, 7 lacunas
 - [x] Conceitos: kNN, MLP, pré-processamento — **fechada, sem lacuna**
 - [x] Notebook final, seções 3–4 — `notebooks/Final_secoes_3_4_Ana_Raquel.ipynb`
 - [ ] Gates 10–12 (coesão do texto)

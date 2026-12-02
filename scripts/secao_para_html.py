@@ -128,12 +128,21 @@ def lacuna_para_html(m):
     return saida + "</span>"
 
 
+# codigo vem antes de lacuna na alternancia, e a ordem e o ponto: a ficha de
+# cada secao cita o exemplo da convencao entre crases, e sem esta precedencia o
+# exemplo virava uma lacuna de verdade, cortando a frase que o explicava
+TOKENS = re.compile(r"(?P<cod>`[^`]+`)|(?P<lac>«falta:[^»]*»)")
+
+
 def linha(t):
-    """Uma linha de texto comum, com lacuna tratada antes do resto."""
+    """Uma linha de texto comum. Dentro de crase nada e interpretado."""
     partes, fim = [], 0
-    for m in LACUNA.finditer(t):
+    for m in TOKENS.finditer(t):
         partes.append(em_linha(escapar(t[fim:m.start()])))
-        partes.append(lacuna_para_html(m))
+        if m.group("cod"):
+            partes.append("<code>%s</code>" % escapar(m.group("cod")[1:-1]))
+        else:
+            partes.append(lacuna_para_html(LACUNA.match(m.group("lac"))))
         fim = m.end()
     partes.append(em_linha(escapar(t[fim:])))
     return "".join(partes)
