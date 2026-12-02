@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conceitos do Projeto Final</title>
+<style>
+:root{
+  --bg:#fbfaf8; --surface:#ffffff; --surface-2:#f4f2ee;
+  --ink:#1c1b19; --ink-2:#55514b; --ink-3:#86807a;
+  --line:#e4e0da; --accent:#2b6cb0; --accent-2:#c05621;
+  --ok:#2f6f4f; --warn:#9a3412;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16151a; --surface:#1e1d23; --surface-2:#26242c;
+    --ink:#eceaf2; --ink-2:#b4afbd; --ink-3:#827d8c;
+    --line:#332f3b; --accent:#7aa7e0; --accent-2:#e8a06a;
+    --ok:#74c49b; --warn:#f0a080;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16151a; --surface:#1e1d23; --surface-2:#26242c;
+  --ink:#eceaf2; --ink-2:#b4afbd; --ink-3:#827d8c;
+  --line:#332f3b; --accent:#7aa7e0; --accent-2:#e8a06a;
+  --ok:#74c49b; --warn:#f0a080;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 96px}
+header.hero{padding:56px 0 28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--ink-2);margin:0;font-size:17px}
+.kicker{font:600 12px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);
+  border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:34px;
+  display:flex;gap:6px;flex-wrap:wrap;
+  font:500 13px/1 ui-sans-serif,system-ui,sans-serif}
+nav.toc a{color:var(--ink-2);text-decoration:none;padding:6px 9px;border-radius:6px}
+nav.toc a:hover{background:var(--surface-2);color:var(--ink)}
+section{margin:0 0 52px;scroll-margin-top:68px}
+h2{font-size:25px;line-height:1.2;margin:0 0 6px;letter-spacing:-.015em}
+h2 .n{color:var(--ink-3);font-size:17px;margin-right:10px;font-variant-numeric:tabular-nums}
+h3{font-size:18px;margin:26px 0 6px;letter-spacing:-.01em}
+h4{font:600 14px/1.4 ui-sans-serif,system-ui,sans-serif;margin:18px 0 4px;color:var(--ink)}
+p{margin:0 0 12px}
+.lede{color:var(--ink-2);font-size:17px;margin-bottom:20px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 6px}
+code,.mono{font-family:var(--mono);font-size:.875em;background:var(--surface-2);
+  padding:.12em .36em;border-radius:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:18px 20px;margin:0 0 16px}
+.card h4:first-child{margin-top:0}
+.flag{border-left:3px solid var(--accent-2);background:var(--surface-2);
+  border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 16px}
+.flag.err{border-left-color:var(--warn)}
+.flag.key{border-left-color:var(--accent)}
+.flag .tag{font:700 11px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent-2);display:block;margin-bottom:7px}
+.flag.err .tag{color:var(--warn)} .flag.key .tag{color:var(--accent)}
+.flag p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:0 0 16px;
+  font:14px/1.5 ui-sans-serif,system-ui,sans-serif}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-2);font-size:12.5px;letter-spacing:.03em;
+  text-transform:uppercase;border-bottom-width:1.5px}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroller{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
+.scroller table{margin:0;min-width:430px}
+details{border:1px solid var(--line);border-radius:9px;background:var(--surface);
+  padding:0;margin:0 0 9px;overflow:hidden}
+summary{cursor:pointer;padding:13px 17px;font:600 15px/1.4 ui-sans-serif,system-ui,sans-serif;
+  list-style:none;display:flex;gap:10px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"?";flex:0 0 auto;width:19px;height:19px;border-radius:50%;
+  background:var(--accent);color:var(--bg);font-size:11.5px;line-height:19px;
+  text-align:center;font-weight:700;margin-top:2px}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .body{padding:14px 17px 4px}
+details .body p:last-child{margin-bottom:12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:0 0 16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+.stat .v{font:700 27px/1.1 ui-sans-serif,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:-.02em}
+.stat .l{font:13px/1.45 ui-sans-serif,system-ui,sans-serif;color:var(--ink-2);margin-top:5px}
+.pill{display:inline-block;font:600 11.5px/1 ui-sans-serif,system-ui,sans-serif;
+  padding:4px 8px;border-radius:5px;background:var(--surface-2);color:var(--ink-2);
+  margin:0 5px 5px 0;letter-spacing:.02em}
+.pill.mine{background:var(--accent);color:var(--bg)}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+footer{color:var(--ink-3);font:13px/1.6 ui-sans-serif,system-ui,sans-serif;
+  border-top:1px solid var(--line);padding-top:18px}
+.formula{font-family:var(--mono);font-size:14px;background:var(--surface-2);
+  padding:11px 14px;border-radius:7px;margin:0 0 13px;overflow-x:auto;white-space:nowrap}
+@media (max-width:560px){
+  nav.toc{font-size:12px} nav.toc a{padding:5px 7px}
+  body{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">CIN0144 · Projeto Final · Grupo 11</p>
+  <h1>Conceitos do projeto, do começo ao fim</h1>
+  <p class="sub">Folha de estudo para a apresentação (10 min) e para os 5 min de perguntas.
+  Cobre o projeto inteiro — não só a Pessoa 2 — porque pergunta de banca não respeita a
+  divisão de trabalho. <strong>O que é meu está marcado.</strong></p>
+</header>
+
+<nav class="toc">
+  <a href="#projeto">O projeto</a>
+  <a href="#knn">kNN</a>
+  <a href="#mlp">MLP</a>
+  <a href="#pre">Pré-processamento</a>
+  <a href="#outros">Os outros 6 modelos</a>
+  <a href="#protocolo">Protocolo</a>
+  <a href="#metricas">Métricas</a>
+  <a href="#estat">Comparação estatística</a>
+  <a href="#numeros">Números de cor</a>
+  <a href="#banca">Banca</a>
+</nav>
+
+<!-- ───────────────────────────── 1 ───────────────────────────── -->
+<section id="projeto">
+<h2><span class="n">1</span>O projeto em um minuto</h2>
+<p class="lede">Prever se um filme brasileiro será sucesso de público usando
+<strong>só o que se sabe antes da estreia</strong> — e medir quanto custa fazer isso
+honestamente.</p>
+
+<div class="grid">
+  <div class="stat"><div class="v">2.590</div><div class="l">filmes com rótulo (ANCINE, 1995–2024)</div></div>
+  <div class="stat"><div class="v">18</div><div class="l">atributos: 12 numéricos, 4 nominais, 2 ordinais</div></div>
+  <div class="stat"><div class="v">25,3%</div><div class="l">são sucesso — base desbalanceada</div></div>
+  <div class="stat"><div class="v">8</div><div class="l">modelos comparados em 10 folds</div></div>
+</div>
+
+<h3>O alvo, e por que ele é essa coisa estranha</h3>
+<p>Sucesso = público <strong>acima do percentil 75 dos filmes do ano anterior</strong>.
+Três decisões embutidas aí, e cada uma é uma pergunta provável:</p>
+<ul>
+  <li><strong>Por que o ano anterior?</strong> Porque o limiar precisa ser conhecido
+  <em>antes</em> da estreia. Usar o percentil do próprio ano é vazamento: eu não sei em
+  janeiro como será a bilheteria de dezembro.</li>
+  <li><strong>Por que P75 e não a mediana?</strong> A auditoria do alvo achou duas
+  populações de público (um grupo comercial e uma cauda longa), e o P75 cai na fronteira
+  entre elas. A mediana global embute a época: dava 86% de sucesso nos anos 1990 contra
+  26% nos 2020 — o modelo aprenderia a década, não o filme.</li>
+  <li><strong>Por que não prever o público em si (regressão)?</strong> Poderíamos; mas a
+  decisão de negócio é binária (vale distribuir ou não), e o público é lei de potência,
+  o que quebra a suposição de erro homogêneo da regressão linear.</li>
+</ul>
+
+<div class="flag err">
+  <span class="tag">Os três atalhos proibidos</span>
+  <p>São nossa defesa contra vazamento, e cada um foi <strong>medido</strong>:</p>
+  <ul style="margin-bottom:0">
+    <li><code>renda</code> → é público × preço do ingresso. ρ = 0,99, AUC vai a 0,993. É trapaça.</li>
+    <li><code>max_salas</code> → é o máximo atingido <em>durante</em> a carreira, não na estreia. +0,108 de AUC.</li>
+    <li><code>sucesso_global</code> sem ressalva → embute o ano. −0,062 ao trocar.</li>
+  </ul>
+</div>
+
+<h3>Por que a Regressão Linear não entra</h3>
+<p>O enunciado a lista só para <em>regressão</em>. Nosso problema é de classificação
+binária; aplicá-la ao rótulo 0/1 produz predições fora de [0, 1] e supõe erro gaussiano
+homocedástico que não existe num alvo binário. A Regressão <strong>Logística</strong> é
+a resposta correta para essa coluna, e ela entra.</p>
+</section>
+
+<!-- ───────────────────────────── 2 ───────────────────────────── -->
+<section id="knn">
+<h2><span class="n">2</span>kNN <span class="pill mine">minha parte</span></h2>
+<p class="lede">O algoritmo que não treina: guarda a base e decide na hora da pergunta.</p>
+
+<h3>A ideia</h3>
+<p>Para classificar um filme novo, encontre os <em>k</em> filmes mais parecidos da base e
+devolva a classe majoritária entre eles.</p>
+
+<h3>O que o torna diferente de todos os outros</h3>
+<ul>
+  <li><strong>Preguiçoso (<em>lazy</em>).</strong> Não existe fase de treino: o custo todo
+  está na predição. É o oposto do MLP, que treina caro e prediz barato.</li>
+  <li><strong>Não paramétrico.</strong> Não supõe forma nenhuma para a fronteira; ela sai
+  do formato dos dados.</li>
+  <li><strong>Baseado em instância.</strong> Não há modelo para interpretar — não há peso,
+  nem coeficiente, nem regra. Isso é exatamente o que ele perde para a árvore e a logística.</li>
+</ul>
+
+<h3>Os hiperparâmetros, e por que essas faixas</h3>
+<div class="scroller">
+<table>
+<thead><tr><th>parâmetro</th><th>faixa</th><th>justificativa</th></tr></thead>
+<tbody>
+<tr><td><code>n_neighbors</code></td><td class="num">ímpares, 1–51</td>
+<td><strong>Ímpar</strong> evita empate na votação binária. <strong>51 ≈ √2.331</strong>
+(tamanho do treino de cada fold), o limite superior usual. k pequeno = baixo viés, alta
+variância (decora ruído); k grande = alto viés, baixa variância (apaga a classe minoritária).</td></tr>
+<tr><td><code>weights</code></td><td>uniform, distance</td>
+<td>Com 25,3% de positivos, uma vizinhança de 7 pode ter 5 fracassos só por prevalência.
+O peso 1/d deixa o vizinho realmente próximo valer mais que o longínquo.</td></tr>
+<tr><td><code>metric</code></td><td>manhattan, euclidean</td>
+<td>Em dimensão alta a L1 degrada menos que a L2 (Aggarwal, 2001). Com one-hot chegam ~76
+colunas ao classificador; com encoding pelo alvo, ~18.</td></tr>
+</tbody></table>
+</div>
+
+<div class="flag err">
+  <span class="tag">Erro clássico nº 1 — usar kNN sem normalizar</span>
+  <p>A distância soma as colunas na unidade em que elas estão. Aqui,
+  <code>filmes_distribuidora_antes</code> vai de 0 a 179 e <code>coproducao</code> vai de
+  0 a 1. Sem escala, a primeira decide a distância sozinha e a segunda vira arredondamento.
+  <strong>Foi o que medimos:</strong> normalizar deu 68 vitórias, 40 empates e
+  <strong>zero derrotas</strong> em 108 comparações pareadas.</p>
+</div>
+
+<div class="flag err">
+  <span class="tag">Erro clássico nº 2 — normalizar antes de dividir os folds</span>
+  <p>Se o <code>StandardScaler</code> vê a base inteira, a média e o desvio do fold de
+  teste entraram no ajuste. É vazamento, e ele <em>melhora</em> o resultado — por isso
+  passa despercebido. A defesa é estrutural: o scaler é um passo do
+  <code>Pipeline</code>, e o <code>Pipeline</code> é o que vai para o
+  <code>cross_val_score</code>. Nunca <code>fit_transform</code> na base inteira.</p>
+</div>
+
+<div class="flag err">
+  <span class="tag">Erro clássico nº 3 — a maldição da dimensionalidade</span>
+  <p>Quando as colunas crescem, as distâncias entre todos os pontos convergem: o vizinho
+  mais próximo e o mais distante ficam quase igualmente longe, e "vizinhança" perde
+  sentido. É por isso que o one-hot em <code>distribuidora</code> (455 categorias, 278
+  delas com um único filme) é perigoso para este modelo, e por que o encoding pelo alvo —
+  18 colunas em vez de 76 — ganhou consistentemente.</p>
+</div>
+
+<h3>Custo</h3>
+<p>Treino O(1); predição O(n·d) por consulta com busca exaustiva. Estruturas de índice
+(<em>kd-tree</em>, <em>ball-tree</em>) reduzem isso em dimensão baixa, mas degradam para
+exaustivo em dimensão alta — mais um efeito da maldição.</p>
+</section>
+
+<!-- ───────────────────────────── 3 ───────────────────────────── -->
+<section id="mlp">
+<h2><span class="n">3</span>MLP <span class="pill mine">minha parte</span></h2>
+<p class="lede">Perceptron multicamadas: camadas de neurônios, cada um uma soma ponderada
+seguida de uma não linearidade.</p>
+
+<h3>O mecanismo, em três frases</h3>
+<ol>
+  <li><strong>Propagação direta.</strong> Cada neurônio calcula
+  <span class="mono">σ(w·x + b)</span>. Sem o σ (ReLU, aqui), empilhar camadas seria o
+  mesmo que uma só — a composição de funções lineares é linear. <strong>A não
+  linearidade é a razão de existir da camada escondida.</strong></li>
+  <li><strong>Erro.</strong> Compara a saída com o rótulo por entropia cruzada.</li>
+  <li><strong>Retropropagação.</strong> Regra da cadeia para achar a derivada do erro em
+  relação a cada peso, e um passo de descida do gradiente (adam) para corrigi-los.</li>
+</ol>
+
+<h3>Os hiperparâmetros</h3>
+<div class="scroller">
+<table>
+<thead><tr><th>parâmetro</th><th>faixa</th><th>justificativa</th></tr></thead>
+<tbody>
+<tr><td><code>hidden_layer_sizes</code></td><td>(32), (64), (128), (64,32), (128,64)</td>
+<td>Uma camada basta para fronteira não linear nesta dimensão (teorema da aproximação
+universal). Duas entram só para medir se profundidade paga com 2.331 filmes de treino.</td></tr>
+<tr><td><code>alpha</code></td><td class="num">log, 1e-5 a 1e-1</td>
+<td>Penalidade L2 sobre os pesos. É o <em>principal</em> controle de sobreajuste quando a
+rede tem mais parâmetros do que a base tem linhas.</td></tr>
+<tr><td><code>learning_rate_init</code></td><td class="num">1e-3, 1e-2</td>
+<td>adam é robusto a isso, mas o passo muda onde o <code>early_stopping</code> corta.</td></tr>
+<tr><td><code>early_stopping</code></td><td>True</td>
+<td>Separa 10% do treino como validação interna e para quando ela deixa de melhorar.
+Sem isso, o custo da busca aninhada explode.</td></tr>
+</tbody></table>
+</div>
+
+<div class="flag key">
+  <span class="tag">Por que o MLP exige escala — e a árvore não</span>
+  <p>O gradiente é sensível à magnitude da entrada: uma coluna de 0 a 179 ao lado de uma
+  de 0 a 1 produz derivadas de ordens diferentes, e a descida ziguezagueia ou não
+  converge. <strong>Padronizar não é opção no MLP, é requisito</strong> — e é por isso
+  que, na nossa ablação, esperamos ver o mesmo efeito de escala no kNN e no MLP, e
+  nenhum efeito nas árvores, que decidem por limiar <code>coluna &lt; t</code> e são
+  invariantes a transformações monótonas.</p>
+</div>
+
+<h3>O que dizer se não convergir</h3>
+<p>Não silenciar o aviso. MLP que bate <code>max_iter</code> sem convergir é
+<strong>resultado</strong>, e entra na discussão de custo: um modelo que precisa de mais
+orçamento de computação para empatar com o Naive Bayes já perdeu na prática.</p>
+</section>
+
+<!-- ───────────────────────────── 4 ───────────────────────────── -->
+<section id="pre">
+<h2><span class="n">4</span>Pré-processamento <span class="pill mine">minha parte</span></h2>
+<p class="lede">Cinco etapas, numa ordem que é decisão e não detalhe:</p>
+<div class="formula">ausentes → encoding → normalização → redução → balanceamento → modelo</div>
+
+<h4>Por que essa ordem</h4>
+<ul>
+  <li><strong>Ausentes antes do encoding</strong> — o encoder não aceita NaN, e a
+  categoria "ausente" precisa existir antes de virar coluna.</li>
+  <li><strong>Normalização depois do encoding</strong> — o kNN mede distância na matriz
+  inteira, dummies incluídas; é <em>essa</em> matriz que precisa estar em escala.</li>
+  <li><strong>Redução antes do balanceamento</strong> — PCA e seleção são ajustados só
+  com filmes reais, nunca com pontos sintéticos do SMOTE.</li>
+  <li><strong>Balanceamento por último</strong> — o SMOTE interpola no mesmo espaço em
+  que o modelo vai medir distância.</li>
+</ul>
+
+<h3>4.1 · Valores ausentes</h3>
+<p>Três mecanismos, e eles mudam o que é lícito fazer: <strong>MCAR</strong> (falta ao
+acaso), <strong>MAR</strong> (a falta depende de outra coluna observada) e
+<strong>MNAR</strong> (a falta depende do próprio valor que falta).</p>
+<p>Na nossa base a ausência é <strong>estrutural</strong>: <code>hist_diretor</code> falta
+quando o diretor não tem filme anterior. Não é dado perdido, é dado inexistente.</p>
+<p>Opções testadas: <em>mediana + moda</em> e <em>mediana + indicadora de ausência</em>.
+A indicadora não acrescentou nada — 0 vitórias e 4 derrotas em 72 — porque a falta
+coincide com <code>filmes_diretor_antes = 0</code>, que o modelo já usa. As sete colunas
+novas custam dimensão sem informar.</p>
+
+<h3>4.2 · Encoding</h3>
+<table>
+<thead><tr><th>técnica</th><th>o que faz</th><th>risco</th></tr></thead>
+<tbody>
+<tr><td><strong>One-hot</strong></td><td>uma coluna binária por categoria</td>
+<td>explode a dimensão: <code>distribuidora</code> tem 455 categorias</td></tr>
+<tr><td><strong>Ordinal</strong></td><td>um inteiro por categoria, na ordem natural</td>
+<td>só para ordinais de verdade (porte, experiência) — inventa ordem se aplicado a nominal</td></tr>
+<tr><td><strong>Pelo alvo</strong></td><td>a categoria vira a taxa de sucesso dela</td>
+<td><strong>vazamento</strong>, se ajustado fora do fold</td></tr>
+</tbody></table>
+<div class="flag key">
+  <span class="tag">Como fechamos o vazamento do target encoding</span>
+  <p><code>TargetEncoder(cv=5, shuffle=True)</code> — ele usa validação cruzada
+  <em>interna</em>, de modo que nenhum filme de treino é codificado com o próprio rótulo.
+  E o encoder inteiro vive dentro do <code>Pipeline</code>, nunca aplicado antes dos
+  folds. Resultado: 13 vitórias, 59 empates, <strong>0 derrotas</strong> em 72 contextos —
+  ganho pequeno (+0,007) mas sistemático, e o mecanismo é dimensional.</p>
+</div>
+
+<h3>4.3 · Normalização</h3>
+<table>
+<thead><tr><th>técnica</th><th>fórmula</th><th>quando</th></tr></thead>
+<tbody>
+<tr><td><strong>Padronização</strong> (z-score)</td><td class="mono">(x − μ) / σ</td>
+<td>padrão; não limita a faixa, tolera cauda</td></tr>
+<tr><td><strong>Min-max</strong></td><td class="mono">(x − min) / (max − min)</td>
+<td>precisa de faixa [0,1]; <strong>frágil a valor novo acima do máximo do treino</strong></td></tr>
+<tr><td><strong>Robusta</strong></td><td class="mono">(x − mediana) / IQR</td>
+<td>quando há outliers — e público é lei de potência</td></tr>
+</tbody></table>
+<p><strong>As três empatam entre si</strong> (diferença máxima de 0,004). O que importa é
+<em>normalizar</em>, não qual escala. Mas na validação temporal elas se separam: o min-max
+depende do máximo do treino, que o futuro ultrapassa, e cai mais.</p>
+
+<h3>4.4 · Redução e seleção — não são a mesma coisa</h3>
+<ul>
+  <li><strong>Seleção</strong> (SelectKBest por informação mútua) <em>escolhe</em> colunas
+  originais. O resultado continua interpretável.</li>
+  <li><strong>Redução</strong> (PCA) <em>cria</em> colunas novas, combinações lineares que
+  maximizam variância. Perde-se o nome da coluna.</li>
+</ul>
+<div class="flag">
+  <span class="tag">O achado mais didático do trabalho</span>
+  <p><strong>PCA sem normalizar antes é um desastre.</strong> O PCA maximiza variância, e
+  variância tem unidade: sem escala, a variância é quase toda da contagem de filmes da
+  distribuidora e do ano. Dois componentes bastam para 95%, e o kNN recebe um espaço que
+  só sabe o porte da distribuidora e o ano. <strong>Custa 0,065 de AUC.</strong>
+  Com escala antes, a perda cai para 0,002.</p>
+  <p>Repare que isso é uma <strong>interação</strong> no sentido do enunciado: uma técnica
+  cujo efeito depende da presença de outra.</p>
+</div>
+<p>A seleção por informação mútua não tem esse problema — associação com o alvo não depende
+da unidade da coluna. Ela empata com a matriz completa em 43 de 48 contextos, decidindo
+com dez colunas em vez de ~50.</p>
+
+<h3>4.5 · Balanceamento</h3>
+<ul>
+  <li><strong>Subamostragem</strong> — joga fora fracassos até empatar. Barato; perde dado.</li>
+  <li><strong>SMOTE</strong> — cria positivos sintéticos interpolando entre vizinhos da
+  classe minoritária. Em espaço com dummies, interpolar produz pontos que não existem
+  (meia coproduçāo).</li>
+</ul>
+<div class="flag key">
+  <span class="tag">O balanceamento não melhora a AUC — e isso não é falha dele</span>
+  <p>A AUC é invariante à prevalência: ela mede ordenação, e reamostrar não reordena.
+  O que o balanceamento faz é <strong>mover o ponto de corte</strong>: +0,19 de revocação
+  por −0,15 de precisão, em todos os contextos. Isso é uma <strong>decisão de negócio</strong>,
+  não um ganho: depende se custa mais perder um sucesso ou apostar num fracasso.</p>
+  <p>Corolário: <strong>reamostragem só no treino.</strong> Reamostrar o fold de teste
+  destrói a prevalência real e invalida precisão, revocação e F1. O
+  <code>imblearn.Pipeline</code> garante isso — o sampler só age no <code>fit</code>.</p>
+</div>
+</section>
+
+<!-- ───────────────────────────── 5 ───────────────────────────── -->
+<section id="outros">
+<h2><span class="n">5</span>Os outros seis modelos</h2>
+<p class="lede">Pessoa 1 fez Logística e Naive Bayes; Pessoa 3 fez Árvore, Floresta,
+Bagging e Boosting. Preciso saber explicar todos.</p>
+
+<div class="card">
+<h4>Árvore de Decisão <span class="pill">Pessoa 3</span></h4>
+<p>Divide o espaço por perguntas do tipo <code>coluna &lt; t</code>, escolhendo a cada nó
+o corte que mais reduz a impureza (Gini ou entropia). Interpretável de graça.
+<strong>Invariante a escala monótona</strong> — por isso nenhum modelo de árvore usa
+normalização. Sem poda, decora: a profundidade e <code>min_samples_leaf</code> são o
+controle de viés–variância.</p>
+</div>
+
+<div class="card">
+<h4>Naive Bayes <span class="pill">Pessoa 1</span></h4>
+<p>Teorema de Bayes mais a suposição "ingênua" de que os atributos são independentes dado
+o rótulo. A suposição é falsa aqui (contagens de filmes são correlacionadas), mas ele
+costuma classificar bem mesmo assim: a ordem das probabilidades sobrevive, mesmo quando
+os valores não. Barato, rápido, e é o piso de comparação honesto.</p>
+</div>
+
+<div class="card">
+<h4>Regressão Logística <span class="pill">Pessoa 1</span></h4>
+<p>Ajusta <span class="mono">P(y=1) = σ(w·x + b)</span>. Fronteira linear, mas
+<strong>coeficientes interpretáveis</strong>: cada w é o efeito em log-chance.
+É o contraponto interpretável ao MLP — mesma família (soma ponderada + sigmoide), sem
+camada escondida. Penalidade L1 zera coeficientes (faz seleção); L2 encolhe.</p>
+</div>
+
+<div class="card">
+<h4>Bagging, Random Forest e Boosting <span class="pill">Pessoa 3</span></h4>
+<p><strong>Bagging</strong>: treina N árvores em amostras bootstrap e tira média — ataca a
+<em>variância</em>. <strong>Random Forest</strong>: bagging + sorteio de atributos em cada
+nó, o que descorrelaciona as árvores e faz a média render mais.
+<strong>Boosting</strong>: árvores <em>em sequência</em>, cada uma corrigindo o erro da
+anterior — ataca o <em>viés</em>. Daí a assimetria: bagging usa árvores profundas
+(baixo viés, alta variância) e boosting usa árvores rasas (alto viés, baixa variância).</p>
+</div>
+</section>
+
+<!-- ───────────────────────────── 6 ───────────────────────────── -->
+<section id="protocolo">
+<h2><span class="n">6</span>Protocolo experimental</h2>
+
+<h3>Validação cruzada 10-fold estratificada</h3>
+<p>A base é dividida em 10 partes; cada uma é teste uma vez, treino nove vezes.
+<strong>Estratificada</strong> = cada fold preserva os 25,3% de positivos; sem isso, um
+fold poderia sair com 18% e outro com 32%, e a variação entre folds mediria o sorteio em
+vez do modelo. Semente 42, fixa, e os <em>mesmos</em> índices para todos os oito modelos —
+é isso que permite comparar par a par.</p>
+
+<h3>Validação cruzada aninhada</h3>
+<div class="formula">para cada um dos 10 folds externos:  busca de hiperparâmetro em 5 folds internos do treino  →  mede uma vez no fold externo</div>
+<div class="flag key">
+  <span class="tag">Por que aninhada, e não só GridSearchCV</span>
+  <p>Se eu escolher o hiperparâmetro olhando o mesmo fold em que depois reporto o
+  resultado, o número reportado é <strong>otimista</strong>: ele inclui a sorte de ter
+  escolhido o k que ia bem ali. A validação aninhada separa <em>escolher</em> de
+  <em>medir</em>. O preço é que não existe "o" k final — existe um k por fold, e a tabela
+  de hiperparâmetros reporta os dez.</p>
+</div>
+
+<h3>Vazamento de dados — a checklist</h3>
+<ul>
+  <li>Toda transformação <strong>ajustada</strong> (imputador, encoder, scaler, PCA,
+  seletor) vive dentro do <code>Pipeline</code>, nunca aplicada à base inteira.</li>
+  <li>Reamostragem <strong>só no treino</strong>.</li>
+  <li>Nenhum atributo que só se conhece depois da estreia (os três atalhos proibidos).</li>
+  <li>O histórico de sucesso só olha anos <strong>estritamente anteriores</strong> — e isso
+  tem um teste automático: multiplicamos por mil o público de um ano e verificamos que
+  nenhum histórico daquele ano ou anterior muda.</li>
+</ul>
+
+<h3>Partição temporal — nossa checagem de robustez</h3>
+<p>Treino até 2017, teste de 2018 em diante. <strong>O 10-fold aleatório é otimista</strong>
+neste problema, porque embaralha os anos: o modelo treina com 2020 e testa em 2005.
+Mediu-se +0,087 de otimismo. É por isso que a partição temporal entra como robustez — e é
+o resultado que mais qualifica qualquer conclusão nossa.</p>
+</section>
+
+<!-- ───────────────────────────── 7 ───────────────────────────── -->
+<section id="metricas">
+<h2><span class="n">7</span>Métricas</h2>
+
+<div class="flag">
+  <span class="tag">Por que a acurácia sozinha engana aqui</span>
+  <p>Só 25,3% dos filmes são sucesso. Um modelo que chuta <em>sempre fracasso</em> acerta
+  <strong>74,7%</strong> sem ter aprendido nada. Qualquer acurácia abaixo disso é pior que
+  o chute constante — e qualquer acurácia perto disso pode não significar nada.</p>
+</div>
+
+<h3>A matriz de confusão é a origem de tudo</h3>
+<div class="scroller">
+<table>
+<thead><tr><th></th><th>previu sucesso</th><th>previu fracasso</th></tr></thead>
+<tbody>
+<tr><th>foi sucesso</th><td>VP · acertou o que importa</td><td>FN · <strong>perdeu um sucesso</strong></td></tr>
+<tr><th>foi fracasso</th><td>FP · <strong>apostou num fracasso</strong></td><td>VN</td></tr>
+</tbody></table>
+</div>
+<p>A <strong>matriz média</strong> pedida pelo enunciado é a soma sobre os 10 folds — e,
+como cada filme é teste exatamente uma vez, as quatro células têm que somar 2.590. Esse é
+um teste automático, não uma conferência visual.</p>
+
+<div class="scroller">
+<table>
+<thead><tr><th>métrica</th><th>fórmula</th><th>a pergunta que responde</th></tr></thead>
+<tbody>
+<tr><td>Acurácia</td><td class="mono">(VP+VN)/total</td><td>quanto acertei no geral? (engana em base desbalanceada)</td></tr>
+<tr><td>Precisão</td><td class="mono">VP/(VP+FP)</td><td>dos que chamei de sucesso, quantos eram?</td></tr>
+<tr><td>Revocação</td><td class="mono">VP/(VP+FN)</td><td>dos sucessos que existiam, quantos achei?</td></tr>
+<tr><td>F1</td><td class="mono">2·P·R/(P+R)</td><td>média harmônica — pune o desequilíbrio entre as duas</td></tr>
+<tr><td>AUC</td><td>área sob a ROC</td><td>se eu sortear um sucesso e um fracasso, qual a chance de o modelo ordenar o sucesso acima?</td></tr>
+<tr><td>Precisão média</td><td>área sob a curva P–R</td><td>como a AUC, mas sensível à prevalência</td></tr>
+</tbody></table>
+</div>
+
+<h3>Curva ROC e AUC</h3>
+<p>O modelo devolve uma <em>probabilidade</em>, não uma classe. A ROC varre todos os
+pontos de corte possíveis e plota revocação (eixo y) contra taxa de falso positivo (eixo x).
+<strong>AUC = 0,5 é o acaso; 1,0 é perfeito.</strong></p>
+<p><strong>Por que a AUC é a nossa métrica principal:</strong> ela não depende do ponto de
+corte — e o ponto de corte é justamente a decisão de negócio que nós não temos autoridade
+para tomar. F1, precisão e revocação olham a decisão já tomada. AUC olha a ordenação.</p>
+</section>
+
+<!-- ───────────────────────────── 8 ───────────────────────────── -->
+<section id="estat">
+<h2><span class="n">8</span>Comparação estatística <span class="pill mine">minha parte</span></h2>
+
+<h3>A regra de empate do enunciado</h3>
+<div class="formula">empatam se |média_A − média_B| &lt; max(desvio_A, desvio_B)</div>
+<p>Ou seja: <strong>diferença menor que a variabilidade entre folds não sustenta
+conclusão</strong>. É o critério forte do trabalho, e é ele que impede a gente de celebrar
+um terceiro decimal.</p>
+
+<h3>Friedman + Nemenyi</h3>
+<ul>
+  <li><strong>Friedman</strong> é a versão não paramétrica da ANOVA de medidas repetidas:
+  trata cada fold como um <em>bloco</em>, ranqueia os 8 modelos dentro de cada bloco e
+  testa se os ranques médios diferem. Não supõe normalidade — e AUC em 10 folds não é
+  normal.</li>
+  <li>Se ele rejeita, o <strong>pós-teste de Nemenyi</strong> diz <em>quais pares</em>
+  diferem, corrigindo para as 28 comparações. O padrão é o diagrama de distância crítica
+  (Demšar, 2006).</li>
+</ul>
+<div class="flag">
+  <span class="tag">A ressalva honesta</span>
+  <p>Os 10 folds compartilham ~90% do treino entre si: não são blocos independentes, como o
+  teste assume. Nessas condições ele é conhecidamente <strong>otimista</strong>
+  (Dietterich, 1998). Por isso reporto o p como <em>indicativo</em> e mantenho a regra de
+  empate como critério forte. Saber o que o teste assume vale mais do que citá-lo.</p>
+</div>
+
+<h3>Estudo de ablação — a pergunta central da minha parte</h3>
+<p>Quatro fatores binários (escala sim/não, encoding one-hot/alvo, seleção sim/não,
+balanceamento sim/não) = 16 células, aplicadas aos <strong>8 modelos</strong>.
+Fatorial completo, e não um fator de cada vez, porque a E2 <em>já provou</em> que há
+interação (PCA × normalização).</p>
+<div class="flag err">
+  <span class="tag">O limite que eu declaro por escrito</span>
+  <p>Os hiperparâmetros foram ajustados <em>sob um pré-processamento</em>. O k ótimo com
+  padronização não é o k ótimo sem. Rodar a ablação com o k congelado mede "este pipeline
+  com este k", não "o efeito da escala" — e <strong>superestima</strong> o efeito.
+  Mitigação: re-ajustar dentro das células do kNN e do MLP, onde o viés é maior; nos
+  demais, declarar a limitação. <em>Limitação declarada não tira nota; limitação escondida
+  tira.</em></p>
+</div>
+</section>
+
+<!-- ───────────────────────────── 9 ───────────────────────────── -->
+<section id="numeros">
+<h2><span class="n">9</span>Os números que eu sei de cor</h2>
+<p class="lede">Todos da Entrega 2 (kNN fixo, k = 7, 144 combinações, 5 folds). Os da
+entrega final só existem depois do Marco 2.</p>
+<div class="scroller">
+<table>
+<thead><tr><th>número</th><th>o que é</th></tr></thead>
+<tbody>
+<tr><td class="num"><strong>0,122</strong></td><td>quanto o pré-processamento move a AUC <em>com o modelo fixo</em> — de 0,731 a 0,853. O número que abre minha apresentação.</td></tr>
+<tr><td class="num"><strong>68 / 40 / 0</strong></td><td>vitórias, empates e derrotas da normalização em 108 comparações pareadas. Nunca perdeu.</td></tr>
+<tr><td class="num"><strong>−0,065</strong></td><td>o que o PCA custa quando aplicado sem escala antes.</td></tr>
+<tr><td class="num"><strong>+0,19 / −0,15</strong></td><td>revocação ganha, precisão perde, com balanceamento. AUC não muda.</td></tr>
+<tr><td class="num"><strong>0,827 → 0,588</strong></td><td>o baseline na validação temporal. Quase o acaso. Com padronização, fica acima de 0,79.</td></tr>
+<tr><td class="num"><strong>104 de 143</strong></td><td>combinações que <em>empatam</em> com a referência pela regra do enunciado. A maior parte das escolhas não importa; umas poucas decidem tudo.</td></tr>
+<tr><td class="num"><strong>74,7%</strong></td><td>acurácia do chute constante "sempre fracasso".</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<!-- ───────────────────────────── 10 ───────────────────────────── -->
+<section id="banca">
+<h2><span class="n">10</span>Banco de perguntas da banca</h2>
+<p class="lede">Resposta curta primeiro, justificativa depois. Clique para abrir.</p>
+
+<details><summary>Por que vocês não usaram a receita de bilheteria, que é o dado mais óbvio?</summary>
+<div class="body"><p>Porque é vazamento: receita é público × preço do ingresso, correlação
+de Spearman 0,99 com o alvo. Com ela a AUC vai a 0,993 — e o modelo não previu nada, ele
+leu a resposta. Medimos e registramos como atalho proibido.</p></div></details>
+
+<details><summary>Por que AUC como métrica principal e não F1 ou acurácia?</summary>
+<div class="body"><p>A AUC não depende do ponto de corte, e o ponto de corte é uma decisão
+de negócio que não nos cabe. A acurácia engana numa base com 25,3% de positivos — o chute
+constante já dá 74,7%. O F1 entra em segundo porque é onde o balanceamento aparece.</p></div></details>
+
+<details><summary>Como vocês garantiram que não houve vazamento no encoding pelo alvo?</summary>
+<div class="body"><p>Duas camadas. O <code>TargetEncoder</code> usa validação cruzada
+interna (cv=5), então nenhum filme de treino é codificado com o próprio rótulo. E o
+encoder inteiro é um passo do <code>Pipeline</code>, que só vê o fold de treino.</p></div></details>
+
+<details><summary>Qual pré-processamento teve mais impacto?</summary>
+<div class="body"><p><strong>Depende do modelo</strong> — e essa é a resposta, não uma
+evasiva. A normalização decide o resultado em kNN e MLP, que medem distância e gradiente;
+é irrelevante para árvores e ensembles, que particionam por limiar e são invariantes a
+transformação monótona. Uma média sobre os oito modelos esconderia exatamente isso.</p></div></details>
+
+<details><summary>Por que 10 folds e não hold-out simples?</summary>
+<div class="body"><p>Com 2.590 filmes, um hold-out de 20% são ~518 filmes, dos quais ~131
+sucessos: a estimativa fica ruidosa e depende de qual sorteio saiu. O 10-fold usa toda a
+base para medir e ainda devolve um desvio entre folds, que é o que alimenta nossa regra
+de empate.</p></div></details>
+
+<details><summary>Se o k-fold é otimista, por que vocês o usam como protocolo principal?</summary>
+<div class="body"><p>Porque é o que o enunciado define, e porque ele responde à pergunta
+"qual modelo generaliza melhor <em>nesta população</em>". A partição temporal responde a
+outra pergunta — "ele serviria para prever o próximo ano?" — e nós reportamos as duas. O
+otimismo medido é +0,087, e ele é parte do resultado, não um defeito escondido.</p></div></details>
+
+<details><summary>Por que a validação aninhada? GridSearchCV não bastava?</summary>
+<div class="body"><p>Porque escolher o hiperparâmetro e reportar o desempenho no mesmo
+fold contamina o número reportado com a sorte da escolha. A aninhada separa escolher de
+medir. O preço é não existir "o" valor final: existem dez, um por fold externo, e a
+tabela os reporta.</p></div></details>
+
+<details><summary>Vocês usaram SMOTE? Ajudou?</summary>
+<div class="body"><p>Testamos. Não moveu a AUC — como esperado, já que a AUC é invariante
+à prevalência — e teve 1 vitória contra 6 derrotas. Além disso, interpolar em espaço com
+dummies produz pontos impossíveis. A subamostragem obtém o mesmo deslocamento de corte
+mais barato.</p></div></details>
+
+<details><summary>Qual modelo vocês recomendariam na prática?</summary>
+<div class="body"><p>(Resposta depende dos resultados finais.) A forma da resposta é esta:
+o critério não é só a AUC — é o equilíbrio entre desempenho, <strong>robustez
+temporal</strong>, <strong>interpretabilidade</strong> e <strong>custo</strong>. Se um
+modelo ganha 0,01 de AUC, perde na partição temporal e custa 40× mais, ele não é a
+recomendação.</p></div></details>
+
+<details><summary>Qual a maior limitação do trabalho?</summary>
+<div class="body"><p>Três, por ordem. (1) Não temos orçamento, duração nem data exata de
+estreia — a ANCINE não publica; isso limita o teto de qualquer modelo. (2) O k-fold
+aleatório embaralha os anos e é otimista em +0,087. (3) Na ablação, os hiperparâmetros
+vêm ajustados sob um pré-processamento, o que superestima o efeito da escala nas células
+sem escala.</p></div></details>
+
+<details><summary>Por que não entrou Regressão Linear?</summary>
+<div class="body"><p>O enunciado a lista só para regressão. Nosso problema é classificação
+binária: a linear produziria predições fora de [0,1] e supõe erro gaussiano homocedástico
+que um alvo binário não tem. A Logística é a contrapartida correta, e ela entra.</p></div></details>
+
+<details><summary>O que mudaria se a base fosse dez vezes maior?</summary>
+<div class="body"><p>O kNN pioraria em custo (predição é O(n·d) por consulta) e melhoraria
+pouco em acerto. O MLP é quem mais ganharia — redes precisam de dado. E a regra de empate
+ficaria mais exigente, porque o desvio entre folds cairia, o que transformaria vários dos
+nossos 104 empates em diferenças reais.</p></div></details>
+</section>
+
+<hr>
+<footer>
+<p>Grupo 11 · Ana Laura, Ana Raquel e Laura Virgínia · CIN0144 — Aprendizado de Máquina e
+Ciência de Dados · UFPE, 2026.1</p>
+<p>Os números citados vêm de <code>reports/e2/</code> e das seções em
+<code>docs/e2/secoes/</code>. Os da entrega final entram depois do Marco 2. Plano da
+Pessoa 2 em <code>docs/final/PLANO-PESSOA-2.md</code>.</p>
+</footer>
+
+</div>
+</body>
+</html>
