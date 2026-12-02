@@ -108,23 +108,28 @@ def carregar_xy(quantil=0.75):
     return d[ATRIBUTOS].copy(), d["sucesso"].astype(int), d["ano"].copy()
 
 
-def folds(gravar=False):
-    """Os cinco pares treino e teste, sempre os mesmos.
+def folds(gravar=False, n_splits=5, destino=None):
+    """Os pares treino e teste, sempre os mesmos para um dado n_splits.
 
     Estratificados pelo alvo principal. Todas as combinacoes e a robustez usam
     exatamente estes indices, para que a diferenca entre dois pipelines venha
     so do pre-processamento.
+
+    n_splits e 5 na Entrega 2 e 10 no projeto final, que e o que o enunciado
+    pede. Trocar o numero troca a particao inteira, entao as duas rodadas nunca
+    compartilham destino: quem chama diz onde grava o folds.csv.
     """
     X, y, _ = carregar_xy()
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEMENTE)
+    cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=SEMENTE)
     pares = list(cv.split(X, y))
     if gravar:
-        SAIDA.mkdir(parents=True, exist_ok=True)
+        destino = SAIDA if destino is None else destino
+        destino.mkdir(parents=True, exist_ok=True)
         fold = np.empty(len(y), dtype=int)
         for i, (_, teste) in enumerate(pares):
             fold[teste] = i
         pd.DataFrame({"indice": np.arange(len(y)), "fold": fold}).to_csv(
-            SAIDA / "folds.csv", index=False)
+            destino / "folds.csv", index=False)
     return pares
 
 

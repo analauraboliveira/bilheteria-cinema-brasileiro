@@ -6,8 +6,13 @@ Executar:
   python src/executar_e2.py --rapido     o baseline e uma variacao por opcao
   python src/executar_e2.py --so 17      uma combinacao
   python src/executar_e2.py --refazer    apaga os resultados e recomeca
+  python src/executar_e2.py --folds 10   a mesma grade em 10 folds, o protocolo
+                                         do projeto final; grava em reports/e2_10fold/
+  python src/executar_e2.py --destino e2_controle_5fold
+                                         rodada de controle noutra pasta, para
+                                         separar efeito dos folds de efeito do ambiente
 
-Saidas em reports/e2/:
+Saidas em reports/e2/, ou na pasta escolhida acima:
   resultados.csv           uma linha por combinacao, media e desvio por metrica
   resultados_por_fold.csv  uma linha por combinacao e fold
   folds.csv                o fold de cada filme
@@ -73,7 +78,7 @@ def resumir(config, por_fold, erro=""):
     for nome in SCORING:
         valores = f[nome] if len(f) else pd.Series(dtype=float)
         linha[nome + "_media"] = valores.mean()
-        # desvio amostral: com cinco folds e o mais conservador, e gera mais empates
+        # desvio amostral: com poucos folds e o mais conservador, e gera mais empates
         linha[nome + "_dp"] = valores.std(ddof=1)
     if len(f):
         linha["n_atributos"] = f["n_atributos"].mean()
@@ -101,7 +106,7 @@ def _anexar(caminho, linhas):
                                 header=not caminho.exists(), encoding="utf-8")
 
 
-def gravar_ambiente(destino):
+def gravar_ambiente(destino, n_splits=5):
     import imblearn
     import sklearn
     info = {
@@ -112,7 +117,8 @@ def gravar_ambiente(destino):
         "numpy": np.__version__,
         "sistema": platform.platform(terse=True),
         "semente": base.SEMENTE,
-        "validacao": "StratifiedKFold de 5 folds, embaralhado, semente %d" % base.SEMENTE,
+        "validacao": "StratifiedKFold de %d folds, embaralhado, semente %d"
+                     % (n_splits, base.SEMENTE),
         "ordem_das_etapas": espaco.ETAPAS + ["knn"],
         "k_vizinhos": espaco.K_VIZINHOS,
         "data": datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -126,10 +132,22 @@ def main():
     p.add_argument("--rapido", action="store_true")
     p.add_argument("--so", type=int)
     p.add_argument("--refazer", action="store_true")
+    p.add_argument("--folds", type=int, default=5,
+                   help="numero de folds; 5 e a Entrega 2, 10 e o projeto final")
+    p.add_argument("--destino",
+                   help="nome da pasta em reports/, para rodada de controle")
     args = p.parse_args()
 
-    # a rodada rapida e de teste e nao pode se misturar com a oficial
-    destino = base.SAIDA / "rapido" if args.rapido else base.SAIDA
+    # cada rodada tem destino proprio: a oficial da E2 e o que o relatorio
+    # entregue reporta e nenhuma rodada nova pode sobrescreve-la
+    if args.destino:
+        destino = base.RAIZ / "reports" / args.destino
+    elif args.rapido:
+        destino = base.SAIDA / "rapido"
+    elif args.folds != 5:
+        destino = base.RAIZ / "reports" / ("e2_%dfold" % args.folds)
+    else:
+        destino = base.SAIDA
     destino.mkdir(parents=True, exist_ok=True)
     resumo_csv = destino / "resultados.csv"
     fold_csv = destino / "resultados_por_fold.csv"
@@ -139,7 +157,7 @@ def main():
 
     X, y, _ = base.carregar_xy()
     # a rodada rapida e de teste, entao nao pode reescrever o folds.csv oficial
-    pares = base.folds(gravar=not args.rapido)
+    pares = base.folds(gravar=not args.rapido, n_splits=args.folds, destino=destino)
     todas = espaco.combinacoes()
     if args.rapido:
         todas = selecao_rapida(todas)
@@ -174,7 +192,7 @@ def main():
                  linha["roc_auc_dp"], linha["f1_media"],
                  time.perf_counter() - inicio, erro))
 
-    gravar_ambiente(destino)
+    gravar_ambiente(destino, args.folds)
     print("gravado em %s" % destino.relative_to(base.RAIZ).as_posix())
 
 
