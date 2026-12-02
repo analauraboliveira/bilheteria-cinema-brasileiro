@@ -126,6 +126,7 @@ footer{color:var(--ink-3);font:13px/1.6 ui-sans-serif,system-ui,sans-serif;
   <a href="#protocolo">Protocolo</a>
   <a href="#metricas">Métricas</a>
   <a href="#estat">Comparação estatística</a>
+  <a href="#aulas">O que teve em aula</a>
   <a href="#numeros">Números de cor</a>
   <a href="#banca">Banca</a>
 </nav>
@@ -576,8 +577,94 @@ interação (PCA × normalização).</p>
 </section>
 
 <!-- ───────────────────────────── 9 ───────────────────────────── -->
+<section id="aulas">
+<h2><span class="n">9</span>O que a disciplina cobriu, e onde isso aparece aqui</h2>
+
+<p>Lido do Classroom em 02/12: 24 aulas e 10 práticas. A tabela existe por um motivo
+prático — na discussão, uma resposta que amarra o que fizemos ao que foi dado em aula vale
+mais do que a mesma resposta solta.</p>
+
+<table>
+  <thead><tr><th>Aula</th><th>Onde entra no projeto</th></tr></thead>
+  <tbody>
+    <tr><td>2 · kNN</td><td>Meu modelo. A E2 inteira foi medida com ele fixo em k=7.</td></tr>
+    <tr><td>3 · Avaliação de modelos e Mapa de Problemas</td><td>§4.1, as métricas e a escolha da AUC como critério.</td></tr>
+    <tr><td>4 · EDA</td><td>Entrega 1, e a descoberta dos três atalhos proibidos.</td></tr>
+    <tr><td>5 · Limpeza de Dados</td><td>Etapa <code>ausentes</code> do pipeline.</td></tr>
+    <tr><td>6 · Encoding e Normalização</td><td>Etapas <code>encoding</code> e <code>normalizacao</code>. Dois dos quatro fatores da ablação.</td></tr>
+    <tr><td>7 · Redução e Seleção de Features</td><td>Etapa <code>reducao</code>. Terceiro fator.</td></tr>
+    <tr><td>8 · Balanceamento de Dados</td><td>Etapa <code>balanceamento</code>. Quarto fator.</td></tr>
+    <tr><td>9 · Séries Temporais</td><td>A partição temporal da robustez, e por que o alvo usa o P75 do ano anterior.</td></tr>
+    <tr><td>10 · Rastreamento de Experimentos</td><td>Semente fixa, folds gravados em CSV, ambiente registrado por rodada.</td></tr>
+    <tr><td>13 · Meta-Learning · Prática 6 · AutoML</td><td>O caminho que <em>não</em> seguimos, e isso é escolha, não esquecimento.</td></tr>
+    <tr><td>14 a 18 · O problema do aprendizado, Aprender é possível, Erro e Ruído, Teoria da Generalização, Viés e Variância</td><td>Cinco aulas, o maior bloco do semestre. É a justificativa teórica do protocolo inteiro.</td></tr>
+    <tr><td>19 a 23 · Regressão Logística, Árvores, Ensemble, Naive Bayes, SVM</td><td>Cinco dos oito modelos. Pessoas 1 e 3.</td></tr>
+    <tr><td>24 · Ajuste de Hiperparâmetros · Atividade 9</td><td>Minha parte inteira: grade, busca aleatória, validação aninhada.</td></tr>
+  </tbody>
+</table>
+
+<div class="flag">
+  <span class="tag">A MLP não teve aula</span>
+  <p>Não há aula de rede neural na disciplina. O mais próximo é a <strong>Prática 7 —
+  Perceptron</strong>, de 16/10. Isso muda o que se espera de mim na apresentação: para os
+  outros sete modelos a banca pode conferir contra o slide, e para a MLP não há slide para
+  conferir. Então a explicação tem de se sustentar sozinha — e o caminho natural é partir
+  do Perceptron, que todo mundo fez: <strong>a MLP é o Perceptron empilhado, com uma
+  não-linearidade no meio</strong>. Sem essa não-linearidade, empilhar camadas lineares dá
+  outra camada linear, e nada se ganha.</p>
+</div>
+
+<h3>O bloco de generalização, e por que ele é a defesa do nosso protocolo</h3>
+<p>Aulas 14 a 18 respondem uma pergunta só: por que um modelo que acerta no treino
+acertaria fora dele. A resposta tem forma de desigualdade — o erro fora da amostra fica
+perto do erro dentro dela, mais um termo que <strong>cresce com o tamanho do espaço de
+hipóteses</strong> e encolhe com o número de exemplos.</p>
+<p>Isso aterrissa direto no nosso trabalho, e vale ter a frase pronta: nós testamos
+<strong>144 combinações de pré-processamento, depois 8 modelos, depois 208 pontos de
+grade no kNN</strong>, tudo nos mesmos 2.590 filmes. Cada comparação a mais aumenta o
+espaço efetivamente explorado, e portanto o termo de generalização. É exatamente o risco
+que a teoria descreve.</p>
+<p>O que fazemos contra isso, e que deve ser dito nessa ordem:</p>
+<ul>
+  <li><strong>Validação cruzada aninhada.</strong> A busca de hiperparâmetro acontece
+  dentro do fold de treino; o fold de teste nunca participa da escolha. Sem isso, a AUC
+  reportada seria a de um modelo escolhido olhando para a própria prova.</li>
+  <li><strong>A regra de empate.</strong> Ela é um freio contra achado de multiplicidade:
+  diferença menor que a variabilidade entre folds não vira conclusão, por mais bem
+  colocada que esteja no ranking.</li>
+  <li><strong>A partição temporal.</strong> O baseline cai de 0,827 para 0,588 quando o
+  teste é o futuro em vez de um sorteio. O k-fold aleatório é <strong>0,087
+  otimista</strong>, e esse número é a medida do nosso próprio viés, não um detalhe.</li>
+</ul>
+
+<h3>Viés e variância, na forma em que a pergunta costuma vir</h3>
+<p>É a aula 18, e é a justificativa da minha faixa de k. Modelo rígido demais erra igual em
+toda amostra — viés. Modelo flexível demais muda de resposta a cada amostra — variância.
+No kNN o k é literalmente esse dial: <strong>k=1 é variância pura</strong>, decora o
+ruído; <strong>k=51 é viés puro</strong>, e com 25,3% de positivos chega perto de apagar a
+classe minoritária. A faixa cobre os dois extremos de propósito, para que a curva mostre o
+compromisso em vez de a gente afirmar onde ele está.</p>
+
+<h3>Por que não AutoML, já que teve prática disso</h3>
+<p>Porque a pergunta do projeto não é "qual o melhor modelo que existe", é "o que decide o
+acerto: a escolha do modelo ou a escolha do pré-processamento". AutoML responde a primeira
+e apaga a segunda: ele devolve um vencedor e não devolve o efeito de cada etapa. O nosso
+desenho é fatorial justamente para conseguir separar efeito principal de interação —
+coisa que uma busca que otimiza tudo junto não entrega.</p>
+
+<div class="flag">
+  <span class="tag">Se perguntarem do rastreamento</span>
+  <p>Aula 10. Não usamos MLflow nem W&amp;B, e a resposta honesta é que o equivalente foi
+  feito à mão e está versionado: semente 42 em todo lugar, a partição gravada em
+  <code>folds.csv</code> e conferida por teste índice a índice, cada rodada com pasta
+  própria em <code>reports/</code>, e o ambiente — versão de Python e de scikit-learn —
+  registrado junto do resultado. Foi isso que permitiu rodar a mesma grade em outra máquina
+  e saber separar o que mudou por causa do protocolo do que mudou por causa do ambiente.</p>
+</div>
+</section>
+
 <section id="numeros">
-<h2><span class="n">9</span>Os números que eu sei de cor</h2>
+<h2><span class="n">10</span>Os números que eu sei de cor</h2>
 <p class="lede">Todos da Entrega 2 (kNN fixo, k = 7, 144 combinações, 5 folds). Os da
 entrega final só existem depois do Marco 2.</p>
 <div class="scroller">
@@ -597,7 +684,7 @@ entrega final só existem depois do Marco 2.</p>
 
 <!-- ───────────────────────────── 10 ───────────────────────────── -->
 <section id="banca">
-<h2><span class="n">10</span>Banco de perguntas da banca</h2>
+<h2><span class="n">11</span>Banco de perguntas da banca</h2>
 <p class="lede">Resposta curta primeiro, justificativa depois. Clique para abrir.</p>
 
 <details><summary>Por que vocês não usaram a receita de bilheteria, que é o dado mais óbvio?</summary>
@@ -669,6 +756,44 @@ que um alvo binário não tem. A Logística é a contrapartida correta, e ela en
 pouco em acerto. O MLP é quem mais ganharia — redes precisam de dado. E a regra de empate
 ficaria mais exigente, porque o desvio entre folds cairia, o que transformaria vários dos
 nossos 104 empates em diferenças reais.</p></div></details>
+
+<details><summary>Vocês testaram 144 combinações, 8 modelos e 208 pontos de grade na mesma base. O que a teoria da generalização diz sobre isso?</summary>
+<div class="body"><p>Que cada comparação a mais aumenta o espaço de hipóteses
+efetivamente explorado, e com ele o termo que separa o erro de treino do erro fora da
+amostra. É o risco real do nosso desenho, e o tratamos em três frentes: a busca de
+hiperparâmetro roda <strong>dentro</strong> do fold de treino, em validação aninhada; a
+regra de empate impede que diferença menor que a variabilidade entre folds vire conclusão;
+e a partição temporal mede o quanto o k-fold aleatório é otimista, que deu
+<strong>0,087</strong>. Esse número é a medida do nosso próprio viés.</p></div></details>
+
+<details><summary>Teve prática de AutoML na disciplina. Por que não usaram?</summary>
+<div class="body"><p>Porque AutoML responde "qual o melhor modelo" e a nossa pergunta é "o
+que decide o acerto, o modelo ou o pré-processamento". Uma busca que otimiza tudo junto
+devolve um vencedor e apaga o efeito de cada etapa. O desenho fatorial existe para separar
+efeito principal de interação, e foi assim que achamos que o PCA custa 0,065 de AUC sem
+padronização e 0,002 com ela.</p></div></details>
+
+<details><summary>Explique a MLP sem recorrer a analogia com o cérebro.</summary>
+<div class="body"><p>É o Perceptron da Prática 7, empilhado. Cada unidade faz a mesma coisa
+que o Perceptron — soma ponderada das entradas e aplica uma função — e a camada seguinte
+toma como entrada a saída da anterior. O que torna o empilhamento útil é a
+<strong>não-linearidade no meio</strong>: sem ela, camada linear sobre camada linear
+continua sendo uma transformação linear só, e a rede inteira colapsa num Perceptron. Os
+pesos são ajustados por descida de gradiente, com o erro propagado da saída para trás.</p></div></details>
+
+<details><summary>O k do kNN e o alpha da MLP controlam a mesma coisa?</summary>
+<div class="body"><p>Controlam o mesmo compromisso por mecanismos opostos. Os dois movem o
+dial entre viés e variância: k=1 e alpha=0 dão variância pura, k=51 e alpha=10 dão viés
+puro. A diferença é onde atuam — o k muda <strong>quantos vizinhos votam</strong>, e o
+alpha muda <strong>quanto os pesos podem crescer</strong>. Um restringe a decisão, o outro
+restringe a hipótese.</p></div></details>
+
+<details><summary>Vocês usaram alguma ferramenta de rastreamento de experimentos?</summary>
+<div class="body"><p>Não, e o equivalente foi feito à mão e versionado: semente 42, a
+partição gravada em <code>folds.csv</code> com teste que a confere índice a índice, uma
+pasta por rodada em <code>reports/</code>, e a versão de Python e de scikit-learn
+registrada junto do resultado. Foi isso que permitiu rodar a mesma grade noutra máquina e
+separar o que mudou por protocolo do que mudou por ambiente.</p></div></details>
 </section>
 
 <hr>
