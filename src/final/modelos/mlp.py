@@ -137,6 +137,14 @@ JUSTIFICATIVA = {
 }
 
 
+# na ablacao so o alpha e reajustado, e por uma razao de eixo: PCA e selecao
+# mudam quantas colunas chegam a rede, e com isso quantos pesos existem para
+# penalizar. O alpha casado com 18 colunas esta errado para 10. Tres valores em
+# vez de sete porque o reajuste roda 12 celulas vezes 10 folds, e cada ajuste da
+# MLP custa centenas de epocas; arquitetura e taxa ficam onde a busca as deixou
+GRADE_ABLACAO = {"modelo__alpha": [1e-4, 1e-2, 1.0]}
+
+
 def checar_grade():
     """A busca aleatoria nunca pode pedir mais sorteios do que o espaco tem.
 

@@ -95,6 +95,13 @@ JUSTIFICATIVA = {
 # a subamostragem corta o treino aos filmes de sucesso mais um sorteio igual de
 # fracassos, e e esse treino menor que limita o k. Quem adicionar ponto a grade
 # precisa que este numero continue verdadeiro
+# na ablacao o k e reajustado dentro de cada celula, e so ele. O melhor k sem
+# padronizacao nao e o melhor k com: numa escala crua a distancia vira a coluna
+# maior e vizinhanca grande so soma ruido. Congelar o k faria a falta de escala
+# parecer pior do que e, e o numero do relatorio sairia inflado. Peso e metrica
+# ficam onde a busca os deixou, porque nenhum dos quatro eixos mexe com eles
+GRADE_ABLACAO = {"modelo__n_neighbors": VIZINHOS}
+
 MENOR_TREINO_COM_SUBAMOSTRAGEM = 2 * int(0.253 * 2331)
 
 

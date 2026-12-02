@@ -155,7 +155,14 @@ decisão, não opção, e vai escrito na `JUSTIFICATIVA`.
 - Regra de empate reaproveitada de `src/e2/analise.py` (`empata()`), sem reescrever.
 - **Friedman** sobre `resultados_por_fold.csv`: 8 modelos × 10 folds, blocos = folds.
 - **Pós-teste de Nemenyi** com diagrama de distância crítica (Demšar 2006).
-- Figuras `fig-al-ranking-modelos.png` e `fig-al-dispersao-por-fold.png`.
+- Figuras `fig-al-modelos`, `fig-al-diferenca-critica`, `fig-al-sensibilidade`, `fig-al-custo`.
+
+> **Escrito em 02/12, antes do Marco 2.** O arquivo existe e tem 21 testes verdes sobre
+> tabela sintética. Ele consome `reports/final/resultados_folds.csv`, uma linha por modelo
+> e fold — esse é o contrato que a Pessoa 1 precisa cumprir, e está declarado no topo do
+> módulo. A diferença crítica é conferida contra a tabela publicada de Demšar: para k=8 e
+> 10 folds, 3,320. Média e desvio da tabela são derivados dos mesmos folds que alimentam o
+> teste, em vez de lidos de um resumo, para que as duas leituras nunca discordem.
 
 **P6. Tabela de custo computacional** — tempo de busca, de ajuste e de predição por
 modelo, de `resultados.csv` da Pessoa 1. Tratar como **resultado**, não apêndice: se o
@@ -164,6 +171,23 @@ MLP custa 40× o Naive Bayes para empatar com ele, isso entra na conclusão.
 **P7. `src/final/ablacao.py`** — 4 fatores binários × 8 modelos = **16 células por
 modelo**, 128 pipelines × 10 folds. Fatorial completo, porque a E2 **já provou que há
 interação** (PCA × normalização: −0,065 sem escala, −0,002 com escala).
+
+> **Escrito em 02/12, antes do Marco 2.** 25 testes verdes. Dois pontos que o relatório
+> tem de citar. Primeiro: o fator "seleção" entra como **PCA**, e não como a melhor das
+> duas opções, justamente porque é no PCA que mora a interação medida na E2 — a pergunta
+> é se ela reaparece nos outros sete modelos ou se era um fato sobre o kNN. Segundo: a
+> célula de referência é o baseline da E2 (one-hot, sem escala, sem redução, sem
+> balanceamento), então todo ganho da tabela é contra "imputar e mais nada".
+>
+> O re-ajuste do R1 ficou parcial, e isso vai escrito. Os meus dois modelos reajustam
+> dentro de cada célula, numa grade reduzida ao hiperparâmetro que conversa com os
+> fatores: no kNN o `k`, porque o melhor `k` sem padronização não é o melhor com; na MLP
+> o `alpha`, porque PCA muda quantos pesos existem para penalizar. Os seis modelos das
+> outras duas pessoas saem congelados, por custo. Consequência na redação: para esses
+> seis, "a técnica vale **até** X", não "vale X".
+>
+> Há um teste que planta a interação da E2 na tabela sintética e exige que a conta a
+> encontre. Se ele cair, o desenho fatorial não está pagando o que custa a mais.
 
 ### Fase 4 — as seções
 
@@ -353,15 +377,15 @@ porque pergunta de banca não respeita a divisão de trabalho.
 
 ## 9 · Checklist de execução
 
-- [ ] P1 · `--folds` em `executar_e2.py`, grade das 144 em 10 folds
-- [ ] P1b · tabela "conclusão da E2 × sobreviveu a 10 folds"
-- [ ] P2 · `src/final/modelos/knn.py` com `GRADE`, `BUSCA`, `JUSTIFICATIVA`
-- [ ] P3 · `src/final/modelos/mlp.py` idem
+- [x] P1 · `--folds` em `executar_e2.py`, grade das 144 em 10 folds
+- [x] P1b · tabela "conclusão da E2 × sobreviveu a 10 folds" — nenhuma caiu
+- [x] P2 · `src/final/modelos/knn.py` com `GRADE`, `BUSCA`, `JUSTIFICATIVA`
+- [x] P3 · `src/final/modelos/mlp.py` idem
 - [ ] Marco 1 · rodar os dois pelo `executar_final.py` da Pessoa 1
 - [ ] P4 · melhor pipeline de cada modelo → **entregar à Pessoa 3 primeiro**
-- [ ] P5 · `src/analisar_final.py` (tabela, empate, Friedman, Nemenyi, 2 figuras)
+- [~] P5 · `src/analisar_final.py` — escrito e testado; falta rodar com dado real
 - [ ] P6 · tabela de custo computacional
-- [ ] P7 · `src/final/ablacao.py` (16 células × 8 modelos), com o re-ajuste do R1
+- [~] P7 · `src/final/ablacao.py` — escrito e testado; re-ajuste só nos meus dois
 - [ ] Gates 1–9 verdes
 - [ ] §4.1 · desempenho dos modelos
 - [ ] §4.3 · efeito do pré-processamento
