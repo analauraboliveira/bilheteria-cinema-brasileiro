@@ -26,9 +26,9 @@ from sklearn.metrics import get_scorer
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 from e2 import base  # noqa: E402
-from final.modelos import knn  # noqa: E402
+from final.modelos import knn, mlp  # noqa: E402
 
-MODULOS = [knn]
+MODULOS = [knn, mlp]
 
 
 class Contrato(unittest.TestCase):
@@ -73,20 +73,27 @@ class Contrato(unittest.TestCase):
             self.assertIn(m.BUSCA["estrategia"], ("grid", "aleatoria"), m.__name__)
             self.assertEqual(m.BUSCA["criterio"], "roc_auc", m.__name__)
 
+    def test_tamanho_declarado_bate_com_o_produto(self):
+        """O espaco e sempre listas, inclusive na busca aleatoria.
+
+        Distribuicao continua tornaria o espaco incontavel, e o relatorio
+        precisa dizer de quantos pontos os sorteios saem.
+        """
+        for m in MODULOS:
+            produto = 1
+            for valores in m.GRADE.values():
+                produto *= len(valores)
+            self.assertEqual(produto, m.BUSCA["pontos"], m.__name__)
+
+    def test_checar_grade_passa(self):
+        for m in MODULOS:
+            self.assertTrue(m.checar_grade(), m.__name__)
+
 
 class GradeDoKnn(unittest.TestCase):
 
-    def test_tamanho_declarado_bate_com_o_produto(self):
-        produto = 1
-        for valores in knn.GRADE.values():
-            produto *= len(valores)
-        self.assertEqual(produto, knn.BUSCA["pontos"])
-
     def test_todo_k_e_impar(self):
         self.assertTrue(all(k % 2 for k in knn.VIZINHOS))
-
-    def test_checar_grade_passa(self):
-        self.assertTrue(knn.checar_grade())
 
     def test_checar_grade_pega_k_grande_demais(self):
         original = knn.VIZINHOS[:]
@@ -105,6 +112,38 @@ class GradeDoKnn(unittest.TestCase):
                 knn.checar_grade()
         finally:
             knn.VIZINHOS[:] = original
+
+
+class GradeDaMlp(unittest.TestCase):
+
+    def test_sorteios_cabem_no_espaco(self):
+        """Pedir mais sorteios que pontos faz o sklearn virar busca exaustiva."""
+        self.assertLess(mlp.SORTEIOS, mlp.BUSCA["pontos"])
+
+    def test_checar_grade_pega_sorteio_demais(self):
+        original = mlp.SORTEIOS
+        try:
+            mlp.SORTEIOS = mlp.BUSCA["pontos"] + 1
+            with self.assertRaises(ValueError):
+                mlp.checar_grade()
+        finally:
+            mlp.SORTEIOS = original
+
+    def test_a_semente_esta_fixa(self):
+        """Sem ela a busca daria vencedor diferente a cada execucao."""
+        self.assertEqual(
+            mlp.pipeline().named_steps["modelo"].random_state, base.SEMENTE)
+
+    def test_ajusta_e_preve_de_ponta_a_ponta(self):
+        """Barato de proposito: o que se testa aqui e a montagem, nao o acerto."""
+        X, y, _ = base.carregar_xy()
+        p = mlp.pipeline()
+        p.set_params(modelo__hidden_layer_sizes=(4,), modelo__max_iter=20)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            p.fit(X.iloc[:400], y.iloc[:400])
+            prob = p.predict_proba(X.iloc[400:450])
+        self.assertEqual(prob.shape, (50, 2))
 
 
 class ReproduzAGrade(unittest.TestCase):

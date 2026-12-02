@@ -1,0 +1,4 @@
+rodada,combinacoes_validas,pior,melhor,amplitude,desvio_tipico_entre_folds,empatam_com_a_melhor,empatam_com_o_baseline,posicao_do_baseline
+oficial,144,0.7313,0.8528,0.1215,0.0142,22,105,8
+controle,144,0.7318,0.8527,0.1208,0.0143,23,105,8
+final,144,0.732,0.8496,0.1176,0.03,102,129,1

@@ -1,0 +1,10 @@
+etapa,opcao,controle,final,oficial,ganho_controle,ganho_final,ganho_oficial,ganho_mudou,leitura
+ausentes,mediana_indicadora,perde,empata,perde,-0.0016328905305003822,-0.0021011423680885647,-0.0015701448608320832,False,"so a regua afrouxou: perde -> empata, ganho igual"
+balanceamento,smote,empata,empata,empata,-0.00803265099501062,-0.005112852789626243,-0.008275672154453233,False,mantem
+balanceamento,subamostragem,perde,empata,perde,-0.0012684359629591968,0.00035660380051370555,-0.0014178774072355165,False,"so a regua afrouxou: perde -> empata, ganho igual"
+encoding,alvo,empata,empata,vence,0.00751227679304084,0.007473239712369568,0.007422877244485291,False,AMBIENTE tambem mexe: vence -> empata
+normalizacao,minmax,vence,vence,vence,0.03625887378924486,0.03411730877591409,0.03640209998786618,False,mantem
+normalizacao,padrao,vence,vence,vence,0.040450472126851995,0.03937843322164406,0.04050130042068614,False,mantem
+normalizacao,robusto,vence,vence,vence,0.03742436367080783,0.03591301925031428,0.03752191993287552,False,mantem
+reducao,kbest,perde,empata,perde,-0.006181539547210441,-0.006768482909614515,-0.006079751161682187,False,"so a regua afrouxou: perde -> empata, ganho igual"
+reducao,pca,perde,perde,perde,-0.01779201552483675,-0.018115979417759488,-0.017808526446060385,False,mantem
