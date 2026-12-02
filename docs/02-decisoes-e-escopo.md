@@ -163,6 +163,88 @@ nunca um palpite.
 
 ---
 
+## D10 — Alvo é o P75 do ano anterior; substitui D4
+
+**Decisão.** A partir da Entrega 2, e no projeto final, *sucesso* é público acima do
+percentil 75 dos filmes brasileiros lançados no **ano anterior**
+(`e2.base.limiar_do_ano_anterior`, quantil 0,75). P50 e P90 do ano anterior entram só como
+teste de robustez. `sucesso_global` e `sucesso_no_ano`, os dois alvos de D4, continuam em
+`build_dataset.py`, que é o entregável congelado da E1, mas nenhum modelo é treinado com eles.
+
+**Alternativas descartadas.**
+
+| alvo | por que sai |
+|---|---|
+| mediana global (`sucesso_global`) | embute o ano: 85,6% de sucesso nos anos 1990 contra 26,3% nos 2020 (D4) |
+| mediana do próprio ano (`sucesso_no_ano`) | só se conhece em dezembro, depois de todas as estreias; e um quinto dos rótulos cai dentro do intervalo de confiança dela |
+| P75 do próprio ano | resolve o corte, mas herda o problema de só existir depois do ano fechado |
+
+**Por quê.** A auditoria do alvo (`04-auditoria-do-alvo.md`) mostrou que o público forma
+duas populações, circuito limitado e lançamento comercial, com fronteira em P68,7 na base
+inteira. A mediana fica dentro da primeira população e separa filmes pequenos de filmes
+pequenos; o quartil superior é o quantil mais próximo da fronteira. Tomar o limiar do ano
+anterior faz dele uma informação publicada antes da estreia: um distribuidor em 2019 sabe
+qual foi o P75 de 2018. É a melhoria M8 do relatório da Entrega 1.
+
+**Consequências medidas** (`reports/e2/base_descricao.json`).
+
+- Ficam **2.590 filmes** com alvo. Saem 36: 22 sem público informado e 14 de 1995, que não
+  têm ano anterior.
+- **25,3%** de sucesso. A proporção fica entre 23,0% e 29,1% nas quatro décadas: o limiar
+  acompanha o ano, e o atalho de D4 não volta.
+- A classe positiva passa a ser 1 para 3. O balanceamento, que a E1 recomendou não fazer
+  com o alvo meio a meio, volta a ser uma decisão e é testado na E2 e no projeto final.
+
+**Custo.** O limiar do ano anterior não é o do ano do filme. Quando o mercado inteiro
+encolhe ou se recupera de um ano para o outro, a proporção de sucessos se afasta de 25%:
+em 2020, com o limiar vindo de 2019, só 10,2% dos filmes são sucesso; em 2021, com o
+limiar vindo de 2020, são 34,9% (`y.groupby(ano).mean()` sobre `e2.base.carregar_xy()`).
+Aceitamos esse desvio porque a alternativa sem ele exige informação que só existe depois
+da estreia, e a checagem temporal da robustez, que testa justamente de 2018 em diante, o
+deixa visível.
+
+---
+
+## D11 — 10 folds estratificados como protocolo principal; partição temporal como robustez
+
+**Decisão.** O projeto final avalia os oito modelos em **validação cruzada estratificada
+de 10 folds**, embaralhada com semente 42, com a mesma partição para todos
+(`reports/final/folds.csv`). O hiperparâmetro de cada modelo é escolhido por validação
+cruzada aninhada, com 5 folds internos dentro de cada fold de treino, pela AUC. A partição
+temporal, treino até 2017 e teste de 2018 em diante, sai do protocolo principal e passa a
+ser uma das checagens de robustez, em `src/robustez_final.py`, ao lado dos cortes P50 e P90
+e do desempenho por gênero.
+
+**Revê D7.** D7 recomendava a partição temporal como protocolo principal. Ela continua
+sendo a validação mais próxima do uso real, e o motivo de D7 não mudou: no *k-fold*
+aleatório, filmes de 2019 ajudam a prever filmes de 2015.
+
+**Por quê.** Três razões, nesta ordem.
+
+1. **O enunciado pede 10 folds**, com média ± desvio, matriz de confusão média e curvas
+   ROC médias. A partição temporal dá um único teste e nenhum desvio.
+2. **Comparar oito modelos pede repetição.** Com um teste só, de 1.068 filmes, não há como
+   aplicar a regra de empate nem o teste de Friedman; com 10 folds cada modelo tem dez
+   medidas pareadas com as dos outros sete.
+3. **Separar as perguntas.** Os 10 folds respondem qual modelo ordena melhor os filmes de
+   uma mesma base. A partição temporal responde quanto dessa ordem sobrevive a um futuro
+   que o treino não viu. Misturar as duas num só protocolo deixaria as duas sem resposta.
+
+**Custo, medido na Entrega 2.** A divisão aleatória é otimista, e o otimismo depende do
+pipeline: na E2 o baseline caiu de 0,827 de AUC nos cinco folds para 0,588 na partição
+temporal, enquanto a melhor combinação caiu de 0,853 para 0,793
+(`reports/e2/robustez_temporal.csv`). Por isso a checagem temporal não é opcional: é ela
+que diz se a ordem dos modelos nos 10 folds é a mesma que se veria prevendo o futuro, e o
+relatório final a reporta para os oito.
+
+**Vazamento.** O que impede o *k-fold* aleatório de ler o futuro diretamente está nos
+atributos, não na partição: os históricos e as contagens de filmes anteriores só olham
+para anos estritamente anteriores (D8 e `e2.base.checar_nao_vazamento`). O que sobra é o
+ambiente de mercado compartilhado entre filmes do mesmo período, e é isso que a checagem
+temporal mede.
+
+---
+
 ## O que ficou fora do escopo desta entrega
 
 | item | por quê |
