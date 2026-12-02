@@ -1,6 +1,7 @@
 # 4.3 · Efeito do pré-processamento
 
 > Dona: Ana Raquel · Orçamento: parte das páginas da §4
+>
 > **Estado: esqueleto.** Lacunas marcadas com `«falta: … ← arquivo»`. Os números da Entrega
 > 2 citados aqui já estão medidos e não são lacuna.
 

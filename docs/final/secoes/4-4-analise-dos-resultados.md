@@ -1,6 +1,7 @@
 # 4.4 · Análise dos resultados
 
 > Dona: Ana Raquel · Orçamento: parte das páginas da §4
+>
 > **Estado: esqueleto.** Lacunas marcadas com `«falta: … ← arquivo»`.
 > Esta seção **não repete tabela**. Ela explica mecanismo, e cita as tabelas das §4.1 e §4.3.
 

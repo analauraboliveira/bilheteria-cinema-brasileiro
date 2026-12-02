@@ -1,6 +1,7 @@
 # Conceitos · kNN, MLP e as técnicas de pré-processamento
 
 > Dona: Ana Raquel · Orçamento: parte das páginas de Conceitos
+>
 > Nada aqui depende da execução final. Os números citados vêm da Entrega 2, de
 > `reports/e2/analise_efeitos.csv` e `reports/e2_10fold/comparacao_veredito.csv`.
 

@@ -1,6 +1,7 @@
 # 4.1 · Desempenho dos modelos
 
 > Dona: Ana Raquel · Orçamento: parte das páginas da §4
+>
 > **Estado: esqueleto.** A prosa que não depende de número está escrita. Cada lacuna é
 > marcada com `«falta: … ← arquivo»` e o arquivo citado é o que a preenche. Nenhum número
 > desta seção é digitado à mão: todos saem de `src/analisar_final.py`.
