@@ -384,13 +384,29 @@ porque pergunta de banca não respeita a divisão de trabalho.
 - [ ] Marco 1 · rodar os dois pelo `executar_final.py` da Pessoa 1
 - [ ] P4 · melhor pipeline de cada modelo → **entregar à Pessoa 3 primeiro**
 - [~] P5 · `src/analisar_final.py` — escrito e testado; falta rodar com dado real
-- [ ] P6 · tabela de custo computacional
+- [~] P6 · `src/final/custo.py` — escrito e testado; falta rodar com dado real
 - [~] P7 · `src/final/ablacao.py` — escrito e testado; re-ajuste só nos meus dois
 - [ ] Gates 1–9 verdes
-- [ ] §4.1 · desempenho dos modelos
-- [ ] §4.3 · efeito do pré-processamento
-- [ ] §4.4 · análise dos resultados
-- [ ] Conceitos: kNN, MLP, pré-processamento
-- [ ] Notebook final, seções 3–4 (na minha vez do rodízio)
+- [~] §4.1 · desempenho dos modelos — esqueleto escrito, 9 lacunas
+- [~] §4.3 · efeito do pré-processamento — esqueleto escrito, 8 lacunas
+- [~] §4.4 · análise dos resultados — esqueleto escrito, 8 lacunas
+- [x] Conceitos: kNN, MLP, pré-processamento — **fechada, sem lacuna**
+- [x] Notebook final, seções 3–4 — `notebooks/Final_secoes_3_4_Ana_Raquel.ipynb`
 - [ ] Gates 10–12 (coesão do texto)
-- [ ] Referências próprias listadas
+- [x] Referências próprias listadas — `docs/final/referencias-pessoa-2.md`
+
+### Escrito em 02/12, antes do Marco 2
+
+As três seções da §4 saíram em esqueleto: toda a prosa que não depende de número está
+escrita, e cada buraco é uma lacuna marcada `«falta: o que ← arquivo que preenche»`.
+`tests/test_p2_secoes.py` guarda a convenção — lacuna sem fonte é vermelho, e a linha
+"Estado: esqueleto" tem que cair junto com a última lacuna. O gate `nenhuma_lacuna_sobrou`
+fica pulado enquanto a execução oficial não rodar e vermelho se alguém fechar o relatório
+com buraco.
+
+A seção de Conceitos é a única das quatro que não depende do Marco 2, e por isso está
+fechada. Os números que ela cita são todos da Entrega 2, já medidos.
+
+O custo (P6) mede ajuste e predição **separados**, porque kNN e MLP têm perfis opostos e
+a média esconderia o único fato que importa ali: em qual das duas pontas cada modelo paga.
+A coluna que a §4.4 lê é `fracao_no_ajuste`.
