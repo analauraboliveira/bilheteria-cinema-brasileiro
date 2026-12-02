@@ -4,8 +4,10 @@ Por onde começar, e em que ordem ler.
 
 ## Em uma frase
 
-Prever se um filme brasileiro alcançará público acima da mediana, usando **só** o que
-se sabe antes da estreia — e mostrar, com número, quanto custa fazer isso honestamente.
+Prever se um filme brasileiro alcançará público acima do percentil 75 dos filmes
+brasileiros do ano anterior, usando **só** o que se sabe antes da estreia — e mostrar, com
+número, quanto custa fazer isso honestamente. A mediana, alvo da Entrega 1, foi trocada por
+esse limiar na Entrega 2 (D10 em `02-decisoes-e-escopo.md`).
 
 ## Ordem de leitura
 
@@ -13,7 +15,7 @@ se sabe antes da estreia — e mostrar, com número, quanto custa fazer isso hon
 |---|---|---|
 | 1 | [`../README.md`](../README.md) | visão geral e achado principal |
 | 2 | [`01-fontes-de-dados.md`](01-fontes-de-dados.md) | antes de mexer em ingestão |
-| 3 | [`02-decisoes-e-escopo.md`](02-decisoes-e-escopo.md) | antes de mexer em atributo ou alvo |
+| 3 | [`02-decisoes-e-escopo.md`](02-decisoes-e-escopo.md) | antes de mexer em atributo, alvo ou protocolo |
 | 4 | o notebook em `notebooks/` | a análise em si |
 | 5 | [`03-melhorias-e-tradeoffs.md`](03-melhorias-e-tradeoffs.md) | ao planejar a Entrega 2 |
 | 6 | [`04-auditoria-do-alvo.md`](04-auditoria-do-alvo.md) | antes de discutir o que é "sucesso" |

@@ -4,8 +4,11 @@ CIN0144 · Aprendizado de Máquina e Ciência de Dados · CIn/UFPE · Grupo 11
 
 Entrega 1: análise exploratória. Entrega 2: pré-processamento e pipelines (última seção).
 
-> Um filme brasileiro vai alcançar público acima do comum para o seu ano, prevendo apenas
-> com atributos conhecidos antes da estreia?
+> Um filme brasileiro vai alcançar público acima do percentil 75 dos filmes brasileiros do
+> ano anterior, prevendo apenas com atributos conhecidos antes da estreia?
+
+O alvo começou na Entrega 1 como público acima da mediana; a auditoria do alvo o trocou pelo
+P75 do ano anterior, um limiar que já está publicado quando o filme estreia (decisão D10).
 
 A base tem 2.626 filmes brasileiros lançados comercialmente entre 1995 e 2024, com 35
 atributos montados a partir da listagem oficial da ANCINE, dos registros de fomento
@@ -61,7 +64,7 @@ percentil 69. Por isso a Entrega 2 usa o percentil 75 do ano anterior como alvo.
 ├── docs/
 │   ├── 00-guia-do-projeto.md  por onde comecar
 │   ├── 01-fontes-de-dados.md  fontes usadas e descartadas
-│   ├── 02-decisoes-e-escopo.md decisoes D1 a D9
+│   ├── 02-decisoes-e-escopo.md decisoes D1 a D11
 │   ├── 03-melhorias-e-tradeoffs.md  sensibilidades S1 a S6 e melhorias M1 a M9
 │   ├── 04-auditoria-do-alvo.md  o que conta como sucesso de bilheteria
 │   ├── relatorio-entrega1.md  relatorio da Entrega 1, versao tecnica
