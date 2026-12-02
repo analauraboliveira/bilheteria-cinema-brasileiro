@@ -1,0 +1,169 @@
+metrica,rodada,etapa,opcao,referencia,media,combinacoes,vitorias,empates,derrotas,ganho_medio,placar
+roc_auc,oficial,ausentes,mediana_indicadora,False,0.8179788806227287,72,0.0,68.0,4.0,-0.0015701448608320832,0V 68E 4D
+roc_auc,oficial,ausentes,mediana_moda,True,0.8195490254835609,72,,,,,referencia
+roc_auc,oficial,encoding,alvo,False,0.8224753916753875,72,13.0,59.0,0.0,0.007422877244485291,13V 59E 0D
+roc_auc,oficial,encoding,onehot,True,0.8150525144309021,72,,,,,referencia
+roc_auc,oficial,normalizacao,minmax,False,0.8265597229556539,36,23.0,13.0,0.0,0.03640209998786618,23V 13E 0D
+roc_auc,oficial,normalizacao,padrao,False,0.8306589233884739,36,22.0,14.0,0.0,0.04050130042068614,22V 14E 0D
+roc_auc,oficial,normalizacao,robusto,False,0.8276795429006634,36,23.0,13.0,0.0,0.03752191993287552,23V 13E 0D
+roc_auc,oficial,normalizacao,sem,True,0.7901576229677879,36,,,,,referencia
+roc_auc,oficial,reducao,kbest,False,0.8206469610940434,48,0.0,43.0,5.0,-0.006079751161682187,0V 43E 5D
+roc_auc,oficial,reducao,pca,False,0.8089181858096652,48,0.0,36.0,12.0,-0.017808526446060385,0V 36E 12D
+roc_auc,oficial,reducao,sem,True,0.8267267122557257,48,,,,,referencia
+roc_auc,oficial,balanceamento,sem,True,0.8219951362403742,48,,,,,referencia
+roc_auc,oficial,balanceamento,smote,False,0.8137194640859211,48,1.0,41.0,6.0,-0.008275672154453233,1V 41E 6D
+roc_auc,oficial,balanceamento,subamostragem,False,0.8205772588331389,48,0.0,44.0,4.0,-0.0014178774072355165,0V 44E 4D
+roc_auc,controle,ausentes,mediana_indicadora,False,0.8179076609269402,72,0.0,68.0,4.0,-0.0016328905305003822,0V 68E 4D
+roc_auc,controle,ausentes,mediana_moda,True,0.8195405514574404,72,,,,,referencia
+roc_auc,controle,encoding,alvo,False,0.8224802445887107,72,12.0,59.0,1.0,0.00751227679304084,12V 59E 1D
+roc_auc,controle,encoding,onehot,True,0.8149679677956699,72,,,,,referencia
+roc_auc,controle,normalizacao,minmax,False,0.8264495525847091,36,23.0,13.0,0.0,0.03625887378924486,23V 13E 0D
+roc_auc,controle,normalizacao,padrao,False,0.830641150922316,36,23.0,13.0,0.0,0.040450472126851995,23V 13E 0D
+roc_auc,controle,normalizacao,robusto,False,0.8276150424662719,36,23.0,13.0,0.0,0.03742436367080783,23V 13E 0D
+roc_auc,controle,normalizacao,sem,True,0.7901906787954641,36,,,,,referencia
+roc_auc,controle,reducao,kbest,False,0.8205337516689956,48,0.0,44.0,4.0,-0.006181539547210441,0V 44E 4D
+roc_auc,controle,reducao,pca,False,0.8089232756913693,48,0.0,36.0,12.0,-0.01779201552483675,0V 36E 12D
+roc_auc,controle,reducao,sem,True,0.8267152912162062,48,,,,,referencia
+roc_auc,controle,balanceamento,sem,True,0.8218244685115135,48,,,,,referencia
+roc_auc,controle,balanceamento,smote,False,0.8137918175165031,48,1.0,41.0,6.0,-0.00803265099501062,1V 41E 6D
+roc_auc,controle,balanceamento,subamostragem,False,0.8205560325485544,48,0.0,44.0,4.0,-0.0012684359629591968,0V 44E 4D
+roc_auc,final,ausentes,mediana_indicadora,False,0.8192494295173773,72,0.0,72.0,0.0,-0.0021011423680885647,0V 72E 0D
+roc_auc,final,ausentes,mediana_moda,True,0.8213505718854659,72,,,,,referencia
+roc_auc,final,encoding,alvo,False,0.8240366205576064,72,0.0,72.0,0.0,0.007473239712369568,0V 72E 0D
+roc_auc,final,encoding,onehot,True,0.8165633808452367,72,,,,,referencia
+roc_auc,final,normalizacao,minmax,False,0.8270651191653676,36,16.0,20.0,0.0,0.03411730877591409,16V 20E 0D
+roc_auc,final,normalizacao,padrao,False,0.8323262436110975,36,19.0,17.0,0.0,0.03937843322164406,19V 17E 0D
+roc_auc,final,normalizacao,robusto,False,0.8288608296397677,36,18.0,18.0,0.0,0.03591301925031428,18V 18E 0D
+roc_auc,final,normalizacao,sem,True,0.7929478103894534,36,,,,,referencia
+roc_auc,final,reducao,kbest,False,0.8218263385675985,48,0.0,48.0,0.0,-0.006768482909614515,0V 48E 0D
+roc_auc,final,reducao,pca,False,0.8104788420594534,48,0.0,36.0,12.0,-0.018115979417759488,0V 36E 12D
+roc_auc,final,reducao,sem,True,0.8285948214772129,48,,,,,referencia
+roc_auc,final,balanceamento,sem,True,0.8218854170311257,48,,,,,referencia
+roc_auc,final,balanceamento,smote,False,0.8167725642414995,48,0.0,48.0,0.0,-0.005112852789626243,0V 48E 0D
+roc_auc,final,balanceamento,subamostragem,False,0.8222420208316396,48,0.0,48.0,0.0,0.00035660380051370555,0V 48E 0D
+f1,oficial,ausentes,mediana_indicadora,False,0.6154811940284224,72,1.0,70.0,1.0,-0.002040285794791856,1V 70E 1D
+f1,oficial,ausentes,mediana_moda,True,0.6175214798232141,72,,,,,referencia
+f1,oficial,encoding,alvo,False,0.6236340940056179,72,20.0,52.0,0.0,0.014265514159599233,20V 52E 0D
+f1,oficial,encoding,onehot,True,0.6093685798460187,72,,,,,referencia
+f1,oficial,normalizacao,minmax,False,0.6294636606313264,36,26.0,9.0,1.0,0.06632902305553133,26V 9E 1D
+f1,oficial,normalizacao,padrao,False,0.6418002499699839,36,27.0,9.0,0.0,0.0786656123941886,27V 9E 0D
+f1,oficial,normalizacao,robusto,False,0.6316067995261677,36,25.0,11.0,0.0,0.06847216195037237,25V 11E 0D
+f1,oficial,normalizacao,sem,True,0.5631346375757951,36,,,,,referencia
+f1,oficial,reducao,kbest,False,0.6290810966879167,48,10.0,36.0,2.0,0.009263361759777433,10V 36E 2D
+f1,oficial,reducao,pca,False,0.6006051791613989,48,0.0,34.0,14.0,-0.019212555766740302,0V 34E 14D
+f1,oficial,reducao,sem,True,0.6198177349281392,48,,,,,referencia
+f1,oficial,balanceamento,sem,True,0.6093054091220863,48,,,,,referencia
+f1,oficial,balanceamento,smote,False,0.6150115390123467,48,9.0,32.0,7.0,0.005706129890260526,9V 32E 7D
+f1,oficial,balanceamento,subamostragem,False,0.6251870626430217,48,15.0,33.0,0.0,0.015881653520935426,15V 33E 0D
+f1,controle,ausentes,mediana_indicadora,False,0.6155703242092677,72,1.0,70.0,1.0,-0.0018666267767136766,1V 70E 1D
+f1,controle,ausentes,mediana_moda,True,0.6174369509859814,72,,,,,referencia
+f1,controle,encoding,alvo,False,0.6237864531009367,72,20.0,52.0,0.0,0.014565631006624193,20V 52E 0D
+f1,controle,encoding,onehot,True,0.6092208220943125,72,,,,,referencia
+f1,controle,normalizacao,minmax,False,0.6293300525415173,36,26.0,9.0,1.0,0.06639940182852119,26V 9E 1D
+f1,controle,normalizacao,padrao,False,0.6418873956506788,36,28.0,8.0,0.0,0.07895674493768251,28V 8E 0D
+f1,controle,normalizacao,robusto,False,0.6318664514853061,36,25.0,11.0,0.0,0.06893580077230989,25V 11E 0D
+f1,controle,normalizacao,sem,True,0.5629306507129962,36,,,,,referencia
+f1,controle,reducao,kbest,False,0.6292811186300645,48,10.0,36.0,2.0,0.00956581558635441,10V 36E 2D
+f1,controle,reducao,pca,False,0.6005144911190992,48,0.0,35.0,13.0,-0.01920081192461082,0V 35E 13D
+f1,controle,reducao,sem,True,0.61971530304371,48,,,,,referencia
+f1,controle,balanceamento,sem,True,0.6091466172077488,48,,,,,referencia
+f1,controle,balanceamento,smote,False,0.6151207127302035,48,9.0,32.0,7.0,0.0059740955224547344,9V 32E 7D
+f1,controle,balanceamento,subamostragem,False,0.6252435828549214,48,14.0,34.0,0.0,0.01609696564717258,14V 34E 0D
+f1,final,ausentes,mediana_indicadora,False,0.6158495210856592,72,0.0,72.0,0.0,-0.0034921530259887142,0V 72E 0D
+f1,final,ausentes,mediana_moda,True,0.6193416741116478,72,,,,,referencia
+f1,final,encoding,alvo,False,0.6241486663115854,72,8.0,64.0,0.0,0.013106137425863846,8V 64E 0D
+f1,final,encoding,onehot,True,0.6110425288857216,72,,,,,referencia
+f1,final,normalizacao,minmax,False,0.6306851268554248,36,21.0,14.0,1.0,0.061970355797493853,21V 14E 1D
+f1,final,normalizacao,padrao,False,0.6399323192810709,36,22.0,14.0,0.0,0.07121754822313983,22V 14E 0D
+f1,final,normalizacao,robusto,False,0.6310501732001874,36,22.0,14.0,0.0,0.06233540214225646,22V 14E 0D
+f1,final,normalizacao,sem,True,0.5687147710579308,36,,,,,referencia
+f1,final,reducao,kbest,False,0.6259026169316734,48,1.0,46.0,1.0,0.0034538466283870173,1V 46E 1D
+f1,final,reducao,pca,False,0.6044354055610007,48,0.0,36.0,12.0,-0.01801336474228561,0V 36E 12D
+f1,final,reducao,sem,True,0.6224487703032864,48,,,,,referencia
+f1,final,balanceamento,sem,True,0.6113625044850313,48,,,,,referencia
+f1,final,balanceamento,smote,False,0.6163570666709665,48,8.0,39.0,1.0,0.004994562185935209,8V 39E 1D
+f1,final,balanceamento,subamostragem,False,0.6250672216399628,48,3.0,45.0,0.0,0.013704717154931495,3V 45E 0D
+recall,oficial,ausentes,mediana_indicadora,False,0.6741824884191296,72,0.0,72.0,0.0,-0.001110295556860457,0V 72E 0D
+recall,oficial,ausentes,mediana_moda,True,0.6752927839759901,72,,,,,referencia
+recall,oficial,encoding,alvo,False,0.6761264435310237,72,10.0,59.0,3.0,0.002777614666927632,10V 59E 3D
+recall,oficial,encoding,onehot,True,0.673348828864096,72,,,,,referencia
+recall,oficial,normalizacao,minmax,False,0.6878025706269981,36,22.0,14.0,0.0,0.07093593005806745,22V 14E 0D
+recall,oficial,normalizacao,padrao,False,0.6980253800482807,36,22.0,14.0,0.0,0.08115873947935016,22V 14E 0D
+recall,oficial,normalizacao,robusto,False,0.6962559535460298,36,25.0,11.0,0.0,0.07938931297709924,25V 11E 0D
+recall,oficial,normalizacao,sem,True,0.6168666405689307,36,,,,,referencia
+recall,oficial,reducao,kbest,False,0.6756106870229007,48,4.0,30.0,14.0,-0.010098845175181038,4V 30E 14D
+recall,oficial,reducao,pca,False,0.662892689371697,48,0.0,38.0,10.0,-0.022816842826384808,0V 38E 10D
+recall,oficial,reducao,sem,True,0.6857095321980818,48,,,,,referencia
+recall,oficial,balanceamento,sem,True,0.5474520454100608,48,,,,,referencia
+recall,oficial,balanceamento,smote,False,0.7357467214719122,48,48.0,0.0,0.0,0.18829467606185166,48V 0E 0D
+recall,oficial,balanceamento,subamostragem,False,0.7410141417107067,48,48.0,0.0,0.0,0.1935620963006459,48V 0E 0D
+recall,controle,ausentes,mediana_indicadora,False,0.6741395902655445,72,0.0,72.0,0.0,-0.0008984145625367141,0V 72E 0D
+recall,controle,ausentes,mediana_moda,True,0.6750380048280812,72,,,,,referencia
+recall,controle,encoding,alvo,False,0.6759990539570693,72,11.0,58.0,3.0,0.0028205128205128025,11V 58E 3D
+recall,controle,encoding,onehot,True,0.6731785411365565,72,,,,,referencia
+recall,controle,normalizacao,minmax,False,0.6875905265218242,36,22.0,14.0,0.0,0.07097964376590328,22V 14E 0D
+recall,controle,normalizacao,padrao,False,0.6980253800482807,36,22.0,14.0,0.0,0.08141449729235989,22V 14E 0D
+recall,controle,normalizacao,robusto,False,0.6961284008612253,36,25.0,11.0,0.0,0.07951751810530436,25V 11E 0D
+recall,controle,normalizacao,sem,True,0.6166108827559209,36,,,,,referencia
+recall,controle,reducao,kbest,False,0.6752918868663143,48,4.0,30.0,14.0,-0.010417889998042653,4V 30E 14D
+recall,controle,reducao,pca,False,0.662764728909767,48,0.0,39.0,9.0,-0.022945047954589935,0V 39E 9D
+recall,controle,reducao,sem,True,0.685709776864357,48,,,,,referencia
+recall,controle,balanceamento,sem,True,0.5471332452534742,48,,,,,referencia
+recall,controle,balanceamento,smote,False,0.7357464768056371,48,48.0,0.0,0.0,0.18861323155216284,48V 0E 0D
+recall,controle,balanceamento,subamostragem,False,0.7408866705813271,48,48.0,0.0,0.0,0.19375342532785286,48V 0E 0D
+recall,final,ausentes,mediana_indicadora,False,0.6764313001813002,72,0.0,72.0,0.0,-0.002230639730639717,0V 72E 0D
+recall,final,ausentes,mediana_moda,True,0.6786619399119398,72,,,,,referencia
+recall,final,encoding,alvo,False,0.6790578865578865,72,6.0,65.0,1.0,0.00302253302253302,6V 65E 1D
+recall,final,encoding,onehot,True,0.6760353535353535,72,,,,,referencia
+recall,final,normalizacao,minmax,False,0.6912988862988864,36,18.0,18.0,0.0,0.06785547785547785,18V 18E 0D
+recall,final,normalizacao,padrao,False,0.6973161098161099,36,19.0,17.0,0.0,0.07387270137270138,19V 17E 0D
+recall,final,normalizacao,robusto,False,0.6981280756280757,36,19.0,17.0,0.0,0.07468466718466721,19V 17E 0D
+recall,final,normalizacao,sem,True,0.6234434084434084,36,,,,,referencia
+recall,final,reducao,kbest,False,0.6775641025641024,48,2.0,44.0,2.0,-0.012459693084693108,2V 44E 2D
+recall,final,reducao,pca,False,0.6650519619269619,48,0.0,39.0,9.0,-0.024971833721833748,0V 39E 9D
+recall,final,reducao,sem,True,0.6900237956487957,48,,,,,referencia
+recall,final,balanceamento,sem,True,0.5510086441336441,48,,,,,referencia
+recall,final,balanceamento,smote,False,0.7370643939393938,48,48.0,0.0,0.0,0.18605574980574982,48V 0E 0D
+recall,final,balanceamento,subamostragem,False,0.744566822066822,48,48.0,0.0,0.0,0.19355817793317795,48V 0E 0D
+precision,oficial,ausentes,mediana_indicadora,False,0.5872296468890915,72,0.0,71.0,1.0,-0.002158725398369794,0V 71E 1D
+precision,oficial,ausentes,mediana_moda,True,0.5893883722874613,72,,,,,referencia
+precision,oficial,encoding,alvo,False,0.598003954326302,72,20.0,52.0,0.0,0.019389889476050914,20V 52E 0D
+precision,oficial,encoding,onehot,True,0.5786140648502509,72,,,,,referencia
+precision,oficial,normalizacao,minmax,False,0.5996298420463135,36,23.0,11.0,2.0,0.04982141860407928,23V 11E 2D
+precision,oficial,normalizacao,padrao,False,0.6085720615680624,36,24.0,12.0,0.0,0.058763638125828105,24V 12E 0D
+precision,oficial,normalizacao,robusto,False,0.5952257112964954,36,18.0,18.0,0.0,0.04541728785426115,18V 18E 0D
+precision,oficial,normalizacao,sem,True,0.5498084234422344,36,,,,,referencia
+precision,oficial,reducao,kbest,False,0.6042293921113768,48,11.0,37.0,0.0,0.01593070398110932,11V 37E 0D
+precision,oficial,reducao,pca,False,0.5723989485231852,48,2.0,35.0,11.0,-0.01589973960708233,2V 35E 11D
+precision,oficial,reducao,sem,True,0.5882986881302674,48,,,,,referencia
+precision,oficial,balanceamento,sem,True,0.6923328475371512,48,,,,,referencia
+precision,oficial,balanceamento,smote,False,0.5299264595168152,48,0.0,0.0,48.0,-0.16240638802033605,0V 0E 48D
+precision,oficial,balanceamento,subamostragem,False,0.5426677217108631,48,0.0,0.0,48.0,-0.1496651258262882,0V 0E 48D
+precision,controle,ausentes,mediana_indicadora,False,0.5874043896499528,72,0.0,71.0,1.0,-0.0021404549100446113,0V 71E 1D
+precision,controle,ausentes,mediana_moda,True,0.5895448445599974,72,,,,,referencia
+precision,controle,encoding,alvo,False,0.5983574119832853,72,19.0,53.0,0.0,0.019765589756620332,19V 53E 0D
+precision,controle,encoding,onehot,True,0.5785918222266648,72,,,,,referencia
+precision,controle,normalizacao,minmax,False,0.5995894531393315,36,21.0,13.0,2.0,0.04976725834015389,21V 13E 2D
+precision,controle,normalizacao,padrao,False,0.6087321791341979,36,23.0,13.0,0.0,0.05890998433502007,23V 13E 0D
+precision,controle,normalizacao,robusto,False,0.5957546413471932,36,19.0,17.0,0.0,0.045932446548015524,19V 17E 0D
+precision,controle,normalizacao,sem,True,0.5498221947991778,36,,,,,referencia
+precision,controle,reducao,kbest,False,0.6048826838434626,48,11.0,37.0,0.0,0.016722469789635264,11V 37E 0D
+precision,controle,reducao,pca,False,0.5723809534176355,48,2.0,35.0,11.0,-0.015779260636191745,2V 35E 11D
+precision,controle,reducao,sem,True,0.5881602140538272,48,,,,,referencia
+precision,controle,balanceamento,sem,True,0.6924946507480539,48,,,,,referencia
+precision,controle,balanceamento,smote,False,0.5300844357829829,48,0.0,0.0,48.0,-0.162410214965071,0V 0E 48D
+precision,controle,balanceamento,subamostragem,False,0.5428447647838885,48,0.0,0.0,48.0,-0.14964988596416542,0V 0E 48D
+precision,final,ausentes,mediana_indicadora,False,0.5865274676276206,72,0.0,72.0,0.0,-0.003996860822881612,0V 72E 0D
+precision,final,ausentes,mediana_moda,True,0.5905243284505023,72,,,,,referencia
+precision,final,encoding,alvo,False,0.5974906529588029,72,10.0,62.0,0.0,0.017929509839482813,10V 62E 0D
+precision,final,encoding,onehot,True,0.5795611431193202,72,,,,,referencia
+precision,final,normalizacao,minmax,False,0.5996452433775314,36,15.0,19.0,2.0,0.04372947872579575,15V 19E 2D
+precision,final,normalizacao,padrao,False,0.6062673636150966,36,15.0,21.0,0.0,0.050351598963360916,15V 21E 0D
+precision,final,normalizacao,robusto,False,0.5922752205118823,36,11.0,25.0,0.0,0.036359455860146626,11V 25E 0D
+precision,final,normalizacao,sem,True,0.5559157646517356,36,,,,,referencia
+precision,final,reducao,kbest,False,0.5993462744790856,48,3.0,45.0,0.0,0.01024799857869762,3V 45E 0D
+precision,final,reducao,pca,False,0.5771331437377109,48,1.0,43.0,4.0,-0.011965132162677111,1V 43E 4D
+precision,final,reducao,sem,True,0.589098275900388,48,,,,,referencia
+precision,final,balanceamento,sem,True,0.6933143860469797,48,,,,,referencia
+precision,final,balanceamento,smote,False,0.5315695855538157,48,0.0,0.0,48.0,-0.161744800493164,0V 0E 48D
+precision,final,balanceamento,subamostragem,False,0.5406937225163891,48,0.0,0.0,48.0,-0.1526206635305906,0V 0E 48D
