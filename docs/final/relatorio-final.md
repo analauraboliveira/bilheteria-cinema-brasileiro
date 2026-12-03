@@ -1,33 +1,32 @@
 # Previsão de sucesso de bilheteria de filmes brasileiros a partir de atributos conhecidos antes da estreia
 
-Grupo 11 — CIN0144, Aprendizado de Máquina e Ciência de Dados
+Grupo 11. CIN0144, Aprendizado de Máquina e Ciência de Dados
 
 1st Ana Laura Barboza Oliveira dos Santos · 2nd Ana Raquel Rodrigues da Silva · 3rd Laura Virgínia do Nascimento Fonsêca
 
-Centro de Informática — UFPE, Recife, Brasil
+Centro de Informática, UFPE, Recife, Brasil
 
 ## Resumo
 
-O Brasil lançou 2.626 longas-metragens em sala entre 1995 e 2024, boa parte deles com
-fomento público, e a decisão de financiar um filme é tomada antes de qualquer sinal de
-mercado. Este trabalho trata a pergunta como classificação binária: um filme é sucesso
-quando o seu público supera o percentil 75 do público dos filmes brasileiros do ano
-anterior, e o modelo só pode usar o que se sabe antes da estreia. A base reúne 2.590 filmes
-com alvo definido, 18 atributos de origem e 25,3% de positivos, a partir de dados abertos da
-ANCINE. Oito classificadores — kNN, árvore de decisão, regressão logística, Gaussian Naive
-Bayes, perceptron de múltiplas camadas, floresta aleatória, bagging e boosting — são
-comparados sobre a mesma partição de dez folds estratificados, com busca de hiperparâmetro
-aninhada em cinco folds internos e seleção pela área sob a curva ROC. A maior AUC média é da
-floresta, 0,883, e o melhor posto médio é do boosting; o teste de Friedman rejeita a
-equivalência dos oito, mas o pós-teste de Nemenyi não separa os seis primeiros colocados, e
-a distância entre o primeiro e o oitavo, 0,030 de AUC, é menor que o desvio entre folds do
-oitavo. Uma ablação fatorial de quatro fatores por modelo mostra que a escolha de
-pré-processamento move a AUC de 0,135 a 0,260, de quatro a nove vezes mais que a escolha de
-algoritmo, e que o arranjo decisivo não é uma técnica isolada, mas a combinação de análise
-de componentes principais sobre matriz não padronizada. Treinando até 2017 e testando de
-2018 em diante, todos os modelos perdem de 0,056 a 0,087 de AUC e o boosting passa à frente.
-A conclusão é de grupos e não de vencedor único: os três ensembles no topo, logística, MLP e
-kNN indistinguíveis deles, árvore e Naive Bayes atrás.
+O Brasil lançou 2.626 longas-metragens em sala entre 1995 e 2024, boa parte deles com fomento
+público, e a decisão de financiar um filme é tomada antes de qualquer sinal de mercado. Este
+trabalho trata a pergunta como classificação binária: um filme é sucesso quando o seu público
+supera o percentil 75 do público dos filmes brasileiros do ano anterior, e o modelo só pode
+usar o que se sabe antes da estreia. A base reúne 2.590 filmes com alvo definido, 18 atributos
+de origem e 25,3% de positivos, a partir de dados abertos da ANCINE. São comparados oito
+classificadores: kNN, árvore de decisão, regressão logística, Gaussian Naive Bayes, perceptron
+de múltiplas camadas, floresta aleatória, bagging e boosting. Todos sobre a mesma partição de
+dez folds estratificados, com busca de hiperparâmetro aninhada em cinco folds internos e
+seleção pela área sob a curva ROC. A maior AUC média é da floresta, 0,883, e o melhor posto
+médio é do boosting; o teste de Friedman rejeita a equivalência dos oito, mas o pós-teste de
+Nemenyi não separa os seis primeiros colocados, e a distância entre o primeiro e o oitavo,
+0,030 de AUC, é menor que o desvio entre folds do oitavo. Uma ablação fatorial de quatro
+fatores por modelo mostra que a escolha de pré-processamento move a AUC de 0,135 a 0,260, de
+quatro a nove vezes mais que a escolha de algoritmo, e que o arranjo decisivo não é uma técnica
+isolada, mas a combinação de análise de componentes principais sobre matriz não padronizada.
+Treinando até 2017 e testando de 2018 em diante, todos os modelos perdem de 0,056 a 0,087 de
+AUC e o boosting passa à frente. A conclusão é de grupos e não de vencedor único: os três
+ensembles no topo, logística, MLP e kNN indistinguíveis deles, árvore e Naive Bayes atrás.
 
 **Palavras-chave:** aprendizado de máquina, classificação supervisionada, bilheteria,
 cinema brasileiro, validação cruzada aninhada, pré-processamento, comparação de
@@ -77,11 +76,10 @@ trabalhos futuros.
 
 ### A. Algoritmos de classificação
 
-A classificação supervisionada consiste em aprender uma função de decisão a partir de
-exemplos rotulados. Os oito algoritmos avaliados cobrem princípios diferentes — método
-baseado em instância, modelo linear, modelo probabilístico, rede neural, árvore e três formas
-de combinar árvores —, e cada um explora uma propriedade distinta da base descrita na seção
-III.
+A classificação supervisionada consiste em aprender uma função de decisão a partir de exemplos
+rotulados. Os oito algoritmos avaliados cobrem princípios diferentes: método baseado em
+instância, modelo linear, modelo probabilístico, rede neural, árvore e três formas de combinar
+árvores. Cada um explora uma propriedade distinta da base descrita na seção III.
 
 **1) k-vizinhos mais próximos (kNN).** O kNN não ajusta modelo: o ajuste guarda a base de
 treino, e a decisão acontece na predição, medindo a distância do filme novo a todos os de
@@ -95,10 +93,10 @@ errar; com k grande a previsão converge para a proporção da região, e numa b
 positivos o voto da maioria devolve fracasso em quase toda parte. A faixa vai de 1 a 51, só
 ímpares, porque com duas classes um k par admite empate e o desempate da biblioteca é a ordem
 dos rótulos, não decisão de modelagem. O peso do voto é uniforme ou inverso à distância, e o
-segundo devolve parte da resolução que o k grande tira. A métrica é euclidiana ou Manhattan:
-a euclidiana soma quadrados e é dominada pela coluna de maior diferença, a Manhattan
-distribui a influência e costuma degradar mais devagar em dimensão alta [3] — e a nossa
-matriz chega a 84 colunas.
+segundo devolve parte da resolução que o k grande tira. A métrica é euclidiana ou Manhattan: a
+euclidiana soma quadrados e é dominada pela coluna de maior diferença, a Manhattan distribui a
+influência e costuma degradar mais devagar em dimensão alta [3], e a nossa matriz chega a 84
+colunas.
 
 A propriedade que mais importa aqui é que a distância não tem unidade: o algoritmo soma
 diferenças de colunas incomparáveis, o ano de 1996 a 2024, a contagem de filmes anteriores da
@@ -128,8 +126,8 @@ uma soma ponderada das entradas mais um termo constante, seguida de uma ativaç�
 seguinte recebe a saída da anterior. O que torna o empilhamento útil é a não-linearidade no
 meio; sem ela a rede colapsa num Perceptron só. Os pesos são ajustados por descida de
 gradiente, com o erro propagado da saída para trás [7]. Ao contrário do kNN, a MLP tem função
-de perda e parâmetros estimados, o que inverte o perfil de custo — treino caro e iterativo,
-predição barata — e introduz um modo de falha que o kNN não tem, o treino que não converge
+de perda e parâmetros estimados, o que inverte o perfil de custo, com treino caro e iterativo e
+predição barata, e introduz um modo de falha que o kNN não tem, o treino que não converge
 dentro do orçamento de épocas.
 
 Quatro hiperparâmetros entraram na busca. A arquitetura é o tamanho do espaço de hipóteses:
@@ -146,10 +144,10 @@ critério de parada não é obviamente bom.
 **5) Árvore de decisão.** A árvore [8] divide a base com uma pergunta por vez sobre um único
 atributo e repete a divisão em cada metade até um critério de parada, escolhendo em cada nó,
 entre todos os atributos e limiares, a pergunta que mais reduz a impureza dos filhos, medida
-por Gini ou entropia — ambas nulas num nó puro e máximas com as classes meio a meio. A
-escolha é gulosa, cada corte é o melhor naquele nó sem olhar adiante, e por isso a árvore
-encontrada não é necessariamente a melhor possível. A previsão é a proporção de sucessos na
-folha em que o filme cai.
+por Gini ou entropia, ambas nulas num nó puro e máximas com as classes meio a meio. A escolha é
+gulosa, cada corte é o melhor naquele nó sem olhar adiante, e por isso a árvore encontrada não
+é necessariamente a melhor possível. A previsão é a proporção de sucessos na folha em que o
+filme cai.
 
 Daí vêm as duas propriedades que decidem como a árvore é preparada. Escala não importa: um
 corte compara um atributo com um limiar, e transformação que preserve a ordem preserva os
@@ -167,12 +165,12 @@ a média das probabilidades: árvores fundas têm viés baixo, e a média manté
 variância, tanto mais quanto menos correlacionados os erros. Cerca de 37% dos filmes ficam de
 fora de cada reamostra, o que já dá diversidade.
 
-A floresta aleatória acrescenta uma segunda fonte de diversidade. Se um atributo é muito
-melhor que os outros, todas as árvores do bagging começam por ele e erram juntas; a floresta
-[10], [11] sorteia, a cada nó, um subconjunto dos atributos do corte. Cada árvore fica pior
-sozinha, mas ficam menos parecidas e a média melhora. A fração sorteada é o hiperparâmetro
-central, e com 100% a floresta volta a ser o bagging — que tem módulo próprio justamente para
-medir quanto do ganho vem do sorteio e quanto vem das reamostras.
+A floresta aleatória acrescenta uma segunda fonte de diversidade. Se um atributo é muito melhor
+que os outros, todas as árvores do bagging começam por ele e erram juntas; a floresta [10],
+[11] sorteia, a cada nó, um subconjunto dos atributos do corte. Cada árvore fica pior sozinha,
+mas ficam menos parecidas e a média melhora. A fração sorteada é o hiperparâmetro central, e
+com 100% a floresta volta a ser o bagging, que tem módulo próprio justamente para medir quanto
+do ganho vem do sorteio e quanto vem das reamostras.
 
 O boosting [12] constrói árvores em sequência: cada nova é ajustada ao erro que a soma das
 anteriores deixou, no gradient boosting ao gradiente da função de perda, e entra na soma
@@ -199,7 +197,7 @@ sobre a matriz que o modelo vê.
 completamente aleatória, aleatória dado o que se observa, e não aleatória, quando o motivo da
 falta está ligado ao próprio valor. Nesta base pesa mais um quarto caso, a ausência estrutural:
 o histórico de sucesso da direção falta em 67,9% dos filmes porque a direção nunca tinha
-lançado filme — o valor não existe, não foi perdido. Duas estratégias foram testadas, ambas
+lançado filme: o valor não existe, não foi perdido. Duas estratégias foram testadas, ambas
 ajustadas só no treino de cada fold. A primeira imputa a mediana do treino nas numéricas e a
 categoria mais frequente nas categóricas; mediana e não média porque as contagens de fomento
 têm cauda longa, e o custo é tratar o estreante como alguém de reputação mediana. A segunda
@@ -264,7 +262,7 @@ mercado. São 2.626 filmes e 35 colunas, todas de fontes abertas, sem cadastro n
 acesso, com o arquivo bruto versionado no repositório. A Tabela I descreve o vetor
 preditivo.
 
-**Tabela I — Composição do vetor preditivo.**
+**Tabela I. Composição do vetor preditivo.**
 
 | grupo | variáveis | qtde. |
 |---|---|---|
@@ -289,8 +287,8 @@ separa os filmes de circuito limitado dos lançamentos comerciais na altura do p
 68,7. O número de lançamentos cresceu catorze vezes entre 1995 e 2024 e o público mediano
 por filme caiu quinze vezes, boa parte por documentários de circuito limitado.
 
-Fora dos históricos, a maior ausência é de 0,46%, nas colunas de fomento. Nos históricos ela
-é alta — 67,9% na direção, 59,6% na produtora e 20,8% na distribuidora — e estrutural: em
+Fora dos históricos, a maior ausência é de 0,46%, nas colunas de fomento. Nos históricos ela é
+alta, 67,9% na direção, 59,6% na produtora e 20,8% na distribuidora, e também estrutural: em
 mais de 99,8% dos casos a entidade nunca tinha lançado filme antes. Não é dado perdido, é
 estreia, e o tratamento precisa deixar o modelo ver isso.
 
@@ -308,16 +306,16 @@ entram pelos históricos e pelas contagens, e não como categorias; as nominais 
 passam por uma coluna por categoria, com agrupamento das raras, ou por encoding pelo alvo,
 conforme o modelo.
 
-**2) Mudança de alvo.** O enunciado sugere definir sucesso como público acima da mediana.
-Com a mediana global, 85,6% dos filmes dos anos 1990 são sucesso e só 26,3% dos anos 2020: o
-modelo aprende o calendário. A mediana do próprio ano resolve isso, mas só se conhece depois
-de todas as estreias do ano, e separa filmes pequenos de filmes pequenos. O alvo adotado é o
-percentil 75 do público dos filmes brasileiros do ano anterior, perto da fronteira entre as
-duas populações e já publicado no dia da estreia. Ficam 2.590 filmes com alvo — saem 22 sem
-público informado e 14 de 1995, que não têm ano anterior — e 25,3% deles são sucesso. A
-proporção fica entre 23,0% e 29,1% nas quatro décadas, porque o limiar acompanha o ano;
-dentro da década de 2020 ela oscila de 10,2% em 2020 a 34,9% em 2021, efeito de um limiar
-que vem de um ano de mercado muito diferente.
+**2) Mudança de alvo.** O enunciado sugere definir sucesso como público acima da mediana. Com a
+mediana global, 85,6% dos filmes dos anos 1990 são sucesso e só 26,3% dos anos 2020: o modelo
+aprende o calendário. A mediana do próprio ano resolve isso, mas só se conhece depois de todas
+as estreias do ano, e separa filmes pequenos de filmes pequenos. O alvo adotado é o percentil
+75 do público dos filmes brasileiros do ano anterior, perto da fronteira entre as duas
+populações e já publicado no dia da estreia. Ficam 2.590 filmes com alvo, já que saem 22 sem
+público informado e 14 de 1995, que não têm ano anterior, e 25,3% deles são sucesso. A
+proporção fica entre 23,0% e 29,1% nas quatro décadas, porque o limiar acompanha o ano; dentro
+da década de 2020 ela oscila de 10,2% em 2020 a 34,9% em 2021, efeito de um limiar que vem de
+um ano de mercado muito diferente.
 
 ### B. Protocolo experimental
 
@@ -344,7 +342,7 @@ folha comparam fronteiras locais e níveis de complexidade; regularização e su
 investigam variância e estabilidade numérica; redes e ensembles foram limitados para adequar a
 capacidade aos 2.331 filmes de treino de cada fold.
 
-**Tabela II — Espaço de busca dos oito classificadores.**
+**Tabela II. Espaço de busca dos oito classificadores.**
 
 | modelo | parâmetros e valores | estratégia |
 |---|---|---|
@@ -367,8 +365,7 @@ A Tabela III traz a configuração mais frequente nas dez buscas internas, com d
 interna, só como ponte para as análises posteriores; nenhum parâmetro foi escolhido pela
 avaliação externa.
 
-**Tabela III — Configuração representativa de cada modelo, pela moda das dez buscas
-internas.**
+**Tabela III. Configuração representativa de cada modelo, pela moda das dez buscas internas.**
 
 | modelo | configuração |
 |---|---|
@@ -425,7 +422,7 @@ médias pesam igual cada fold.
 A Tabela IV traz os oito modelos por seis métricas, cada célula como média mais ou menos
 desvio-padrão amostral sobre os dez folds externos, em ordem decrescente de AUC.
 
-**Tabela IV — Desempenho externo nos dez folds (média ± desvio-padrão amostral).**
+**Tabela IV. Desempenho externo nos dez folds (média ± desvio-padrão amostral).**
 
 | # | modelo | AUC | precisão média | F1 | revocação | precisão | acurácia |
 |---|---|---|---|---|---|---|---|
@@ -471,7 +468,7 @@ postos, calculada no código e conferida contra a tabela publicada por Demšar [
 possíveis, o Nemenyi separa sete, e todos os sete envolvem a árvore ou o Naive Bayes
 (Tabela V).
 
-**Tabela V — Os sete pares separados pelo pós-teste de Nemenyi, de 28 possíveis. A diferença
+**Tabela V. Os sete pares separados pelo pós-teste de Nemenyi, de 28 possíveis. A diferença
 crítica é 3,320 postos.**
 
 | par | distância entre postos |
@@ -484,14 +481,14 @@ crítica é 3,320 postos.**
 | boosting × árvore | 3,6 |
 | floresta × árvore | 3,5 |
 
-Nenhum par entre os seis primeiros colocados é separado. Em grupos de modelos que o teste
-não consegue distinguir entre si, o resultado são três faixas sobrepostas: a primeira com
-boosting, floresta, bagging, logística, MLP e kNN; a segunda com bagging, logística, MLP,
-kNN e árvore; a terceira com kNN, árvore e Naive Bayes. A sobreposição é o resultado, não um
-defeito da apresentação: o kNN aparece nas três faixas, e o bagging, a logística e a MLP
-aparecem em duas. O que o teste autoriza a afirmar é estreito — que os três ensembles e a
-logística são melhores que o Naive Bayes, e que os dois melhores ensembles são melhores que
-a árvore isolada. Nada além disso. A Fig. 2 desenha essas faixas.
+Nenhum par entre os seis primeiros colocados é separado. Em grupos de modelos que o teste não
+consegue distinguir entre si, o resultado são três faixas sobrepostas: a primeira com boosting,
+floresta, bagging, logística, MLP e kNN; a segunda com bagging, logística, MLP, kNN e árvore; a
+terceira com kNN, árvore e Naive Bayes. A sobreposição é o resultado, não um defeito da
+apresentação: o kNN aparece nas três faixas, e o bagging, a logística e a MLP aparecem em duas.
+O que o teste autoriza a afirmar é estreito: que os três ensembles e a logística são melhores
+que o Naive Bayes, e que os dois melhores ensembles são melhores que a árvore isolada. Nada
+além disso. A Fig. 2 desenha essas faixas.
 
 ![Fig. 2. Diagrama de diferença crítica. Modelos ligados pela mesma barra não são separados pelo pós-teste.](../../reports/figuras/final/fig-al-diferenca-critica.png)
 
@@ -546,7 +543,7 @@ dez folds de teste, com corte em 0,5.
 
 ![Fig. 4. Matrizes de confusão médias dos oito modelos, em contagens por fold.](../../reports/figuras/final/fig-lf-matrizes.png)
 
-**Tabela VI — Matriz de confusão média em contagens por fold, e as taxas que dela decorrem.**
+**Tabela VI. Matriz de confusão média em contagens por fold, e as taxas que dela decorrem.**
 
 | modelo | VN | FP | FN | VP | especificidade | revocação | precisão |
 |---|---|---|---|---|---|---|---|
@@ -597,10 +594,10 @@ principal e interação de uma vez.
 Cinco dos oito modelos reajustam um hiperparâmetro em cada célula, na grade reduzida ao
 parâmetro que conversa com os fatores: vizinhos no kNN, termo de regularização na MLP e na
 logística, folha mínima na árvore, suavização de variância no Naive Bayes. O melhor valor
-depende do fator — numa escala crua a distância vira a coluna de maior amplitude e vizinhança
-grande só soma ruído —, de modo que congelar o k faria a falta de escala parecer pior do que
-é. Bagging, boosting e floresta entram congelados, por custo, e para eles o efeito medido é
-limite superior: a técnica vale até X, não vale X.
+depende do fator, já que numa escala crua a distância vira a coluna de maior amplitude e
+vizinhança grande só soma ruído, de modo que congelar o k faria a falta de escala parecer pior
+do que é. Bagging, boosting e floresta entram congelados, por custo, e para eles o efeito
+medido é limite superior: a técnica vale até X, não vale X.
 
 O reajuste só cumpre o que promete se o ótimo estiver dentro da grade, e num caso não
 estava. A suavização do Naive Bayes multiplica a maior variância entre as colunas, logo não é
@@ -612,8 +609,8 @@ tocar na busca oficial nem nos números das subseções IV-A e IV-B.
 ligado menos a média das oito com ele desligado (Tabela VII); os dois lados têm oito células
 por construção, e há teste que confere o equilíbrio.
 
-**Tabela VII — Efeito principal de cada fator sobre a AUC, por modelo. Em negrito, o fator
-de maior efeito absoluto. A última coluna diz se o modelo reajusta hiperparâmetro dentro da
+**Tabela VII. Efeito principal de cada fator sobre a AUC, por modelo. Em negrito, o fator de
+maior efeito absoluto. A última coluna diz se o modelo reajusta hiperparâmetro dentro da
 célula.**
 
 | modelo | escala | encoding | balanceamento | seleção | reajusta |
@@ -639,7 +636,7 @@ Lida de frente, a Tabela VII diz que a padronização ajuda os oito, o que contr
 onde há projeção padronizar muda o resultado de qualquer modelo. Separando as metades (Tabela
 VIII), a contradição desaparece.
 
-**Tabela VIII — Efeito da escala sobre a AUC, separado pelas duas metades do cubo.**
+**Tabela VIII. Efeito da escala sobre a AUC, separado pelas duas metades do cubo.**
 
 | modelo | escala, sem componentes principais | escala, com componentes principais |
 |---|---|---|
@@ -660,17 +657,16 @@ estimando média e variância por coluna. Esses cinco zeros conferem o cubo inte
 seria improvável a aritmética errar justo onde a teoria diz qual número tem de sair.
 
 Sobram dois modelos para os quais a padronização vale por si, e são os dois que a teoria
-aponta: o kNN com 0,053, porque mede distância, e a logística com 0,048, porque a
-regularização penaliza coeficientes de colunas em unidades diferentes como se fossem
-comparáveis. A MLP, com 0,0020, fica junto dos invariantes — o resultado que mais contraria o
-que se esperaria de uma rede —, e isso depende de a regularização ser reajustada dentro da
-célula.
+aponta: o kNN com 0,053, porque mede distância, e a logística com 0,048, porque a regularização
+penaliza coeficientes de colunas em unidades diferentes como se fossem comparáveis. A MLP, com
+0,0020, fica junto dos invariantes, e é o resultado que mais contraria o que se esperaria de
+uma rede; isso depende de a regularização ser reajustada dentro da célula.
 
 **4) Sensibilidade de cada modelo.** A Tabela IX traz a amplitude entre a melhor e a pior
 das 16 células, por modelo: para quem o pré-processamento decide.
 
-**Tabela IX — Amplitude entre a melhor e a pior célula do cubo, por modelo, e distância de
-cada extremo à célula de referência.**
+**Tabela IX. Amplitude entre a melhor e a pior célula do cubo, por modelo, e distância de cada
+extremo à célula de referência.**
 
 | modelo | amplitude | pior célula | melhor célula | reajusta |
 |---|---|---|---|---|
@@ -702,8 +698,8 @@ padronização por mérito próprio.
 **5) Interações.** A interação que motivou o desenho reaparece nos oito modelos, sem exceção
 (Tabela X).
 
-**Tabela X — Custo da projeção em componentes principais, com e sem padronização, e a
-interação entre os dois fatores.**
+**Tabela X. Custo da projeção em componentes principais, com e sem padronização, e a interação
+entre os dois fatores.**
 
 | modelo | projeção sem escala | projeção com escala | interação |
 |---|---|---|---|
@@ -724,10 +720,10 @@ modelos, e uma medição de uma etapa por vez teria reportado a média dos dois 
 oito casos de oito.
 
 A razão é geométrica e vale para qualquer modelo, o que explica a ausência de exceções: a
-componente principal maximiza variância, e sem padronização a variância é dominada pela
-coluna de maior amplitude bruta. As primeiras componentes descrevem essa coluna em vez da
-estrutura dos dados, e o que chega ao modelo já perdeu o sinal — por isso até os invariantes
-a escala sofrem, já que o estrago acontece antes deles.
+componente principal maximiza variância, e sem padronização a variância é dominada pela coluna
+de maior amplitude bruta. As primeiras componentes descrevem essa coluna em vez da estrutura
+dos dados, e o que chega ao modelo já perdeu o sinal, e por isso até os invariantes a escala
+sofrem, já que o estrago acontece antes deles.
 
 Duas outras famílias de interação passam o critério de força, ambas condicionadas à escala e
 pequenas perto da primeira. O descarte de maioria conversa com a escala em seis modelos:
@@ -746,7 +742,7 @@ sobre matriz não padronizada, e isso não é um fator, é um par.
 cinco. Três rodadas: a oficial da entrega anterior, uma de controle com cinco folds nesta
 máquina, para separar protocolo de ambiente, e a final em dez folds (Tabela XI).
 
-**Tabela XI — Reexecução da grade de 144 combinações sob três condições.**
+**Tabela XI. Reexecução da grade de 144 combinações sob três condições.**
 
 | rodada | desvio típico | combinações que empatam com o baseline |
 |---|---|---|
@@ -755,12 +751,12 @@ máquina, para separar protocolo de ambiente, e a final em dez folds (Tabela XI)
 | final, dez folds | 0,0300 | 129 |
 
 Nenhuma das nove conclusões mudou de sinal, e cinco se mantiveram palavra por palavra. Três
-passaram de perde para empata — marcar ausência, descartar maioria e selecionar por
-informação mútua — e nos três o ganho médio é idêntico até a quarta casa: afrouxou a régua
-com o desvio maior, não a conclusão. O ambiente mexeu em um caso, o encoding pelo alvo, que
-passa de vence a empata entre a rodada oficial e a de controle, com 0,0074 contra 0,0075. Sem
-a rodada de controle, comparar a oficial com a de dez folds teria reportado quatro conclusões
-alteradas, atribuindo ao protocolo uma mudança que foi do ambiente.
+passaram de perde para empata, que são marcar ausência, descartar maioria e selecionar por
+informação mútua, e nos três o ganho médio é idêntico até a quarta casa: afrouxou a régua com o
+desvio maior, não a conclusão. O ambiente mexeu em um caso, o encoding pelo alvo, que passa de
+vence a empata entre a rodada oficial e a de controle, com 0,0074 contra 0,0075. Sem a rodada
+de controle, comparar a oficial com a de dez folds teria reportado quatro conclusões alteradas,
+atribuindo ao protocolo uma mudança que foi do ambiente.
 
 ### D. Robustez
 
@@ -774,7 +770,7 @@ baseline caiu de 0,827 para 0,588 de AUC e a melhor combinação de 0,853 para 0
 
 ![Fig. 6. AUC nos dez folds contra AUC na partição temporal. Todos os modelos ficam abaixo da diagonal.](../../reports/figuras/final/fig-lf-robustez-temporal.png)
 
-**Tabela XII — Validação temporal: treino até 2017, teste de 2018 em diante.**
+**Tabela XII. Validação temporal: treino até 2017, teste de 2018 em diante.**
 
 | modelo | AUC temporal | AUC nos dez folds | otimismo | revocação temporal |
 |---|---|---|---|---|
@@ -810,7 +806,7 @@ da definição de sucesso, não do modelo.
 
 ![Fig. 7. AUC de cada modelo sob três cortes do alvo.](../../reports/figuras/final/fig-lf-robustez-limiar.png)
 
-**Tabela XIII — AUC por corte do alvo no público do ano anterior.**
+**Tabela XIII. AUC por corte do alvo no público do ano anterior.**
 
 | modelo | P50 | P75 | P90 |
 |---|---|---|---|
@@ -910,7 +906,7 @@ distribuidora e do gênero, mas não comprova causalidade.
 A Tabela XIV traz o tempo de parede da execução oficial, somado nos dez folds externos, com
 busca, ajuste final e predição medidos separadamente, para o melhor pipeline de cada modelo.
 
-**Tabela XIV — Custo em segundos, somado nos dez folds externos da execução oficial.**
+**Tabela XIV. Custo em segundos, somado nos dez folds externos da execução oficial.**
 
 | modelo | busca | ajuste final | predição |
 |---|---|---|---|
@@ -972,10 +968,11 @@ foi o que fez o balanceamento render tão pouco: sintetizar minoria custou 0,008
 descartar maioria 0,0014 na entrega anterior, e o descarte aparece nulo ou levemente negativo
 nos oito modelos da Tabela VII. Não há classe rara a resgatar; há um corte difícil.
 
-As escalas são incomparáveis entre colunas — ano, contagens com cauda longa, indicadores
-binários —, e é a propriedade que explica o maior efeito isolado da grade inteira. A dimensão
-é baixa: 18 atributos de origem, 84 colunas no pior caso do encoding, e por isso reduzir
-dimensão não ajudou ninguém: a base não tem o problema que a projeção e a seleção resolvem.
+As escalas são incomparáveis entre colunas, do ano às contagens com cauda longa e aos
+indicadores binários, e é a propriedade que explica o maior efeito isolado da grade inteira. A
+dimensão é baixa: 18 atributos de origem, 84 colunas no pior caso do encoding, e por isso
+reduzir dimensão não ajudou ninguém: a base não tem o problema que a projeção e a seleção
+resolvem.
 
 **2) O vencedor venceu por algoritmo ou por pipeline?** O cruzamento entre a posição na
 Tabela IV e a amplitude da Tabela IX responde: bem colocado e pouco sensível venceu por
@@ -987,11 +984,11 @@ sendo o modelo que menos se move quando a grade muda, com amplitude de 0,135, e 
 Bayes fica em último sendo o que mais se move, com 0,260. O vencedor venceu por algoritmo,
 não por pipeline.
 
-Há uma ressalva que empurra na direção contrária: os três modelos de menor amplitude —
-floresta, boosting e bagging — são os três que entram na ablação com hiperparâmetro
-congelado. Congelar não encolhe a amplitude, aumenta, porque o modelo que não se reajusta cai
-mais na célula hostil. A amplitude pequena deles foi medida apesar desse handicap, de modo
-que o resultado é conservador, não inflado.
+Há uma ressalva que empurra na direção contrária: os três modelos de menor amplitude, floresta,
+boosting e bagging, são os três que entram na ablação com hiperparâmetro congelado. Congelar
+não encolhe a amplitude, aumenta, porque o modelo que não se reajusta cai mais na célula
+hostil. A amplitude pequena deles foi medida apesar desse handicap, de modo que o resultado é
+conservador, não inflado.
 
 **3) Os métodos sensíveis à escala se separaram dos invariantes?** É a previsão que as
 propriedades da base autorizam: kNN e MLP dependem da geometria do espaço e deveriam liderar
@@ -1004,8 +1001,8 @@ separação é exata: árvore, boosting e floresta dão 0,0000, o bagging −0,0
 −0,0055, enquanto o kNN dá 0,0530 e a logística 0,0484. Na amplitude total, não: a MLP aparece
 em sexto e o kNN em terceiro, e no topo está o Naive Bayes, que é invariante a escala. A
 amplitude não mede escala, mede a distância entre a melhor e a pior célula, e a pior é a mesma
-para os oito, projeção sobre matriz não padronizada — arranjo que estraga qualquer modelo
-porque o estrago acontece antes dele. Ela mede, para todos, a profundidade do mesmo buraco.
+para os oito, projeção sobre matriz não padronizada, arranjo que estraga qualquer modelo porque
+o estrago acontece antes dele. Ela mede, para todos, a profundidade do mesmo buraco.
 
 A lição é que sensível ao pré-processamento não é uma grandeza só: o kNN é muito sensível à
 escala e pouco ao resto, o Naive Bayes é indiferente à escala e desaba na projeção, e um
@@ -1060,20 +1057,19 @@ desempenho, robustez, interpretabilidade e custo. As respostas são de grupos, n
 único.
 
 **Nenhum modelo vence sozinho.** A floresta tem a maior AUC média nos dez folds, 0,883, e o
-boosting o melhor posto médio, mas seis dos oito — os três ensembles, a logística, a MLP e o
-kNN — não se distinguem pelo pós-teste de Nemenyi, que sustenta apenas que ensembles e
+boosting o melhor posto médio, mas seis dos oito, que são os três ensembles, a logística, a MLP
+e o kNN, não se distinguem pelo pós-teste de Nemenyi, que sustenta apenas que ensembles e
 logística superam o Naive Bayes e que floresta e boosting superam a árvore isolada. Com 2.590
-filmes e dezoito atributos pré-estreia, uma AUC de 0,88 dá resposta parcial: os modelos
-ordenam bem os filmes, e com 10% de falsos positivos os ensembles encontram 71% dos
-sucessos.
+filmes e dezoito atributos pré-estreia, uma AUC de 0,88 dá resposta parcial: os modelos ordenam
+bem os filmes, e com 10% de falsos positivos os ensembles encontram 71% dos sucessos.
 
-**A ordem sobrevive ao futuro e à troca do alvo, em grupos.** Treinando até 2017 e testando
-de 2018 em diante, o boosting é o melhor, com AUC 0,824, seguido a 0,013 por MLP, bagging,
+**A ordem sobrevive ao futuro e à troca do alvo, em grupos.** Treinando até 2017 e testando de
+2018 em diante, o boosting é o melhor, com AUC 0,824, seguido a 0,013 por MLP, bagging,
 floresta, kNN e logística; árvore e Naive Bayes ficam de novo por último, perto de 0,77. O
 otimismo dos dez folds, de 0,056 a 0,087, é menor que o da entrega anterior, mas é real e
 atinge todos. Trocando o alvo para P50 ou P90, os três ensembles seguem nas três primeiras
-posições e árvore e Naive Bayes nas duas últimas. A conclusão estável é a de grupos —
-ensembles no topo, logística, MLP e kNN no meio, árvore e Naive Bayes atrás — e não a de um
+posições e árvore e Naive Bayes nas duas últimas. A conclusão estável é a de grupos, com
+ensembles no topo, logística, MLP e kNN no meio, árvore e Naive Bayes atrás, e não a de um
 vencedor: com diferenças de centésimos e um único teste temporal, a escolha entre floresta e
 boosting não é decidida pelos dados. O boosting tem a seu favor o melhor resultado temporal e
 um quinto do custo de busca da floresta; a logística, a sete milésimos da floresta nos dez
