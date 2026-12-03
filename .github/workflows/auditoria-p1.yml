@@ -1,0 +1,29 @@
+name: Auditoria Pessoa 1
+on:
+  push:
+    branches: [feat/p1-protocolo-logistica-naive-bayes]
+    paths: [.github/workflows/auditoria-p1.yml, src/auditar_p1.py]
+permissions:
+  contents: write
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt nbconvert ipykernel
+      - run: python src/auditar_p1.py
+      - run: jupyter nbconvert --to notebook --execute --inplace notebooks/Final_secoes_1_2_Ana_Laura.ipynb
+      - run: python src/montar_relatorio_final.py
+      - run: |
+          test -s docs/final/relatorio-final.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f reports/final/diagnostico_knn.csv notebooks/Final_secoes_1_2_Ana_Laura.ipynb
+          git commit -m "testes: registra auditoria e notebook executado [skip ci]"
+          git push
+          git tag final-resultados-v1
+          git push origin final-resultados-v1
+      - run: python -m unittest discover -s tests -v
