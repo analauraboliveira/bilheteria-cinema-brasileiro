@@ -1,0 +1,57 @@
+name: Validacao final
+on:
+  push:
+    branches: [feat/p1-protocolo-logistica-naive-bayes]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+  rodadas:
+    needs: testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        modelo: [logistica, naive_bayes, knn, mlp, arvore, bagging, floresta, boosting]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python src/executar_final.py --so ${{ matrix.modelo }} --destino final --refazer --jobs 2
+      - run: python src/executar_final.py --so ${{ matrix.modelo }} --destino final_repeticao --refazer --jobs 2
+      - name: Comparar resultados
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          a,b = [Path('reports') / x for x in ('final','final_repeticao')]
+          for nome in ['folds.csv','resultados_por_fold.csv','matrizes_confusao.csv','roc_por_fold.csv','hiperparametros.csv']:
+              x,y = [pd.read_csv(p/nome) for p in (a,b)]
+              cols = [c for c in x if not c.startswith('tempo_')]
+              pd.testing.assert_frame_equal(x[cols], y[cols], rtol=1e-8, atol=1e-10)
+          assert (a/'melhores.json').read_text() == (b/'melhores.json').read_text()
+          print('Duas rodadas reproduzidas')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-${{ matrix.modelo }}
+          path: |
+            reports/final/
+            reports/final_repeticao/
