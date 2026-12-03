@@ -1,0 +1,50 @@
+{
+  "arvore": {
+    "modelo__class_weight": null,
+    "modelo__criterion": "gini",
+    "modelo__max_depth": 10,
+    "modelo__min_samples_leaf": 50
+  },
+  "bagging": {
+    "modelo__estimator__class_weight": "balanced",
+    "modelo__estimator__min_samples_leaf": 5,
+    "modelo__max_features": 0.5,
+    "modelo__max_samples": 0.5
+  },
+  "boosting": {
+    "modelo__class_weight": "balanced",
+    "modelo__l2_regularization": 10.0,
+    "modelo__learning_rate": 0.2,
+    "modelo__max_leaf_nodes": 7,
+    "modelo__min_samples_leaf": 10
+  },
+  "floresta": {
+    "modelo__class_weight": "balanced",
+    "modelo__max_features": "sqrt",
+    "modelo__min_samples_leaf": 10
+  },
+  "knn": {
+    "balanceamento": "passthrough",
+    "modelo__metric": "euclidean",
+    "modelo__n_neighbors": 41,
+    "modelo__weights": "uniform"
+  },
+  "logistica": {
+    "modelo__C": 0.1,
+    "modelo__class_weight": "balanced",
+    "modelo__penalty": "l2"
+  },
+  "mlp": {
+    "balanceamento": "passthrough",
+    "modelo__alpha": 10.0,
+    "modelo__early_stopping": false,
+    "modelo__hidden_layer_sizes": [
+      16
+    ],
+    "modelo__learning_rate_init": 0.001
+  },
+  "naive_bayes": {
+    "modelo__var_smoothing": 1e-12,
+    "quantis__ativar": false
+  }
+}
