@@ -2,8 +2,7 @@
 
 > Dona: Laura · Orçamento: 0,75 página
 >
-> **Estado: escrita, menos o efeito do pré-processamento**, que depende da ablação da §4.3 e
-> está marcado com `«falta: … ← origem»`.
+> **Estado: escrita.** O efeito do pré-processamento entrou com os números da ablação da §4.3.
 
 ## O que os resultados dizem
 
@@ -24,8 +23,14 @@ diferenças de centésimos e um único teste temporal, a escolha entre floresta 
 decidida pelos dados. O boosting tem a seu favor o melhor resultado temporal e um quinto do custo
 de busca da floresta, e a logística, a sete milésimos da floresta nos 10 folds, custa 4% dela.
 
-«falta: quanto do resultado é do pré-processamento, e se o efeito da normalização se repete fora
-do kNN e da MLP ← §4.3»
+**O pré-processamento pesa mais que a escolha do modelo.** Entre a melhor e a pior combinação do
+cubo da §4.3, a AUC varia 0,135 na floresta e 0,260 no naive Bayes, contra 0,030 entre o primeiro
+e o oitavo colocado nos 10 folds. O fator dominante não é a normalização: é não submeter matriz
+não padronizada ao PCA. E o efeito da normalização não se repete fora do kNN. Com o PCA
+desligado, os quatro modelos baseados em árvore dão exatamente 0,0000 e o naive Bayes −0,0055,
+enquanto a MLP, com 0,0020, fica junto dos invariantes; sobram o kNN, com 0,053, e a logística,
+com 0,048. A expectativa herdada da Entrega 2, de que a escala decide para kNN e MLP, vale para
+o kNN e para a logística, não para a MLP.
 
 **Todos os modelos se apoiam nos mesmos três atributos.** Distribuidora, gênero e histórico da
 distribuidora estão entre os cinco mais importantes por permutação nos oito modelos, e são também
