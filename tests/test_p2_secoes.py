@@ -132,9 +132,15 @@ class Coesao(unittest.TestCase):
         self.assertIn("e2/analise.py", texto("4-1-desempenho.md"))
 
     def test_as_ressalvas_conhecidas_estao_escritas(self):
-        """Tres limites ja medidos que nao podem sumir na revisao de texto."""
+        """Tres limites ja medidos que nao podem sumir na revisao de texto.
+
+        A marca do hiperparametro congelado era "limite inferior" e passou a ser
+        "limite superior" quando a ablacao rodou: o modelo congelado nao se
+        adapta a celula hostil, entao a distancia medida entre celulas e maior
+        que o fator sozinho, e a redacao correta e "vale ate X".
+        """
         quatro_quatro = texto("4-4-analise-dos-resultados.md")
-        for marca in ("0,087", "90%", "limite inferior"):
+        for marca in ("0,087", "90%", "limite superior"):
             self.assertIn(marca, quatro_quatro, marca)
 
 
