@@ -164,6 +164,30 @@ def celulas(l):
     return [c.strip() for c in l.strip().strip("|").split("|")]
 
 
+# Folha sobria: preto no branco e Arial em tudo, para quem vai imprimir ou
+# ler o relatorio fechado. Entra depois do estilo normal, so com --sobrio.
+SOBRIO = """
+:root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+  --fundo: #ffffff; --papel: #ffffff; --texto: #000000; --suave: #000000;
+  --linha: #9a9a9a; --destaque: #000000; --marca: #ffffff; --marca-linha: #9a9a9a;
+  --codigo-fundo: #f2f2f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #ffffff; --papel: #ffffff; --texto: #000000; --suave: #000000;
+    --linha: #9a9a9a; --destaque: #000000; --marca: #ffffff; --marca-linha: #9a9a9a;
+    --codigo-fundo: #f2f2f2;
+  }
+}
+body, h1, h2, h3, figcaption, table, th, td, .nota {
+  font-family: Arial, Helvetica, sans-serif;
+}
+body { font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000000; }
+code, pre { font-family: "Courier New", monospace; }
+"""
+
+
 def converter(texto, mover=None):
     linhas = texto.replace("\r\n", "\n").split("\n")
     saida, i = [], 0
@@ -300,7 +324,9 @@ MOLDE = """<!doctype html>
 def main():
     if len(sys.argv) < 3:
         raise SystemExit(__doc__.strip().splitlines()[-1].strip())
-    origem, destino = Path(sys.argv[1]), Path(sys.argv[2])
+    argumentos = [a for a in sys.argv[1:] if not a.startswith("--")]
+    sobrio = "--sobrio" in sys.argv
+    origem, destino = Path(argumentos[0]), Path(argumentos[1])
     # o caminho da figura no markdown e relativo a pasta da secao, e o HTML
     # pode sair em outra pasta. Sem reescrever, a imagem quebra em silencio
     def mover(caminho):
@@ -314,7 +340,8 @@ def main():
         return relativo.replace(os.sep, "/")
 
     titulo, corpo = converter(io.open(origem, encoding="utf-8").read(), mover)
-    pagina = MOLDE % {"titulo": html.escape(titulo), "estilo": ESTILO, "corpo": corpo}
+    estilo = ESTILO + SOBRIO if sobrio else ESTILO
+    pagina = MOLDE % {"titulo": html.escape(titulo), "estilo": estilo, "corpo": corpo}
     io.open(destino, "w", encoding="utf-8").write(pagina)
     print("%s -> %s  (%d caracteres, %d lacunas)"
           % (origem.name, destino, len(pagina),
