@@ -69,7 +69,25 @@ JUSTIFICATIVA = {
 # variancia vale 1 e o piso fica uniforme. Congelar a suavizacao faria a ablacao
 # chamar esse descasamento de efeito da escala. Reajustar dentro de cada celula
 # e o que separa os dois.
-GRADE_ABLACAO = {"modelo__var_smoothing": SUAVIZACOES}
+#
+# O reajuste precisa de faixa propria, mais larga que a da busca oficial, e esta
+# e uma limitacao declarada da secao 4.3. A execucao oficial nunca padroniza,
+# e nessa condicao a faixa de 1e-12 a 1e-6 cobre o otimo. A ablacao padroniza em
+# metade das celulas, e e isso que empurra o otimo para fora da faixa: com toda
+# variancia valendo 1, a suavizacao tem de ser ordens de grandeza maior para
+# fazer alguma coisa. Medido nos dez folds, com a faixa oficial a referencia e a
+# celula de escala escolhem o topo 1e-6 nos dez, ou seja a busca satura, e o
+# efeito de escala com o PCA desligado sai -0,1034, contra -0,0055 com a faixa
+# larga. Zero e o valor que a
+# deducao preve, porque um classificador que estima media e variancia por coluna
+# nao muda de fronteira quando a coluna e reescalada. O numero da faixa oficial
+# mede o alcance da grade, nao o fator.
+#
+# A faixa oficial fica intacta de proposito: alargar SUAVIZACOES mudaria o
+# espaco de busca que gerou melhores.json e, por tabela, os numeros ja
+# publicados das secoes 4.1 e 4.2.
+SUAVIZACOES_ABLACAO = [float(v) for v in np.logspace(-12, 0, 13)]
+GRADE_ABLACAO = {"modelo__var_smoothing": SUAVIZACOES_ABLACAO}
 
 
 def checar_grade():

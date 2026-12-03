@@ -209,11 +209,10 @@ class Figuras(unittest.TestCase):
 
     def test_grava_as_figuras_com_o_prefixo_combinado(self):
         folds = sintetico({"a": 0.90, "b": 0.82, "c": 0.70, "d": 0.65}, dp=0.01)
+        # As colunas sao as que ablacao.sensibilidade grava, uma linha por modelo.
         sens = pd.DataFrame([
-            {"modelo": "a", "eixo": "escala", "amplitude": 0.08},
-            {"modelo": "a", "eixo": "encoding", "amplitude": 0.01},
-            {"modelo": "b", "eixo": "escala", "amplitude": 0.00},
-            {"modelo": "b", "eixo": "encoding", "amplitude": 0.02},
+            {"modelo": "a", "amplitude": 0.08, "pior": -0.07, "melhor": 0.01},
+            {"modelo": "b", "amplitude": 0.02, "pior": -0.02, "melhor": 0.00},
         ])
         with tempfile.TemporaryDirectory() as pasta:
             caminhos = af.figuras(folds, pasta, sens)

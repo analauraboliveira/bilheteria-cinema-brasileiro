@@ -1,0 +1,11 @@
+modelo,hiperparametro,borda,valor,pontos_da_grade,fracao_na_borda,fracao_com_escala,fracao_sem_escala,assimetria
+arvore,modelo__min_samples_leaf,menor,1.0,3,0.025,0.0,0.05,-0.05
+arvore,modelo__min_samples_leaf,maior,50.0,3,0.7125,0.8125,0.6125,0.19999999999999996
+knn,modelo__n_neighbors,menor,1.0,26,0.0,0.0,0.0,0.0
+knn,modelo__n_neighbors,maior,51.0,26,0.175,0.1,0.25,-0.15
+logistica,modelo__C,menor,0.001,6,0.13125,0.15,0.1125,0.03749999999999999
+logistica,modelo__C,maior,100.0,6,0.1375,0.0,0.275,-0.275
+mlp,modelo__alpha,menor,0.0001,3,0.0375,0.0,0.075,-0.075
+mlp,modelo__alpha,maior,1.0,3,0.7875,0.95,0.625,0.32499999999999996
+naive_bayes,modelo__var_smoothing,menor,1e-12,13,0.075,0.0125,0.1375,-0.125
+naive_bayes,modelo__var_smoothing,maior,1.0,13,0.625,0.8875,0.3625,0.5249999999999999
