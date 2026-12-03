@@ -6,3 +6,5 @@ Evidência: reports/final/diagnostico_knn.csv. Notebook executado, montagem Mark
 
 ## Diagnóstico localizado
 Execução 47116726432: seis empates no limite k=7 no fold 6; somente o filme 1670 tem vizinhos empatados de classes diferentes (1121, classe 1; 1181, classe 0; distância 1,05224021). ball_tree reproduz exatamente a AUC histórica do fold; auto/brute reproduzem a atual. A implementação original da máquina histórica não pode ser inferida com certeza. O teste passa a verificar equivalência exata das probabilidades entre E2 e final no ambiente atual e reprodução histórica com ball_tree, sem mudar os modelos oficiais nem os CSVs. A reprodução histórica nos dez folds ainda depende do CI.
+
+A execução 47119593947 mostrou que ball_tree global também altera outros folds (média 0,8373191026518839). O teste revisado exige igualdade exata entre pipelines atuais e reprodução histórica por fold; alternativa ball_tree só é aceita se reproduzir o valor histórico e houver empate no limite com classes distintas. Não é uma alteração do algoritmo oficial nem uma afirmação de que o ambiente histórico usou ball_tree.
