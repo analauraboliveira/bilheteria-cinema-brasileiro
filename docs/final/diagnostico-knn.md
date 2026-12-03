@@ -1,0 +1,5 @@
+# Auditoria da reprodução do kNN da E2
+
+Execução 47113723533: a partição histórica e atual coincide em todos os dez folds. Os pipelines E2 e final com k=7 produzem probabilidades idênticas em todos os folds. Nove AUCs históricas coincidem; somente o fold de índice 6 difere (0,8641859004553305 contra 0,864656932014445). A média histórica é 0,837389757385751 e a atual 0,8374368605416626. A reprodução com Windows e versões registradas na E2 também divergiu. Não há evidência suficiente para atribuir a causa a empate de distância, versão de biblioteca ou erro de gravação. Os escores históricos individuais não estão disponíveis nesta auditoria; não se deve alterar o CSV histórico nem afrouxar o teste sem acordo com a responsável pela E2.
+
+Evidência: reports/final/diagnostico_knn.csv. Notebook executado, montagem Markdown e ajuste/predição dos oito pipelines passaram. Tag final-resultados-v1 aponta para 9bfdb3df1f8159d0a8ae2c3887c7b80261b4f379. Suíte: 178 aprovados, uma falha histórica e um teste de relatório ignorado (22 lacunas de outras seções).
