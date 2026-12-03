@@ -1,0 +1,76 @@
+|--- distribuidora <= 0.438
+|   |--- origem_do_fomento <= 0.429
+|   |   |--- distribuidora <= 0.162
+|   |   |   |--- origem_do_fomento <= 0.107
+|   |   |   |   |--- weights: [80.000, 13.000] class: 0
+|   |   |   |--- origem_do_fomento >  0.107
+|   |   |   |   |--- hist_distribuidora <= 4.103
+|   |   |   |   |   |--- origem_do_fomento <= 0.298
+|   |   |   |   |   |   |--- hist_produtora <= 4.501
+|   |   |   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |   |   |--- hist_produtora >  4.501
+|   |   |   |   |   |   |   |--- weights: [46.000, 4.000] class: 0
+|   |   |   |   |   |--- origem_do_fomento >  0.298
+|   |   |   |   |   |   |--- genero <= 0.206
+|   |   |   |   |   |   |   |--- weights: [72.000, 1.000] class: 0
+|   |   |   |   |   |   |--- genero >  0.206
+|   |   |   |   |   |   |   |--- weights: [67.000, 9.000] class: 0
+|   |   |   |   |--- hist_distribuidora >  4.103
+|   |   |   |   |   |--- weights: [64.000, 9.000] class: 0
+|   |   |--- distribuidora >  0.162
+|   |   |   |--- genero <= 0.302
+|   |   |   |   |--- ano <= 2020.500
+|   |   |   |   |   |--- filmes_distribuidora_antes <= 7.000
+|   |   |   |   |   |   |--- ano <= 2016.500
+|   |   |   |   |   |   |   |--- weights: [119.000, 0.000] class: 0
+|   |   |   |   |   |   |--- ano >  2016.500
+|   |   |   |   |   |   |   |--- weights: [49.000, 1.000] class: 0
+|   |   |   |   |   |--- filmes_distribuidora_antes >  7.000
+|   |   |   |   |   |   |--- weights: [47.000, 5.000] class: 0
+|   |   |   |   |--- ano >  2020.500
+|   |   |   |   |   |--- weights: [47.000, 14.000] class: 0
+|   |   |   |--- genero >  0.302
+|   |   |   |   |--- hist_distribuidora <= 4.445
+|   |   |   |   |   |--- filmes_diretor_antes <= 0.500
+|   |   |   |   |   |   |--- ano <= 2020.500
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |   |--- ano >  2020.500
+|   |   |   |   |   |   |   |--- weights: [55.000, 16.000] class: 0
+|   |   |   |   |   |--- filmes_diretor_antes >  0.500
+|   |   |   |   |   |   |--- weights: [70.000, 28.000] class: 0
+|   |   |   |   |--- hist_distribuidora >  4.445
+|   |   |   |   |   |--- weights: [31.000, 20.000] class: 0
+|   |--- origem_do_fomento >  0.429
+|   |   |--- filmes_distribuidora_antes <= 55.500
+|   |   |   |--- distribuidora <= 0.220
+|   |   |   |   |--- hist_produtora <= 4.133
+|   |   |   |   |   |--- weights: [46.000, 4.000] class: 0
+|   |   |   |   |--- hist_produtora >  4.133
+|   |   |   |   |   |--- weights: [61.000, 16.000] class: 0
+|   |   |   |--- distribuidora >  0.220
+|   |   |   |   |--- weights: [34.000, 17.000] class: 0
+|   |   |--- filmes_distribuidora_antes >  55.500
+|   |   |   |--- weights: [44.000, 35.000] class: 0
+|--- distribuidora >  0.438
+|   |--- genero <= 0.207
+|   |   |--- weights: [46.000, 8.000] class: 0
+|   |--- genero >  0.207
+|   |   |--- hist_diretor <= 5.331
+|   |   |   |--- hist_produtora <= 5.095
+|   |   |   |   |--- filmes_distribuidora_antes <= 6.500
+|   |   |   |   |   |--- weights: [42.000, 40.000] class: 0
+|   |   |   |   |--- filmes_distribuidora_antes >  6.500
+|   |   |   |   |   |--- distribuidora <= 0.749
+|   |   |   |   |   |   |--- coproducao <= 0.500
+|   |   |   |   |   |   |   |--- weights: [24.000, 51.000] class: 1
+|   |   |   |   |   |   |--- coproducao >  0.500
+|   |   |   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |   |--- distribuidora >  0.749
+|   |   |   |   |   |   |--- weights: [34.000, 42.000] class: 1
+|   |   |   |--- hist_produtora >  5.095
+|   |   |   |   |--- weights: [12.000, 73.000] class: 1
+|   |   |--- hist_diretor >  5.331
+|   |   |   |--- distribuidora <= 0.710
+|   |   |   |   |--- weights: [9.000, 46.000] class: 1
+|   |   |   |--- distribuidora >  0.710
+|   |   |   |   |--- weights: [1.000, 70.000] class: 1
