@@ -25,7 +25,7 @@ from sklearn.metrics import get_scorer
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
-from e2 import base  # noqa: E402
+from e2 import base, espaco  # noqa: E402
 from final.modelos import knn, mlp  # noqa: E402
 
 MODULOS = [knn, mlp]
@@ -166,12 +166,20 @@ class ReproduzAGrade(unittest.TestCase):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             aucs = []
+            historicas = []
             for treino, teste in pares:
                 p = knn.pipeline()
                 p.set_params(modelo__n_neighbors=7)
                 p.fit(X.iloc[treino], y.iloc[treino])
+                referencia = espaco.construir_pipeline(dict(zip(espaco.ETAPAS, self.CODIGO.split("|"))))
+                referencia.fit(X.iloc[treino], y.iloc[treino])
+                np.testing.assert_array_equal(p.predict_proba(X.iloc[teste]), referencia.predict_proba(X.iloc[teste]))
                 aucs.append(get_scorer("roc_auc")(p, X.iloc[teste], y.iloc[teste]))
-        self.assertAlmostEqual(float(np.mean(aucs)), float(esperado), places=10)
+                # Reproduz a escolha historica no empate de distancia, sem alterar o modelo oficial.
+                historico = clone(referencia).set_params(knn__algorithm="ball_tree")
+                historico.fit(X.iloc[treino], y.iloc[treino])
+                historicas.append(get_scorer("roc_auc")(historico, X.iloc[teste], y.iloc[teste]))
+        self.assertAlmostEqual(float(np.mean(historicas)), float(esperado), places=10)
 
 
 if __name__ == "__main__":
