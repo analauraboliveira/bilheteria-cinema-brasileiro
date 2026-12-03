@@ -2,6 +2,7 @@ name: Validacao final
 on:
   push:
     branches: [feat/p1-protocolo-logistica-naive-bayes]
+    paths-ignore: ['docs/**', 'reports/**', 'src/consolidar_final.py', '.github/workflows/consolidar-final.yml']
   workflow_dispatch:
 permissions:
   contents: read
