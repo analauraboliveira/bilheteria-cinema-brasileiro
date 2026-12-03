@@ -2,22 +2,37 @@
 
 > Dona: Laura · Orçamento: 0,75 página
 >
-> **Estado: esqueleto.** As limitações e os trabalhos futuros não dependem da execução final
-> e estão escritos. As conclusões dependem da §4.1 e da §4.4, e cada lacuna é marcada com
-> `«falta: … ← origem»`.
+> **Estado: escrita, menos o efeito do pré-processamento**, que depende da ablação da §4.3 e
+> está marcado com `«falta: … ← origem»`.
 
 ## O que os resultados dizem
 
-«falta: modelo de maior AUC e o grupo que empata com ele pela regra de empate e pelo pós-teste ←
-§4.1, `reports/final/analise/`»
+**Nenhum modelo vence sozinho.** A floresta tem a maior AUC média nos 10 folds, 0,883, e o
+boosting o melhor posto médio, mas seis dos oito modelos — os três ensembles, a logística, a MLP e
+o kNN — não se distinguem pelo Nemenyi. O que o teste sustenta é que os ensembles e a logística
+superam o naive Bayes e que floresta e boosting superam a árvore isolada (§4.1).
 
-«falta: se a ordem dos modelos se mantém na validação temporal e nos cortes P50 e P90 ←
-§4.2, `reports/final/robustez/`»
+**A ordem sobrevive ao futuro e à troca do alvo, em grupos.** Treinando até 2017 e testando de
+2018 em diante, o boosting é o melhor (AUC 0,824), seguido de perto por MLP, bagging, floresta,
+kNN e logística, todos a 0,013 dele; árvore e naive Bayes ficam de novo por último, perto de
+0,77. O otimismo dos 10 folds, de 0,056 a 0,087 conforme o modelo, é menor que o medido na
+Entrega 2, mas é real e atinge todos. Trocando o alvo para P50 ou P90, os três ensembles continuam
+nas três primeiras posições e árvore e naive Bayes nas duas últimas, com correlação de Spearman
+de 0,88 a 0,95 entre as ordens. A conclusão estável é a de grupos — ensembles no topo, um grupo
+intermediário de logística, MLP e kNN, árvore e naive Bayes atrás — e não a de um vencedor; com
+diferenças de centésimos e um único teste temporal, a escolha entre floresta e boosting não é
+decidida pelos dados. O boosting tem a seu favor o melhor resultado temporal e um quinto do custo
+de busca da floresta, e a logística, a sete milésimos da floresta nos 10 folds, custa 4% dela.
 
 «falta: quanto do resultado é do pré-processamento, e se o efeito da normalização se repete fora
 do kNN e da MLP ← §4.3»
 
-«falta: os atributos em que todos os modelos se apoiam ← §4.2, `reports/final/interpretacao/`»
+**Todos os modelos se apoiam nos mesmos três atributos.** Distribuidora, gênero e histórico da
+distribuidora estão entre os cinco mais importantes por permutação nos oito modelos, e são também
+os três maiores coeficientes da logística. O sucesso de público, nesta base, é antes de tudo uma
+questão de quem distribui e de que gênero é o filme; os atributos de fomento acrescentam pouco ao
+que a distribuidora já diz. Por isso os modelos falham no mesmo lugar: no documentário, com 5,6%
+de sucesso, nenhum encontra mais de 10% dos sucessos, contra 64% a 84% na ficção.
 
 ## Limitações
 
@@ -40,8 +55,8 @@ do limiar são lidos como indefinidos.
 limiar emprestado de outro ano faz a proporção de sucessos variar de 10,2% em 2020 a 34,9% em
 2021, e nada no alvo diz se um filme pequeno superou a expectativa de quem o financiou.
 
-**Documentário.** Quase nenhum documentário é sucesso pelo corte P75, e na Entrega 2 o melhor
-modelo encontrava 11,8% deles. Um único alvo para os dois gêneros favorece o que é comum na
+**Documentário.** Quase nenhum documentário é sucesso pelo corte P75, e nenhum dos oito
+modelos encontra mais de 10% deles (§4.2). Um único alvo para os dois gêneros favorece o que é comum na
 classe positiva.
 
 **Importância não é causa.** A permutação diz em que o modelo se apoia, não o que faz um filme ter
