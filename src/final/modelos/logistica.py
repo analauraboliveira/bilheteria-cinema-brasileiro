@@ -42,7 +42,17 @@ JUSTIFICATIVA = {
 }
 
 
+# Aqui a escala entra pela penalidade, que trata todas as colunas com o mesmo
+# criterio e so e defensavel se elas estiverem na mesma escala. Sem padronizar, a
+# coluna de amplitude grande ganha um peso numericamente pequeno e escapa da
+# punicao, enquanto a de amplitude pequena e punida por um peso que so e grande
+# na unidade dela. Quem absorve isso e o C, entao e ele que a ablacao reajusta
+# dentro de cada celula; congelado, o custo de nao padronizar sai inflado.
+GRADE_ABLACAO = {"modelo__C": C}
+
+
 def checar_grade():
     assert len(C) * 2 * 2 == BUSCA["pontos"]
     assert all(c > 0 for c in C)
+    assert set(GRADE_ABLACAO) <= set(GRADE)
     return True

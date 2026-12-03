@@ -62,7 +62,18 @@ JUSTIFICATIVA = {
 }
 
 
+# A ablacao liga e desliga a padronizacao, e sem este reajuste o resultado dela
+# mediria outra coisa. O scikit-learn soma a suavizacao multiplicada pela MAIOR
+# variancia entre as colunas, entao sem padronizar o piso vem da coluna de maior
+# amplitude bruta e esmaga as colunas pequenas, enquanto com padronizacao toda
+# variancia vale 1 e o piso fica uniforme. Congelar a suavizacao faria a ablacao
+# chamar esse descasamento de efeito da escala. Reajustar dentro de cada celula
+# e o que separa os dois.
+GRADE_ABLACAO = {"modelo__var_smoothing": SUAVIZACOES}
+
+
 def checar_grade():
     assert len(SUAVIZACOES) * 2 == BUSCA["pontos"]
     assert all(v > 0 for v in SUAVIZACOES)
+    assert set(GRADE_ABLACAO) <= set(GRADE)
     return True
