@@ -42,6 +42,10 @@ METRICAS = [PRINCIPAL, "average_precision", "f1", "recall", "precision", "accura
 ALFA = 0.05
 
 ENTRADA = base.RAIZ / "reports" / "final"
+# A ablacao grava em uma subpasta da entrada, e a figura sai para a pasta de
+# figuras do projeto, que e a convencao da E2 e a que as secoes citam.
+SUBPASTA_ABLACAO = "analise"
+FIGURAS = base.RAIZ / "reports" / "figuras" / "final"
 PREFIXO = "fig-al-"
 
 
@@ -219,7 +223,7 @@ def grupos_indistintos(folds, m=PRINCIPAL, alfa=ALFA):
 # Figuras
 # ---------------------------------------------------------------------------
 
-def figuras(folds, destino, ablacao=None, m=PRINCIPAL):
+def figuras(folds, destino=FIGURAS, ablacao=None, m=PRINCIPAL):
     """As figuras fig-al-* do projeto final. Devolve os caminhos gravados."""
     import matplotlib
     matplotlib.use("Agg")
@@ -268,21 +272,25 @@ def figuras(folds, destino, ablacao=None, m=PRINCIPAL):
     ax.invert_xaxis()
     grava(fig, "diferenca-critica")
 
-    # 3. a sensibilidade ao pre-processamento, modelo por eixo
+    # 3. a sensibilidade ao pre-processamento: de quanto cada modelo cai e sobe
+    # Uma linha por modelo, nao um mapa de calor por eixo: a ablacao resume cada
+    # modelo em uma amplitude so, e a assimetria entre o pior e o melhor arranjo
+    # e justamente a leitura que a secao 4.3 faz.
     if ablacao is not None and not ablacao.empty:
-        tab = ablacao.pivot(index="modelo", columns="eixo", values="amplitude")
-        tab = tab.loc[tab.sum(axis=1).sort_values(ascending=False).index]
-        fig, ax = plt.subplots(figsize=(1.3 * tab.shape[1] + 2.6, 0.45 * len(tab) + 1.6))
-        im = ax.imshow(tab.values, cmap="BuPu", aspect="auto")
-        ax.set_xticks(range(tab.shape[1]), tab.columns)
-        ax.set_yticks(range(len(tab)), tab.index)
-        for i in range(len(tab)):
-            for j in range(tab.shape[1]):
-                v = tab.values[i, j]
-                ax.text(j, i, "%.3f" % v, ha="center", va="center", fontsize=8,
-                        color="white" if v > np.nanmax(tab.values) * 0.6 else "#1a202c")
-        ax.grid(False)
-        fig.colorbar(im, ax=ax, label="amplitude em %s" % m.upper())
+        tab = ablacao.sort_values("amplitude")
+        y = list(range(len(tab)))
+        fig, ax = plt.subplots(figsize=(7.2, 0.45 * len(tab) + 1.6))
+        ax.barh(y, tab["pior"], color=analise.CINZA, label="pior arranjo")
+        ax.barh(y, tab["melhor"], color=analise.COR, label="melhor arranjo")
+        ax.set_yticks(y, list(tab["modelo"]))
+        ax.axvline(0, color="#1a202c", linewidth=1)
+        for i, linha in enumerate(tab.itertuples()):
+            ax.annotate("%.3f" % linha.amplitude, (linha.melhor, i),
+                        xytext=(5, 0), textcoords="offset points",
+                        va="center", fontsize=8)
+        ax.set_xlabel("%s da celula menos a da referencia  |  o numero e a amplitude"
+                      % m.upper())
+        ax.legend(loc="lower left", frameon=False, fontsize=8)
         ax.set_title("Quanto cada modelo se move quando o pre-processamento muda")
         grava(fig, "sensibilidade")
 
@@ -310,6 +318,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--entrada", default=str(ENTRADA))
     p.add_argument("--metrica", default=PRINCIPAL)
+    p.add_argument("--figuras", default=str(FIGURAS))
     p.add_argument("--sem-figuras", action="store_true")
     args = p.parse_args()
 
@@ -350,11 +359,13 @@ def main():
             print("  %s" % " = ".join(bloco))
 
     ablacao = None
-    caminho = pasta / "ablacao_sensibilidade.csv"
-    if caminho.exists():
-        ablacao = pd.read_csv(caminho)
-        print("\n== SENSIBILIDADE AO PRE-PROCESSAMENTO ==")
-        print(ablacao.to_string(index=False))
+    for caminho in (pasta / SUBPASTA_ABLACAO / "ablacao_sensibilidade.csv",
+                    pasta / "ablacao_sensibilidade.csv"):
+        if caminho.exists():
+            ablacao = pd.read_csv(caminho)
+            print("\n== SENSIBILIDADE AO PRE-PROCESSAMENTO ==")
+            print(ablacao.to_string(index=False))
+            break
 
     pasta.mkdir(parents=True, exist_ok=True)
     tabela(folds, m).to_csv(pasta / "modelos.csv", index=False)
@@ -363,7 +374,7 @@ def main():
     pd.DataFrame([f]).to_csv(pasta / "friedman.csv", index=False)
 
     if not args.sem_figuras:
-        for c in figuras(folds, pasta, ablacao, m):
+        for c in figuras(folds, Path(args.figuras), ablacao, m):
             print("figura: %s" % c)
 
 
