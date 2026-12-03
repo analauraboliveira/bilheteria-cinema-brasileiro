@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · Conclusões, limitações e trabalhos futuros</title>
+<style>
+:root {
+  --fundo: #fbfaf7; --papel: #ffffff; --texto: #1d1c1a; --suave: #5c5a55;
+  --linha: #e2ded5; --destaque: #7a4b16; --marca: #fdf3e0; --marca-linha: #e0b870;
+  --codigo-fundo: #f1eee8;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+    --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+    --codigo-fundo: #262319;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+  --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+  --codigo-fundo: #262319;
+}
+* { box-sizing: border-box; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--linha); border-radius: 4px; background: var(--papel);
+}
+figcaption {
+  margin-top: 0.6rem; color: var(--suave);
+  font-size: 0.92rem; line-height: 1.5;
+}
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.68 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 16px 6rem; }
+h1 {
+  font-size: 1.95rem; line-height: 1.22; margin: 0 0 1.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.32rem; margin: 3rem 0 1rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--linha); letter-spacing: -0.005em;
+}
+h3 { font-size: 1.08rem; margin: 2.1rem 0 .7rem; color: var(--destaque); }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.05rem; padding-left: 1.4rem; }
+li { margin-bottom: .5rem; }
+strong { font-weight: 700; }
+blockquote {
+  margin: 0 0 1.6rem; padding: .85rem 1.1rem; background: var(--papel);
+  border-left: 3px solid var(--destaque); border-radius: 0 4px 4px 0;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.55; color: var(--suave);
+}
+blockquote p { margin: 0 0 .4rem; }
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .85em; background: var(--codigo-fundo); padding: .12em .38em;
+  border-radius: 3px;
+}
+.tabela { overflow-x: auto; margin: 0 0 1.6rem; }
+table {
+  border-collapse: collapse; width: 100%;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.5;
+}
+th, td {
+  text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+th { font-weight: 600; color: var(--suave); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+.lacuna {
+  display: block; margin: 0 0 1.05rem; padding: .6rem .85rem;
+  background: var(--marca); border: 1px dashed var(--marca-linha);
+  border-radius: 5px;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .85rem; line-height: 1.5; color: var(--texto);
+}
+.lacuna b { color: var(--destaque); }
+.lacuna .de { color: var(--suave); }
+hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding: 2.2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>5 · Conclusões, limitações e trabalhos futuros</h1>
+<blockquote><p>Dona: Laura · Orçamento: 0,75 página</p><p><strong>Estado: escrita.</strong> O efeito do pré-processamento entrou com os números da ablação da §4.3.</p></blockquote>
+<h2>O que os resultados dizem</h2>
+<p><strong>Nenhum modelo vence sozinho.</strong> A floresta tem a maior AUC média nos 10 folds, 0,883, e o boosting o melhor posto médio, mas seis dos oito modelos — os três ensembles, a logística, a MLP e o kNN — não se distinguem pelo Nemenyi. O que o teste sustenta é que os ensembles e a logística superam o naive Bayes e que floresta e boosting superam a árvore isolada (§4.1).</p>
+<p><strong>A ordem sobrevive ao futuro e à troca do alvo, em grupos.</strong> Treinando até 2017 e testando de 2018 em diante, o boosting é o melhor (AUC 0,824), seguido de perto por MLP, bagging, floresta, kNN e logística, todos a 0,013 dele; árvore e naive Bayes ficam de novo por último, perto de 0,77. O otimismo dos 10 folds, de 0,056 a 0,087 conforme o modelo, é menor que o medido na Entrega 2, mas é real e atinge todos. Trocando o alvo para P50 ou P90, os três ensembles continuam nas três primeiras posições e árvore e naive Bayes nas duas últimas, com correlação de Spearman de 0,88 a 0,95 entre as ordens. A conclusão estável é a de grupos — ensembles no topo, um grupo intermediário de logística, MLP e kNN, árvore e naive Bayes atrás — e não a de um vencedor; com diferenças de centésimos e um único teste temporal, a escolha entre floresta e boosting não é decidida pelos dados. O boosting tem a seu favor o melhor resultado temporal e um quinto do custo de busca da floresta, e a logística, a sete milésimos da floresta nos 10 folds, custa 4% dela.</p>
+<p><strong>O pré-processamento pesa mais que a escolha do modelo.</strong> Entre a melhor e a pior combinação do cubo da §4.3, a AUC varia 0,135 na floresta e 0,260 no naive Bayes, contra 0,030 entre o primeiro e o oitavo colocado nos 10 folds. O fator dominante não é a normalização: é não submeter matriz não padronizada ao PCA. E o efeito da normalização não se repete fora do kNN. Com o PCA desligado, os quatro modelos baseados em árvore dão exatamente 0,0000 e o naive Bayes −0,0055, enquanto a MLP, com 0,0020, fica junto dos invariantes; sobram o kNN, com 0,053, e a logística, com 0,048. A expectativa herdada da Entrega 2, de que a escala decide para kNN e MLP, vale para o kNN e para a logística, não para a MLP.</p>
+<p><strong>Todos os modelos se apoiam nos mesmos três atributos.</strong> Distribuidora, gênero e histórico da distribuidora estão entre os cinco mais importantes por permutação nos oito modelos, e são também os três maiores coeficientes da logística. O sucesso de público, nesta base, é antes de tudo uma questão de quem distribui e de que gênero é o filme; os atributos de fomento acrescentam pouco ao que a distribuidora já diz. Por isso os modelos falham no mesmo lugar: no documentário, com 5,6% de sucesso, nenhum encontra mais de 10% dos sucessos, contra 64% a 84% na ficção.</p>
+<h2>Limitações</h2>
+<p><strong>O que a base não tem.</strong> Duração, orçamento e valor do fomento não estão publicados em fonte aberta; o fomento entra como presença e contagem de contratos, não como dinheiro. Também não há data de estreia nem salas na primeira semana, e por isso o número de salas, que seria o atributo mais informativo, ficou de fora: o campo disponível é o máximo atingido durante a carreira, em parte consequência do sucesso (D6).</p>
+<p><strong>O protocolo principal é otimista.</strong> Os 10 folds misturam anos, e um filme de 2015 pode ser previsto por um modelo que viu 2019. Os históricos só olham para trás, mas o ambiente de mercado de um período é compartilhado entre treino e teste. A checagem temporal mede esse otimismo e não o elimina. Além disso, o hiperparâmetro usado na checagem temporal foi escolhido com todos os anos.</p>
+<p><strong>Os folds não são independentes.</strong> Dois treinos de 10 folds compartilham cerca de 89% dos filmes, e o teste de Friedman supõe blocos independentes; o valor-p é otimista e resultados perto do limiar são lidos como indefinidos.</p>
+<p><strong>O alvo é uma convenção.</strong> Sucesso é estar no quartil superior da coorte do ano anterior. O limiar emprestado de outro ano faz a proporção de sucessos variar de 10,2% em 2020 a 34,9% em 2021, e nada no alvo diz se um filme pequeno superou a expectativa de quem o financiou.</p>
+<p><strong>Documentário.</strong> Quase nenhum documentário é sucesso pelo corte P75, e nenhum dos oito modelos encontra mais de 10% deles (§4.2). Um único alvo para os dois gêneros favorece o que é comum na classe positiva.</p>
+<p><strong>Importância não é causa.</strong> A permutação diz em que o modelo se apoia, não o que faz um filme ter público, e atributos correlacionados dividem a importância entre si.</p>
+<h2>Trabalhos futuros</h2>
+<ul><li><strong>Data de estreia e salas na primeira semana</strong> (M7 da Entrega 1). A bilheteria diária da ANCINE traria as duas a partir de 2014 e permitiria separar a decisão comercial da estreia do desempenho.</li><li><strong>Validação temporal com janela deslizante</strong> (M3): treinar até o ano <em>t</em> e testar em <em>t</em> + 1, para todo <em>t</em>, e ter desvio também no protocolo temporal.</li><li><strong>Alvo contínuo</strong>: regressão sobre o logaritmo do público (M5) ou sobre a participação do filme no público do ano (M8), sem corte arbitrário.</li><li><strong>Alvo ou modelo por gênero</strong>, para que documentário não seja avaliado pela régua da ficção.</li><li><strong>Calibração das probabilidades</strong> dos ensembles, se o uso for priorizar uma lista de projetos e não só ordená-los.</li><li><strong>Duração via Wikidata</strong> (M6), assim que o endereço estiver acessível.</li></ul>
+</main>
+</body>
+</html>

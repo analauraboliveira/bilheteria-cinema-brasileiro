@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 · Visualizações; robustez, interpretabilidade e custo</title>
+<style>
+:root {
+  --fundo: #fbfaf7; --papel: #ffffff; --texto: #1d1c1a; --suave: #5c5a55;
+  --linha: #e2ded5; --destaque: #7a4b16; --marca: #fdf3e0; --marca-linha: #e0b870;
+  --codigo-fundo: #f1eee8;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+    --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+    --codigo-fundo: #262319;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+  --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+  --codigo-fundo: #262319;
+}
+* { box-sizing: border-box; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--linha); border-radius: 4px; background: var(--papel);
+}
+figcaption {
+  margin-top: 0.6rem; color: var(--suave);
+  font-size: 0.92rem; line-height: 1.5;
+}
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.68 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 16px 6rem; }
+h1 {
+  font-size: 1.95rem; line-height: 1.22; margin: 0 0 1.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.32rem; margin: 3rem 0 1rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--linha); letter-spacing: -0.005em;
+}
+h3 { font-size: 1.08rem; margin: 2.1rem 0 .7rem; color: var(--destaque); }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.05rem; padding-left: 1.4rem; }
+li { margin-bottom: .5rem; }
+strong { font-weight: 700; }
+blockquote {
+  margin: 0 0 1.6rem; padding: .85rem 1.1rem; background: var(--papel);
+  border-left: 3px solid var(--destaque); border-radius: 0 4px 4px 0;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.55; color: var(--suave);
+}
+blockquote p { margin: 0 0 .4rem; }
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .85em; background: var(--codigo-fundo); padding: .12em .38em;
+  border-radius: 3px;
+}
+.tabela { overflow-x: auto; margin: 0 0 1.6rem; }
+table {
+  border-collapse: collapse; width: 100%;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.5;
+}
+th, td {
+  text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+th { font-weight: 600; color: var(--suave); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+.lacuna {
+  display: block; margin: 0 0 1.05rem; padding: .6rem .85rem;
+  background: var(--marca); border: 1px dashed var(--marca-linha);
+  border-radius: 5px;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .85rem; line-height: 1.5; color: var(--texto);
+}
+.lacuna b { color: var(--destaque); }
+.lacuna .de { color: var(--suave); }
+hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding: 2.2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>4.2 · Visualizações; robustez, interpretabilidade e custo</h1>
+<blockquote><p>Dona: Laura · Orçamento: parte das páginas da §4</p><p>As figuras e tabelas saem de <code>src/figuras_final.py</code>, <code>src/robustez_final.py</code> e <code>src/interpretar_final.py</code>, que leem <code>reports/final/</code> da execução oficial; o custo sai de <code>reports/final/resultados.csv</code>.</p></blockquote>
+<h2>Curvas ROC e matrizes de confusão médias</h2>
+<p>A curva ROC mostra, para cada corte possível da probabilidade prevista, a fração de sucessos encontrados contra a fração de fracassos chamados de sucesso. A curva de cada modelo é a média vertical das dez curvas de fold, interpolada numa grade comum, com a faixa de um desvio entre folds; a AUC da legenda é a média das AUC de fold, a mesma da tabela da §4.1.</p>
+<figure><img src="../../../reports/figuras/final/fig-lf-roc.png" alt="Curvas ROC médias"><figcaption>Curvas ROC médias</figcaption></figure>
+<p>As curvas de cada fold, uma figura por modelo, estão em <code>fig-lf-roc-folds.png</code>.</p>
+<p>O que ler na figura é onde as curvas se separam. Duas curvas com a mesma AUC podem se cruzar: uma acerta mais no começo, entre os filmes de maior probabilidade, a outra no meio. Para quem decide fomento, o começo da curva é o que importa, porque é ali que estão os filmes que o modelo apontaria com mais confiança.</p>
+<p>As curvas se separam no começo e se juntam depois. Com 5% de falsos positivos, os três ensembles encontram 54% dos sucessos, a logística e o kNN 52%, a árvore 49% e o naive Bayes 44%; com 10%, os ensembles chegam a 71%, a logística a 69% e o naive Bayes a 62%. Com 20% de falsos positivos a logística (81,2%) já alcança os ensembles, e de 30% em diante as oito curvas ficam a menos de cinco pontos uma da outra. A floresta, de maior AUC média, não domina a curva inteira: o boosting fica igual ou um pouco acima dela em todos esses pontos. A vantagem dos ensembles está no trecho que interessa a quem decide fomento, os filmes apontados com mais confiança, e o naive Bayes é o mais fraco justamente ali.</p>
+<p>A matriz de confusão média é a média das contagens dos dez folds de teste, cerca de 259 filmes cada, com o corte em 0,5. Ao lado da contagem vai a proporção da linha: na linha dos sucessos, ela é a revocação.</p>
+<figure><img src="../../../reports/figuras/final/fig-lf-matrizes.png" alt="Matrizes de confusão médias"><figcaption>Matrizes de confusão médias</figcaption></figure>
+<div class="tabela"><table><thead><tr><th>modelo</th><th>VN</th><th>FP</th><th>FN</th><th>VP</th><th>especificidade</th><th>revocação</th><th>precisão</th></tr></thead><tbody><tr><td>naive Bayes</td><td>164,6</td><td>29,0</td><td>17,9</td><td>47,5</td><td>0,850</td><td>0,726</td><td>0,621</td></tr><tr><td>boosting</td><td>171,5</td><td>22,1</td><td>19,0</td><td>46,4</td><td>0,886</td><td>0,709</td><td>0,677</td></tr><tr><td>floresta</td><td>171,6</td><td>22,0</td><td>19,2</td><td>46,2</td><td>0,886</td><td>0,706</td><td>0,677</td></tr><tr><td>logística</td><td>170,9</td><td>22,7</td><td>19,5</td><td>45,9</td><td>0,883</td><td>0,702</td><td>0,669</td></tr><tr><td>bagging</td><td>175,1</td><td>18,5</td><td>20,1</td><td>45,3</td><td>0,904</td><td>0,693</td><td>0,710</td></tr><tr><td>MLP</td><td>174,9</td><td>18,7</td><td>22,2</td><td>43,2</td><td>0,903</td><td>0,661</td><td>0,698</td></tr><tr><td>árvore</td><td>172,5</td><td>21,1</td><td>22,3</td><td>43,1</td><td>0,891</td><td>0,659</td><td>0,671</td></tr><tr><td>kNN</td><td>174,7</td><td>18,9</td><td>24,6</td><td>40,8</td><td>0,902</td><td>0,624</td><td>0,683</td></tr></tbody></table></div>
+<p>O naive Bayes tem a maior revocação, 72,6%, e paga por ela com 29 falsos positivos por fold, de seis a dez a mais que os outros; é o modelo de menor precisão. Boosting, floresta e logística encontram cerca de 70% dos sucessos com 22 falsos positivos. O bagging troca um ponto e meio de revocação por quatro falsos positivos a menos e tem a maior precisão, 71,0%. O kNN e a MLP são os mais conservadores no corte de 0,5: poucos falsos positivos, mas deixam passar 22 a 25 sucessos por fold. Como a ordem pela AUC não depende do corte e a matriz depende, essas diferenças dizem mais sobre a calibração de cada modelo do que sobre a capacidade de ordenar os filmes.</p>
+<h2>Robustez</h2>
+<p>As três checagens da Entrega 2 foram repetidas para o melhor pipeline de cada modelo, com o hiperparâmetro escolhido na execução oficial.</p>
+<p><strong>Validação temporal.</strong> Treino com os filmes até 2017 e teste com os 1.068 filmes de 2018 em diante, a validação que a Entrega 1 defendeu (D11). Na Entrega 2 ela separou combinações que empatavam em validação cruzada: o baseline caiu de 0,827 para 0,588 de AUC, a melhor combinação de 0,853 para 0,793. A pergunta aqui é se a ordem dos oito modelos nos 10 folds sobrevive ao futuro.</p>
+<figure><img src="../../../reports/figuras/final/fig-lf-robustez-temporal.png" alt="AUC nos 10 folds contra AUC temporal"><figcaption>AUC nos 10 folds contra AUC temporal</figcaption></figure>
+<div class="tabela"><table><thead><tr><th>modelo</th><th>AUC temporal</th><th>AUC nos 10 folds</th><th>otimismo</th><th>revocação temporal</th></tr></thead><tbody><tr><td>boosting</td><td>0,824</td><td>0,882</td><td>0,058</td><td>0,555</td></tr><tr><td>MLP</td><td>0,816</td><td>0,877</td><td>0,060</td><td>0,318</td></tr><tr><td>bagging</td><td>0,815</td><td>0,883</td><td>0,067</td><td>0,460</td></tr><tr><td>floresta</td><td>0,815</td><td>0,884</td><td>0,069</td><td>0,500</td></tr><tr><td>kNN</td><td>0,815</td><td>0,871</td><td>0,056</td><td>0,358</td></tr><tr><td>logística</td><td>0,811</td><td>0,877</td><td>0,066</td><td>0,518</td></tr><tr><td>árvore</td><td>0,774</td><td>0,861</td><td>0,087</td><td>0,449</td></tr><tr><td>naive Bayes</td><td>0,772</td><td>0,853</td><td>0,081</td><td>0,617</td></tr></tbody></table></div>
+<p>Os oito ficam abaixo da diagonal: os 10 folds superestimam a AUC em 0,056 a 0,087, menos que os 0,137 de otimismo médio da Entrega 2. O boosting é o melhor no futuro, com 0,824, mas seis modelos cabem em 0,013 de AUC, num único conjunto de teste e sem desvio para dizer se a diferença é real. O que sobrevive é a separação em dois grupos: árvore e naive Bayes, os dois excluídos do empate na §4.1, caem mais e ficam quase quatro pontos abaixo do sexto colocado. A correlação de Spearman entre a ordem temporal e a dos 10 folds é 0,71 (p = 0,047). A revocação no corte de 0,5 varia muito mais que a AUC: a MLP e o kNN encontram só um terço dos sucessos de 2018 em diante.</p>
+<p>O teste temporal inclui 2020, em que só 10,2% dos filmes são sucesso porque o limiar vem de 2019, e 2021, com 34,9%. A prevalência do teste fica registrada em <code>temporal.csv</code> para que a queda de AUC não seja confundida com essa mudança de proporção.</p>
+<p><strong>Troca do corte do alvo.</strong> O mesmo pipeline, nos mesmos 10 folds, com o alvo em P50 e P90 do ano anterior. Uma conclusão que só vale em P75 é efeito da definição de sucesso, não do modelo.</p>
+<figure><img src="../../../reports/figuras/final/fig-lf-robustez-limiar.png" alt="AUC por corte do alvo"><figcaption>AUC por corte do alvo</figcaption></figure>
+<div class="tabela"><table><thead><tr><th>modelo</th><th>P50</th><th>P75</th><th>P90</th></tr></thead><tbody><tr><td>floresta</td><td>0,826</td><td>0,884</td><td>0,909</td></tr><tr><td>bagging</td><td>0,825</td><td>0,883</td><td>0,910</td></tr><tr><td>boosting</td><td>0,828</td><td>0,882</td><td>0,908</td></tr><tr><td>logística</td><td>0,812</td><td>0,877</td><td>0,896</td></tr><tr><td>MLP</td><td>0,812</td><td>0,877</td><td>0,891</td></tr><tr><td>kNN</td><td>0,802</td><td>0,871</td><td>0,894</td></tr><tr><td>árvore</td><td>0,793</td><td>0,861</td><td>0,883</td></tr><tr><td>naive Bayes</td><td>0,781</td><td>0,853</td><td>0,871</td></tr></tbody></table></div>
+<p>A prevalência vai de 49,3% em P50 a 25,3% em P75 e 10,5% em P90, e a AUC de todos sobe com o corte: separar os poucos filmes muito acima da mediana é mais fácil que separar a metade de cima da de baixo. A ordem quase não muda. Os três ensembles ocupam as três primeiras posições nos três cortes, trocando de lugar entre si por menos de 0,003; árvore e naive Bayes são sempre os dois últimos. A correlação de Spearman entre as ordens é 0,93 entre P50 e P75 (p = 0,001), 0,88 entre P50 e P90 (p = 0,004) e 0,95 entre P75 e P90 (p &lt; 0,001).</p>
+<p>Com oito modelos a correlação de Spearman tem pouco poder; o valor-p sai junto, e uma correlação alta sem significância é lida como ausência de evidência de mudança, não como prova de estabilidade.</p>
+<p><strong>Ficção e documentário.</strong> Cada filme é previsto pelo modelo do fold em que ele foi teste, e o acerto é medido separadamente nos dois gêneros. Na Entrega 2 a melhor combinação encontrava 82,6% dos sucessos de ficção e só 11,8% dos de documentário.</p>
+<figure><img src="../../../reports/figuras/final/fig-lf-robustez-genero.png" alt="Acerto por gênero"><figcaption>Acerto por gênero</figcaption></figure>
+<p>Na ficção, 1.627 filmes com 35,6% de sucesso, a AUC vai de 0,832 (naive Bayes) a 0,867 (bagging), e a revocação de 63,7% (kNN) a 84,3% (logística). No documentário, 908 filmes com 5,6% de sucesso, nenhum modelo encontra mais de 10%: a logística acerta 9,8% e o naive Bayes 7,8%; bagging, floresta, kNN e MLP, 2,0%, um filme em cada cinquenta. A AUC no documentário, de 0,631 a 0,732, mostra que os modelos ainda ordenam os documentários um pouco melhor que o acaso, mas quase nunca os colocam acima de 0,5. A fraqueza da Entrega 2 não é do kNN: ela se repete nos oito modelos, para os quais o gênero é o primeiro ou o segundo atributo mais importante (abaixo).</p>
+<h2>Interpretabilidade</h2>
+<p><strong>Importância por permutação.</strong> Em cada fold externo, o modelo ajustado no treino é avaliado no teste com os valores de um atributo embaralhados entre os filmes; a queda de AUC é a dependência do modelo naquele atributo. A conta é feita nas 18 colunas originais, então distribuidora conta uma vez, tenha virado uma coluna ou oitenta, e vale igual para os oito modelos, inclusive kNN e MLP, que não têm importância própria. Atributos correlacionados dividem a importância: embaralhar <code>filmes_diretor_antes</code> pouco custa se <code>experiencia_da_direcao</code>, que diz quase o mesmo, continua intacto.</p>
+<figure><img src="../../../reports/figuras/final/fig-lf-importancia.png" alt="Importância por permutação"><figcaption>Importância por permutação</figcaption></figure>
+<p>Distribuidora e gênero são os dois primeiros em todos os modelos; distribuidora é o primeiro em sete e o segundo no naive Bayes. Embaralhar a distribuidora custa de 0,029 (naive Bayes) a 0,156 (árvore) de AUC. O histórico da distribuidora é terceiro ou quarto em todos, e esses três são os únicos entre os cinco primeiros nos oito. Ano e histórico do diretor vêm em seguida na maioria; a exceção é o naive Bayes, para quem o ano não importa (14.º) e UF importa (4.º). Os atributos de fomento — recebeu incentivo, recebeu FSA, projetos de incentivo — e o porte da distribuidora custam menos de 0,002 em quase todos os modelos; o que eles informam está, ao menos em parte, na distribuidora e na origem do fomento, e a permutação divide a importância entre atributos correlacionados. A árvore é a mais concentrada, com 0,156 só na distribuidora, e os ensembles espalham a dependência por mais atributos.</p>
+<p><strong>A árvore desenhada.</strong> A árvore de decisão com o hiperparâmetro escolhido, ajustada na base inteira só para ser lida. A figura mostra os três primeiros níveis, e as regras até o sexto nível vão em texto. Os valores de distribuidora, gênero, UF e origem do fomento nos cortes são os do <em>encoding</em> pelo alvo, ou seja, a proporção de sucesso da categoria estimada no treino; os históricos estão em log10 do público.</p>
+<figure><img src="../../../reports/figuras/final/fig-lf-arvore.png" alt="Árvore de decisão"><figcaption>Árvore de decisão</figcaption></figure>
+<p>A árvore escolhida tem profundidade máxima 10 e pelo menos 50 filmes por folha. O primeiro corte é a distribuidora: 76% dos filmes têm distribuidora com proporção de sucesso estimada até 0,44, e entre eles só 11% são sucesso. Do outro lado, 70% são sucesso, e o corte seguinte é o gênero: o grupo de gênero com proporção de sucesso até 0,21, na prática o documentário, vai para fracasso mesmo com distribuidora forte (2,1% dos filmes, 15% de sucesso). Os ramos de sucesso passam pelo histórico do diretor e da produtora; o nó mais puro, com 92% de sucesso, reúne as distribuidoras de proporção acima de 0,71 com diretor de histórico alto. Do lado das distribuidoras fracas, a origem do fomento e o número de filmes que a distribuidora já lançou separam os poucos sucessos.</p>
+<p><strong>Coeficientes da logística.</strong> Com as colunas padronizadas, o módulo de cada coeficiente é o efeito de um desvio-padrão do atributo na chance de sucesso, mantidos os outros. Somados por atributo, eles dão uma segunda ordem de importância, a de um modelo que não vê interação. Onde ela concorda com a permutação dos modelos de árvore, o sinal é aditivo e simples; onde discorda, as árvores estão usando interação ou limiar.</p>
+<figure><img src="../../../reports/figuras/final/fig-lf-logistica-vs-permutacao.png" alt="Coeficientes da logística contra permutação"><figcaption>Coeficientes da logística contra permutação</figcaption></figure>
+<div class="tabela"><table><thead><tr><th>modelo</th><th>Spearman com os coeficientes</th><th>p</th><th>comuns entre os 5 primeiros</th></tr></thead><tbody><tr><td>logística</td><td>0,96</td><td>&lt; 0,001</td><td>4</td></tr><tr><td>MLP</td><td>0,95</td><td>&lt; 0,001</td><td>4</td></tr><tr><td>boosting</td><td>0,79</td><td>&lt; 0,001</td><td>4</td></tr><tr><td>floresta</td><td>0,74</td><td>&lt; 0,001</td><td>4</td></tr><tr><td>bagging</td><td>0,71</td><td>0,001</td><td>4</td></tr><tr><td>árvore</td><td>0,69</td><td>0,002</td><td>4</td></tr><tr><td>kNN</td><td>0,64</td><td>0,004</td><td>4</td></tr><tr><td>naive Bayes</td><td>0,49</td><td>0,038</td><td>4</td></tr></tbody></table></div>
+<p>Os quatro maiores coeficientes, somados por atributo, são distribuidora (0,66), gênero (0,59), histórico da distribuidora (0,41) e ano (0,29), a mesma ordem da permutação média. Em todos os modelos, quatro dos cinco primeiros atributos coincidem com os cinco da logística. A concordância cai nos modelos de árvore e cai mais no kNN e no naive Bayes, e a diferença está nos atributos de importância pequena: a experiência da direção tem coeficiente de 0,21, o sexto maior, e quase nenhuma importância fora da logística. O sinal principal é aditivo e os modelos concordam sobre ele; o que as árvores fazem de diferente está na cauda, em interação e limiar com atributos que pesam pouco.</p>
+<h2>Custo computacional</h2>
+<p>Tempo de parede numa máquina só, com ajuste e predição medidos separados, para o melhor pipeline de cada modelo. O kNN não ajusta nada e paga tudo na predição; os ensembles pagam no ajuste e na predição proporcionalmente ao número de árvores; a busca aninhada multiplica o custo de ajuste pelo número de pontos da grade vezes os cinco folds internos.</p>
+<div class="tabela"><table><thead><tr><th>modelo</th><th>busca (s)</th><th>ajuste final (s)</th><th>predição (s)</th></tr></thead><tbody><tr><td>naive Bayes</td><td>17,3</td><td>0,24</td><td>0,17</td></tr><tr><td>logística</td><td>35,4</td><td>0,37</td><td>0,22</td></tr><tr><td>árvore</td><td>142,1</td><td>0,19</td><td>0,11</td></tr><tr><td>boosting</td><td>181,6</td><td>1,50</td><td>0,18</td></tr><tr><td>MLP</td><td>193,9</td><td>2,14</td><td>0,10</td></tr><tr><td>kNN</td><td>215,6</td><td>0,22</td><td>0,29</td></tr><tr><td>floresta</td><td>860,7</td><td>5,27</td><td>0,36</td></tr><tr><td>bagging</td><td>1.177,5</td><td>8,24</td><td>0,52</td></tr></tbody></table></div>
+<p>Tempos somados nos 10 folds externos. A busca inteira levou cerca de 47 minutos, e floresta e bagging respondem por 72% dela. O boosting, que empata com a floresta em AUC e é o melhor no teste temporal, custa um quinto da busca da floresta e menos de um terço do ajuste, porque a busca dele sorteia 30 pontos em vez de percorrer a grade e o boosting por histogramas acelera cada ajuste. A logística, a sete milésimos de AUC da floresta, custa 4% da busca dela. A predição não pesa em nenhum: menos de um segundo para os cerca de 2.600 filmes. O gráfico de custo contra AUC está em <code>reports/final/fig-al-custo.png</code>.</p>
+</main>
+</body>
+</html>

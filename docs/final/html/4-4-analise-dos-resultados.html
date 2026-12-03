@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 · Análise dos resultados</title>
+<style>
+:root {
+  --fundo: #fbfaf7; --papel: #ffffff; --texto: #1d1c1a; --suave: #5c5a55;
+  --linha: #e2ded5; --destaque: #7a4b16; --marca: #fdf3e0; --marca-linha: #e0b870;
+  --codigo-fundo: #f1eee8;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+    --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+    --codigo-fundo: #262319;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+  --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+  --codigo-fundo: #262319;
+}
+* { box-sizing: border-box; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--linha); border-radius: 4px; background: var(--papel);
+}
+figcaption {
+  margin-top: 0.6rem; color: var(--suave);
+  font-size: 0.92rem; line-height: 1.5;
+}
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.68 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 16px 6rem; }
+h1 {
+  font-size: 1.95rem; line-height: 1.22; margin: 0 0 1.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.32rem; margin: 3rem 0 1rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--linha); letter-spacing: -0.005em;
+}
+h3 { font-size: 1.08rem; margin: 2.1rem 0 .7rem; color: var(--destaque); }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.05rem; padding-left: 1.4rem; }
+li { margin-bottom: .5rem; }
+strong { font-weight: 700; }
+blockquote {
+  margin: 0 0 1.6rem; padding: .85rem 1.1rem; background: var(--papel);
+  border-left: 3px solid var(--destaque); border-radius: 0 4px 4px 0;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.55; color: var(--suave);
+}
+blockquote p { margin: 0 0 .4rem; }
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .85em; background: var(--codigo-fundo); padding: .12em .38em;
+  border-radius: 3px;
+}
+.tabela { overflow-x: auto; margin: 0 0 1.6rem; }
+table {
+  border-collapse: collapse; width: 100%;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.5;
+}
+th, td {
+  text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+th { font-weight: 600; color: var(--suave); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+.lacuna {
+  display: block; margin: 0 0 1.05rem; padding: .6rem .85rem;
+  background: var(--marca); border: 1px dashed var(--marca-linha);
+  border-radius: 5px;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .85rem; line-height: 1.5; color: var(--texto);
+}
+.lacuna b { color: var(--destaque); }
+.lacuna .de { color: var(--suave); }
+hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding: 2.2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>4.4 · Análise dos resultados</h1>
+<blockquote><p>Dona: Ana Raquel · Orçamento: parte das páginas da §4</p><p>Esta seção <strong>não repete tabela</strong>. Ela explica mecanismo, e cita as tabelas das §4.1 e §4.3.</p></blockquote>
+<h2>O que esta seção responde</h2>
+<p>Por que o ranking da §4.1 tem a forma que tem. A exigência do enunciado é relacionar propriedades do algoritmo às características do problema, e é isso que organiza a seção: não "o modelo X venceu", mas "o modelo X venceu porque esta base tem tal propriedade e esse algoritmo é o que a explora".</p>
+<p>Se esta seção puder ser lida sem a §4.3, ela não está amarrada e precisa ser reescrita.</p>
+<h2>As características da base que decidem</h2>
+<p>Quatro propriedades medidas nas entregas anteriores, e é contra elas que o desempenho de cada algoritmo é interpretado.</p>
+<p><strong>O alvo é um corte numa lei de potência.</strong> O público segue distribuição de cauda muito longa, e o rótulo vem de um limiar — o percentil 75 do ano anterior. A fronteira de decisão não é uma região natural dos dados, é um corte imposto sobre uma variável contínua assimétrica. Filmes logo abaixo e logo acima do limiar são quase idênticos nos atributos, e nenhum algoritmo pode separá-los: existe um teto de acerto que não é culpa do modelo.</p>
+<p><strong>A prevalência é de 25,3%, e o desbalanceamento não é onde se esperava.</strong> É moderado, não extremo. Foi o que fez as técnicas de balanceamento renderem tão pouco na Entrega 2 — sintetizar minoria custou 0,0083 de AUC, descartar maioria custou 0,0014. Não há classe rara a resgatar; há um corte difícil.</p>
+<p><strong>As escalas são incomparáveis entre colunas.</strong> Ano, contagens com cauda longa, indicadores binários. É a propriedade que explica o maior efeito isolado da grade inteira.</p>
+<p><strong>A dimensão é baixa.</strong> Dezoito atributos de origem, 84 colunas no pior caso do encoding. É a propriedade que explica por que reduzir dimensão não ajudou ninguém: a base não tem o problema que o PCA e a seleção resolvem.</p>
+<h2>Leitura do ranking</h2>
+<p>A ordem por AUC média está em <code>reports/final/modelos.csv</code> e é: floresta 0,883, boosting 0,883, bagging 0,881, logística 0,876, MLP 0,876, kNN 0,871, árvore 0,864, naive bayes 0,853. Entre o primeiro e o sexto há 0,012 de AUC, menos do que o desvio entre folds de qualquer um deles. O Friedman rejeita que os oito sejam iguais, com p de 0,000007, mas o que o Nemenyi separa é pouco: a diferença crítica é 3,3 postos e só sete dos vinte e oito pares a superam, todos envolvendo a árvore ou o naive bayes. Os seis primeiros formam um bloco que o pós-teste não divide, e a §4.1 já diz que por isso a entrega não anuncia vencedor único.</p>
+<p>A leitura segue três perguntas, nesta ordem.</p>
+<p><strong>O vencedor venceu por algoritmo ou por pipeline?</strong> Cruzamento da posição na §4.1 com a amplitude da §4.3. Modelo bem colocado e pouco sensível ao pré-processamento venceu por mérito próprio; modelo bem colocado e muito sensível venceu acompanhado, e a frase do relatório tem de dizer de quanto foi a ajuda.</p>
+<p>O cruzamento responde, e a resposta é limpa:</p>
+<div class="tabela"><table><thead><tr><th>posição</th><th>modelo</th><th>amplitude</th><th>posto de sensibilidade</th></tr></thead><tbody><tr><td>1</td><td>floresta</td><td>0,135</td><td>1º, o menos sensível</td></tr><tr><td>2</td><td>boosting</td><td>0,163</td><td>2º</td></tr><tr><td>3</td><td>bagging</td><td>0,178</td><td>4º</td></tr><tr><td>4</td><td>logistica</td><td>0,260</td><td>7º</td></tr><tr><td>5</td><td>mlp</td><td>0,211</td><td>6º</td></tr><tr><td>6</td><td>knn</td><td>0,174</td><td>3º</td></tr><tr><td>7</td><td>arvore</td><td>0,187</td><td>5º</td></tr><tr><td>8</td><td>naive_bayes</td><td>0,260</td><td>8º, o mais sensível</td></tr></tbody></table></div>
+<p>As duas ordens andam juntas: a correlação de postos entre posição e amplitude é 0,71, com p de 0,047. <strong>Quem está no topo é quem menos depende do pré-processamento.</strong> A floresta vence sendo o modelo que menos se move quando a grade muda, e o naive bayes fica em último sendo o que mais se move. O vencedor venceu por algoritmo, não por pipeline, e essa é a frase que a §4.1 não podia dizer sozinha.</p>
+<p>Há uma ressalva que empurra na direção contrária e por isso vale citar: os três modelos de menor amplitude — floresta, boosting e bagging — são exatamente os três que entram na ablação com hiperparâmetro congelado. Congelar não encolhe a amplitude, aumenta: o modelo que não se reajusta cai mais na célula hostil. A amplitude pequena deles foi medida apesar do handicap, então o resultado é conservador, não inflado.</p>
+<p><strong>Os métodos sensíveis à escala se separaram dos invariantes?</strong> É a previsão que as propriedades da base autorizam: kNN e MLP dependem da geometria do espaço e devem aparecer no topo da tabela de sensibilidade; árvores e ensembles de árvore decidem por limiar numa coluna de cada vez e devem aparecer embaixo. Se a medição desmentir, a explicação muda — e é aí que a seção fica interessante, não onde ela confirma.</p>
+<p><strong>Confirma no fator de que a previsão falava, e desmente no agregado.</strong> São duas leituras diferentes e é a diferença entre elas que interessa.</p>
+<p>No efeito da escala com o PCA desligado, que é a condição em que a previsão faz sentido, a separação é exata: árvore, boosting e floresta dão 0,0000, o bagging dá −0,0000 e o naive bayes dá −0,0055, enquanto o kNN dá 0,0530 e a logística 0,0484. Os invariantes dão zero até a quarta casa porque a padronização é transformação monótona e não reordena os cortes candidatos de uma árvore. A previsão não só se confirma como acerta o valor.</p>
+<p>Na amplitude total, não. A MLP aparece em 6º lugar de sensibilidade e o kNN em 3º, quando a previsão os colocava no topo — e quem está no topo é o naive bayes, que é dos invariantes a escala. O motivo é que a amplitude não mede escala: ela mede a distância entre a melhor e a pior célula, e a pior célula é a mesma para os oito, PCA sobre matriz não padronizada. Esse arranjo estraga qualquer modelo porque o estrago acontece antes do modelo, na projeção. A amplitude mede, para todos, a profundidade do mesmo buraco.</p>
+<p>A lição de redação é que "sensível ao pré-processamento" não é uma grandeza só. O kNN é muito sensível à escala e pouco sensível ao resto; o naive bayes é indiferente à escala e desabou no PCA. Um número único por modelo esconde os dois fatos.</p>
+<p><strong>O que o empate está dizendo?</strong> Vários modelos indistinguíveis entre si, sobre uma base de 2.590 filmes com dezoito atributos pré-estreia, é resultado substantivo e não falta de resultado: sugere que o teto está nos atributos disponíveis, não na escolha do algoritmo.</p>
+<h2>Custo computacional</h2>
+<p>Medido em <code>reports/final/custo_modelos.csv</code>, com <code>n_jobs=1</code> de propósito, cada modelo com o pré-processamento que declara e o hiperparâmetro que a execução oficial escolheu. Tempos em segundos, média de 10 folds de 2.331 filmes de treino e 259 de teste.</p>
+<div class="tabela"><table><thead><tr><th>modelo</th><th>ajuste</th><th>predição</th><th>por mil predições</th><th>no ajuste</th></tr></thead><tbody><tr><td>bagging</td><td>1,342</td><td>0,0574</td><td>0,222</td><td>96%</td></tr><tr><td>floresta</td><td>1,158</td><td>0,0437</td><td>0,169</td><td>96%</td></tr><tr><td>boosting</td><td>0,779</td><td>0,0178</td><td>0,069</td><td>98%</td></tr><tr><td>mlp</td><td>0,730</td><td>0,0193</td><td>0,074</td><td>97%</td></tr><tr><td>logistica</td><td>0,070</td><td>0,0194</td><td>0,075</td><td>78%</td></tr><tr><td>naive_bayes</td><td>0,045</td><td>0,0192</td><td>0,074</td><td>70%</td></tr><tr><td>arvore</td><td>0,038</td><td>0,0127</td><td>0,049</td><td>75%</td></tr><tr><td>knn</td><td>0,032</td><td>0,0219</td><td>0,084</td><td>59%</td></tr></tbody></table></div>
+<figure><img src="../../../reports/figuras/final/fig-al-custo.png" alt="Custo e acerto: quem está embaixo e à direita não se paga"><figcaption>Custo e acerto: quem está embaixo e à direita não se paga</figcaption></figure>
+<p><strong>O custo não decide nada nesta base, e é importante dizer isso antes dos detalhes.</strong> Entre o modelo mais caro e o mais barato há fator 27, mas em valor absoluto o mais caro treina em 1,4 segundo e a predição mais cara custa 0,084 segundo por mil filmes. Sobre 2.590 filmes nenhum dos oito é inviável, e o argumento de custo só passaria a morder numa base ordens de grandeza maior. O que a tabela sustenta é uma comparação relativa, não uma eliminação.</p>
+<p>Dentro dessa comparação, o cruzamento com a §4.1 é desconfortável para os três primeiros colocados. A floresta custa 13 vezes o que custa a logística e empata com ela pelo pós-teste. O bagging é o mais caro dos oito e também empata. Se o critério fosse acerto por segundo gasto, a escolha seria a logística, que ainda entrega coeficientes legíveis — e é essa a conversa que a §4.1 remeteu para cá.</p>
+<p>A previsão sobre os dois perfis opostos <strong>se confirma na direção, e se corrige num detalhe.</strong> O kNN é o modelo com a menor fração no ajuste, 59%, e o que mais custa por mil predições, 0,084 segundo; a MLP é o oposto, 97% no ajuste. A correção é que o kNN não fica em 0% de ajuste, como a frase "não ajusta nada" faria esperar: ajustar o kNN é ajustar o pipeline inteiro, e o encoding e a padronização têm de ser estimados no treino como qualquer outro passo. O que ele não faz é aprender parâmetro de modelo. Em 2.590 filmes esse pedaço fixo do pipeline é maior que a construção do índice, e por isso a fração não desce mais.</p>
+<p>Duas ressalvas de medição, para que a tabela não seja lida como mais firme do que é. O tempo de parede numa máquina só, sem isolamento, só compara modelos na mesma rodada. E o primeiro fold paga o aquecimento: no boosting ele custou 2,79 segundos contra cerca de 0,55 nos outros nove, o que puxa a média de 0,563 de mediana para 0,779. A ordem dos modelos não muda, mas o número do boosting é o menos estável da tabela.</p>
+<p>O custo é reportado separado em ajuste e predição, porque os dois perfis desta seção são opostos e a média esconderia isso. O kNN não ajusta nada — guarda a base — e paga tudo na predição, onde precisa medir distância do caso novo a todos os exemplos de treino. A MLP faz o inverso: treino iterativo caro, predição que é uma sequência de multiplicações de matriz. Qual dos dois perfis importa depende do uso, e no uso deste trabalho — prever antes da estreia, filme a filme, com a base inteira disponível — a predição é que acontece repetidas vezes.</p>
+<p>Dois números da Entrega 2 continuam valendo e entram na discussão: o custo do pré-processamento é dominado pelo encoding por uma coluna por categoria, 2,21 segundos contra 1,02 do encoding pelo alvo, e pela seleção por informação mútua, 2,60 contra 0,76 sem reduzir. A normalização, que é a etapa que decide o resultado, separa a opção mais cara da mais barata por 0,42 segundo. <strong>A etapa que mais rende é quase de graça, e as duas mais caras não rendem.</strong></p>
+<h2>Limites desta análise</h2>
+<p>Quatro, e estão aqui porque são reais, não por formalidade.</p>
+<p><strong>O k-fold aleatório é otimista.</strong> A Entrega 2 mediu a diferença contra uma partição por ano em doze combinações de pré-processamento: <strong>0,137 de AUC em média</strong>, de 0,049 na combinação mais robusta a 0,239 no baseline, que caiu de 0,827 para 0,588. O valor de 0,087 citado em documentos anteriores é da Entrega 1 e mede outra coisa. Todo número desta §4 vive dentro desse viés. O ranking é válido como comparação entre modelos sobre o mesmo protocolo; não é estimativa do acerto que se obteria prevendo o próximo ano.</p>
+<p><strong>Os folds não são blocos independentes.</strong> Compartilham cerca de 90% do treino, e o Friedman assume independência. O teste é otimista, e diferença significativa por margem estreita é sugestiva, não conclusiva.</p>
+<p><strong>Três dos oito modelos entram na ablação com hiperparâmetro congelado.</strong> São o bagging, o boosting e a floresta; os outros cinco reajustam um hiperparâmetro dentro de cada célula. Para os três congelados o efeito medido de cada técnica é <strong>limite superior</strong>, e a frase correta é que a técnica vale <em>até</em> X. O viés é para cima porque o modelo congelado não pode se adaptar à célula hostil, cai mais do que cairia, e a distância entre as duas células sai maior do que o fator sozinho explica.</p>
+<p><strong>O pré-processamento da MLP é herdado de uma grade medida com o kNN.</strong> É suposição declarada. A ablação a testa, e a §4.3 reporta se ela se sustentou.</p>
+<h2>O vencedor temporal não é o mesmo</h2>
+<p>A pergunta estava posta e a validação temporal da §4.2 respondeu: <strong>o vencedor muda</strong>. Treinando em 1.522 filmes dos anos iniciais e testando nos 1.068 seguintes, em <code>reports/final/robustez/temporal.csv</code>, a ordem fica boosting 0,824, MLP 0,816, bagging 0,815, floresta 0,815, kNN 0,815, logística 0,811, árvore 0,774, naive bayes 0,772. A floresta, que tem a maior AUC nos 10 folds, cai para quarta; o boosting, que era segundo por AUC média e primeiro por posto médio, assume.</p>
+<p>É a conclusão que esta seção antecipava como a mais interessante, e ela precisa de duas qualificações para não ser lida como mais do que é.</p>
+<p><strong>A troca acontece dentro do bloco que o pós-teste já não separava.</strong> A correlação de postos entre as duas partições é 0,67, e os seis primeiros ficam em 0,0127 de AUC uns dos outros na partição temporal, a mesma estreiteza que os separava por 0,012 nos 10 folds. Quem a §4.1 declarou indistinguível continua indistinguível, só que embaralhado numa ordem diferente. O que o Nemenyi conseguiu separar não se mexeu: a árvore e o naive bayes são os dois últimos nas duas partições, com folga de 0,037 para o sexto colocado.</p>
+<p><strong>O otimismo é real e é menor do que o da Entrega 2.</strong> Entre as duas partições cada modelo perde de 0,056 a 0,087 de AUC, média de 0,068. A Entrega 2 mediu 0,137 em doze combinações de pré-processamento, incluindo um baseline que desabou de 0,827 para 0,588. Os dois números não se contradizem: aquele media a queda média de uma grade inteira, com arranjos ruins dentro; este mede a queda dos oito modelos, cada um com o pipeline que a execução oficial escolheu. Escolher bem o pré-processamento reduz o otimismo pela metade, e não o elimina.</p>
+<p>Uma discordância entre arquivos, para quem for conferir: a coluna de AUC em 10 folds de <code>temporal.csv</code> é recalculada na §4.2 e difere de <code>modelos.csv</code> na quarta casa, o bastante para trocar o bagging e o boosting entre si na ordem. Os valores de 10 folds citados nesta seção são sempre os da §4.1; o otimismo é o da §4.2, calculado contra a coluna dela.</p>
+<p>A consequência prática é a que a seção previa. Nenhum número desta §4 é estimativa do acerto em produção, e a escolha de modelo para prever o próximo ano não se tira do ranking de 10 folds. Se a decisão tivesse de ser tomada hoje, o boosting e a logística são os candidatos: o primeiro por liderar a partição que se parece com o uso real, a segunda por ficar a 0,013 dele custando 9 vezes menos e entregando coeficientes legíveis.</p>
+</main>
+</body>
+</html>
