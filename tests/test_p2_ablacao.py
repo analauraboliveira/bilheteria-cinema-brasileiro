@@ -23,7 +23,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 from final import ablacao  # noqa: E402
-from final.modelos import knn, mlp  # noqa: E402
+from final.modelos import knn, mlp, naive_bayes  # noqa: E402
 
 METRICAS = ablacao.METRICAS
 
@@ -113,6 +113,23 @@ class Reajuste(unittest.TestCase):
     def test_a_grade_de_ablacao_e_menor_que_a_da_busca(self):
         for m in (knn, mlp):
             self.assertLess(len(m.GRADE_ABLACAO), len(m.GRADE), m.__name__)
+
+    def test_a_suavizacao_do_nb_alcanca_o_lado_padronizado(self):
+        """Faixa curta demais satura no topo e vira efeito de escala falso.
+
+        A suavizacao do naive bayes multiplica a MAIOR variancia entre as
+        colunas, entao ela nao e livre de escala. A busca oficial nunca
+        padroniza e se resolve abaixo de 1e-6; a ablacao padroniza em metade
+        das celulas, e ali toda variancia vale 1 e o otimo sobe varias ordens
+        de grandeza. Medido nos dez folds, a faixa oficial dava -0,1034 de
+        efeito de escala com o PCA desligado, onde a deducao preve zero, e a
+        faixa larga da -0,0055. Ver reports/final/analise/ablacao_nb_contraste_de_grade.csv.
+        """
+        faixa = naive_bayes.GRADE_ABLACAO["modelo__var_smoothing"]
+        self.assertGreaterEqual(max(faixa), 1.0)
+        self.assertGreater(max(faixa), max(naive_bayes.SUAVIZACOES))
+        self.assertEqual(naive_bayes.GRADE["modelo__var_smoothing"],
+                         naive_bayes.SUAVIZACOES)
 
 
 class Ganho(unittest.TestCase):
