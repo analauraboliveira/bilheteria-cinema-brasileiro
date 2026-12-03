@@ -11,9 +11,8 @@ A convencao e uma so:
 
 e enquanto houver uma lacuna, a secao carrega a linha de estado. Quando a
 ultima lacuna cair, a linha de estado tem que cair junto, e e esse par que o
-teste guarda. O gate final e test_nenhuma_lacuna_sobrou, que e pulado enquanto
-a execucao oficial nao rodou e fica vermelho se alguem tentar entregar com
-buraco.
+teste guarda. O gate da entrega e test_o_relatorio_inteiro_fecha, que varre as
+onze secoes e fica vermelho enquanto sobrar buraco em qualquer uma delas.
 """
 
 import re
@@ -144,18 +143,47 @@ class Coesao(unittest.TestCase):
             self.assertIn(marca, quatro_quatro, marca)
 
 
+def todas_as_secoes():
+    """Toda secao do relatorio, nao so as minhas, em ordem estavel."""
+    return sorted(p.name for p in SECOES.glob("*.md"))
+
+
+def pendentes(nomes):
+    aberto = {n: [a.group("o_que") for a in lacunas(n)] for n in nomes}
+    return {n: v for n, v in aberto.items() if v}
+
+
+def relato(abertas):
+    """A mensagem de falha nomeia secao e buraco, para nao obrigar a procurar."""
+    total = sum(len(v) for v in abertas.values())
+    linhas = ["%d lacunas abertas no relatorio:" % total]
+    for nome in sorted(abertas):
+        for o_que in abertas[nome]:
+            linhas.append("  %s -> %s" % (nome, o_que))
+    return chr(10).join(linhas)
+
+
 class Entrega(unittest.TestCase):
 
     def test_nenhuma_lacuna_sobrou(self):
-        """O gate da entrega. Vermelho se alguem fechar o relatorio com buraco."""
-        abertas = {nome: [a.group("o_que") for a in lacunas(nome)]
-                   for nome in MINHAS}
-        pendentes = {n: v for n, v in abertas.items() if v}
-        if pendentes:
-            total = sum(len(v) for v in pendentes.values())
-            raise unittest.SkipTest(
-                "%d lacunas abertas, a execucao oficial ainda nao rodou: %s"
-                % (total, ", ".join(sorted(pendentes))))
+        """O gate das minhas quatro secoes.
+
+        Antes daqui saia um SkipTest enquanto houvesse buraco, e teste pulado e
+        verde: o gate nunca conseguia ficar vermelho, que era exatamente o que a
+        docstring dele prometia. A promessa agora e cumprida com falha de teste.
+        """
+        abertas = pendentes(MINHAS)
+        self.assertEqual(abertas, {}, relato(abertas) if abertas else "")
+
+    def test_o_relatorio_inteiro_fecha(self):
+        """O gate da entrega, sobre as onze secoes, nao so sobre as minhas.
+
+        A secao 5 nao era coberta por teste nenhum, e foi onde a ultima lacuna
+        sobrou. Um gate que olha so as proprias secoes nao responde a pergunta
+        que importa na vespera, que e se o relatorio inteiro tem buraco.
+        """
+        abertas = pendentes(todas_as_secoes())
+        self.assertEqual(abertas, {}, relato(abertas) if abertas else "")
 
 
 if __name__ == "__main__":
