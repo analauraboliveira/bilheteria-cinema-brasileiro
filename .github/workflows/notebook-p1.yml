@@ -1,0 +1,24 @@
+name: Executar notebook Pessoa 1
+on:
+  push:
+    branches: [feat/p1-graficos-notebook]
+    paths: ['notebooks/Final_secoes_1_2_Ana_Laura.ipynb', '.github/workflows/notebook-p1.yml']
+permissions:
+  contents: write
+jobs:
+  notebook:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt nbconvert ipykernel matplotlib
+      - run: jupyter nbconvert --to notebook --execute --inplace notebooks/Final_secoes_1_2_Ana_Laura.ipynb
+      - run: |
+          test "$(find reports/figuras/final/pessoa_1 -name '*.jpg' | wc -l)" -eq 9
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f notebooks/Final_secoes_1_2_Ana_Laura.ipynb reports/figuras/final/pessoa_1
+          git commit -m "docs: registra notebook executado e figuras oficiais"
+          git push
