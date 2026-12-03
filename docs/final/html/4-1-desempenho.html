@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 · Desempenho dos modelos</title>
+<style>
+:root {
+  --fundo: #fbfaf7; --papel: #ffffff; --texto: #1d1c1a; --suave: #5c5a55;
+  --linha: #e2ded5; --destaque: #7a4b16; --marca: #fdf3e0; --marca-linha: #e0b870;
+  --codigo-fundo: #f1eee8;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+    --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+    --codigo-fundo: #262319;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+  --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+  --codigo-fundo: #262319;
+}
+* { box-sizing: border-box; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--linha); border-radius: 4px; background: var(--papel);
+}
+figcaption {
+  margin-top: 0.6rem; color: var(--suave);
+  font-size: 0.92rem; line-height: 1.5;
+}
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.68 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 16px 6rem; }
+h1 {
+  font-size: 1.95rem; line-height: 1.22; margin: 0 0 1.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.32rem; margin: 3rem 0 1rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--linha); letter-spacing: -0.005em;
+}
+h3 { font-size: 1.08rem; margin: 2.1rem 0 .7rem; color: var(--destaque); }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.05rem; padding-left: 1.4rem; }
+li { margin-bottom: .5rem; }
+strong { font-weight: 700; }
+blockquote {
+  margin: 0 0 1.6rem; padding: .85rem 1.1rem; background: var(--papel);
+  border-left: 3px solid var(--destaque); border-radius: 0 4px 4px 0;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.55; color: var(--suave);
+}
+blockquote p { margin: 0 0 .4rem; }
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .85em; background: var(--codigo-fundo); padding: .12em .38em;
+  border-radius: 3px;
+}
+.tabela { overflow-x: auto; margin: 0 0 1.6rem; }
+table {
+  border-collapse: collapse; width: 100%;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.5;
+}
+th, td {
+  text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+th { font-weight: 600; color: var(--suave); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+.lacuna {
+  display: block; margin: 0 0 1.05rem; padding: .6rem .85rem;
+  background: var(--marca); border: 1px dashed var(--marca-linha);
+  border-radius: 5px;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .85rem; line-height: 1.5; color: var(--texto);
+}
+.lacuna b { color: var(--destaque); }
+.lacuna .de { color: var(--suave); }
+hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding: 2.2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>4.1 · Desempenho dos modelos</h1>
+<blockquote><p>Dona: Ana Raquel · Orçamento: parte das páginas da §4</p><p><strong>Estado: escrita.</strong> Todos os números desta seção saem de <code>src/analisar_final.py</code> e dos CSV em <code>reports/final/</code>; nenhum foi digitado à mão. Os arquivos de origem estão citados em cada subseção.</p></blockquote>
+<h2>O que esta seção responde</h2>
+<p>Qual dos oito modelos prevê melhor o sucesso de bilheteria com os atributos disponíveis antes da estreia, e quais deles não podem ser distinguidos entre si com os dados que temos. A segunda metade da pergunta é tão importante quanto a primeira: com 10 folds sobre 2.590 filmes, uma diferença pequena de AUC não é evidência de nada, e dizer qual é o melhor sem dizer quem empata com ele seria afirmar mais do que a medição sustenta.</p>
+<h2>Protocolo, em uma frase</h2>
+<p>Validação cruzada estratificada em 10 folds, semente 42, partição única compartilhada por todos os modelos e gravada em <code>reports/final/folds.csv</code>; busca de hiperparâmetro aninhada, dentro do fold de treino; critério de seleção, a área sob a curva ROC. Todos os oito modelos veem exatamente os mesmos folds, o que torna as comparações pareadas.</p>
+<h2>A tabela</h2>
+<p>Oito modelos por seis métricas, cada célula como média ± desvio-padrão sobre os 10 folds. A métrica principal é a AUC; <code>average_precision</code> acompanha porque com 25,3% de positivos a precisão média é mais sensível ao que acontece na classe minoritária; acurácia aparece por exigência do enunciado e <strong>não</strong> é critério de decisão — um classificador que diga "fracasso" sempre acerta 74,7% e não serve para nada.</p>
+<p>Fonte: <code>reports/final/modelos.csv</code>.</p>
+<div class="tabela"><table><thead><tr><th>#</th><th>modelo</th><th>AUC</th><th>precisão média</th><th>F1</th><th>revocação</th><th>precisão</th><th>acurácia</th></tr></thead><tbody><tr><td>1</td><td>floresta</td><td>0,8833 ± 0,0201</td><td>0,7517 ± 0,0397</td><td>0,6901 ± 0,0347</td><td>0,7063 ± 0,0937</td><td>0,6900 ± 0,0761</td><td>0,8409 ± 0,0189</td></tr><tr><td>2</td><td>boosting</td><td>0,8827 ± 0,0211</td><td>0,7543 ± 0,0350</td><td>0,6926 ± 0,0333</td><td>0,7094 ± 0,0883</td><td>0,6914 ± 0,0823</td><td>0,8413 ± 0,0225</td></tr><tr><td>3</td><td>bagging</td><td>0,8812 ± 0,0226</td><td>0,7537 ± 0,0418</td><td>0,7009 ± 0,0374</td><td>0,6925 ± 0,0602</td><td>0,7155 ± 0,0638</td><td>0,8510 ± 0,0194</td></tr><tr><td>4</td><td>logística</td><td>0,8763 ± 0,0203</td><td>0,7380 ± 0,0467</td><td>0,6850 ± 0,0244</td><td>0,7019 ± 0,0848</td><td>0,6837 ± 0,0791</td><td>0,8371 ± 0,0218</td></tr><tr><td>5</td><td>MLP</td><td>0,8760 ± 0,0204</td><td>0,7390 ± 0,0386</td><td>0,6786 ± 0,0419</td><td>0,6603 ± 0,0835</td><td>0,7130 ± 0,0875</td><td>0,8421 ± 0,0273</td></tr><tr><td>6</td><td>kNN</td><td>0,8714 ± 0,0298</td><td>0,7151 ± 0,0540</td><td>0,6523 ± 0,0473</td><td>0,6239 ± 0,0977</td><td>0,7089 ± 0,1083</td><td>0,8320 ± 0,0326</td></tr><tr><td>7</td><td>árvore</td><td>0,8637 ± 0,0228</td><td>0,6989 ± 0,0403</td><td>0,6640 ± 0,0359</td><td>0,6590 ± 0,0854</td><td>0,6827 ± 0,0773</td><td>0,8324 ± 0,0199</td></tr><tr><td>8</td><td>naive bayes</td><td>0,8534 ± 0,0306</td><td>0,6796 ± 0,0761</td><td>0,6697 ± 0,0416</td><td>0,7264 ± 0,0474</td><td>0,6224 ± 0,0453</td><td>0,8189 ± 0,0249</td></tr></tbody></table></div>
+<p>A coluna que importa ler primeiro não é a da média, é a do desvio. Ela diz quanto o resultado muda só por mudar a partição, e é a régua contra a qual toda diferença é julgada. E a leitura que ela impõe aqui é desconfortável para quem queria um pódio: <strong>a distância entre o primeiro e o oitavo colocado, 0,0299 em AUC, é menor que o desvio-padrão do próprio oitavo colocado, 0,0306.</strong> Os oito modelos cabem dentro do ruído de um deles.</p>
+<p>Vale registrar duas leituras laterais da tabela, porque elas reaparecem na §4.4. A acurácia mais alta é do bagging, que é o terceiro em AUC — mais uma razão para não decidir por ela. E o naive bayes, último em AUC e em precisão, é <strong>o primeiro em revocação</strong>, com 0,7264: ele não é um modelo ruim, é um modelo que erra para o outro lado, chutando sucesso com mais frequência que os demais. Dizer apenas que ele ficou em oitavo esconde isso.</p>
+<h2>Quem vence, e quem empata com quem vence</h2>
+<p>A maior AUC média é a da <strong>floresta</strong>, 0,8833. Mas o melhor posto médio sobre os 10 folds é do <strong>boosting</strong>, 2,7 contra 2,8 da floresta: a floresta ganha na média e o boosting ganha na contagem de folds. Essa inversão, sozinha, já é o resultado principal desta seção — as duas réguas mais naturais discordam sobre quem é o primeiro, e a diferença entre eles, 0,0006 em AUC, é trinta vezes menor que o desvio de qualquer um dos dois.</p>
+<p>A regra de empate usada aqui é o pós-teste de Nemenyi: <strong>dois modelos empatam quando a distância entre os postos médios deles não chega à diferença crítica.</strong> Está implementada em <code>empate_pelo_posteste</code>, em <code>src/analisar_final.py</code>, e a coluna <code>empata_com_o_melhor</code> do <code>modelos.csv</code> sai de lá.</p>
+<p>Por essa régua, <strong>seis dos oito modelos empatam com o melhor</strong> — floresta, boosting, bagging, logística, MLP e kNN. Ficam de fora a árvore e o naive bayes.</p>
+<p><strong>Por que não a regra da Entrega 2.</strong> Na E2 o empate era "a diferença entre as médias é menor que o maior dos dois desvios", e essa regra, aplicada a estes dados, declara que <strong>os oito modelos empatam entre si</strong> — inclusive o naive bayes, cuja diferença para a floresta, 0,0299, é menor que o desvio dele, 0,0306. A regra está errada aqui, e dá para mostrar por quê sem recorrer a teoria: o naive bayes <strong>perde da floresta nos 10 folds, sem exceção</strong>. A coluna <code>derrotas_para_o_melhor</code> registra isso. O que a regra antiga mede é o desvio de cada modelo isoladamente, e o que a comparação pede é o desvio da <em>diferença</em> entre eles: como os dois veem os mesmos folds, um fold difícil é difícil para ambos, e a diferença é muito mais estável que qualquer um dos dois níveis. Ignorar o pareamento infla a régua até o ponto em que nada se separa de nada. A regra da E2 continua em <code>src/e2/analise.py</code>, intocada, porque é ela que reproduz os resultados daquela entrega; esta seção não a usa.</p>
+<p>Uma ressalva sobre a coluna <code>derrotas_para_o_melhor</code>: ela conta derrotas para o modelo de maior AUC <em>média</em>, que é a floresta, e por isso a floresta aparece com zero por construção. O número a ler é o dos outros sete.</p>
+<h2>Teste estatístico</h2>
+<p>O enunciado não pede teste de hipótese. Fazemos o teste porque com oito modelos comparados sobre os mesmos folds o risco de multiplicidade é real, e porque a pergunta "esta diferença é significativa" tem resposta estabelecida para este desenho.</p>
+<p>Teste de Friedman sobre os postos dos oito modelos em cada fold, seguido do pós-teste de Nemenyi. Fonte: <code>reports/final/friedman.csv</code> e <code>reports/final/nemenyi.csv</code>.</p>
+<p>O Friedman <strong>rejeita</strong> a hipótese de que os oito modelos são equivalentes: estatística 36,03 com 7 graus de liberdade, p = 7,1 × 10⁻⁶. Ou seja, há diferença em algum lugar entre os oito. O Nemenyi é quem diz onde.</p>
+<p>A diferença crítica para oito modelos em dez folds é <strong>3,320</strong> postos — calculada em <code>src/analisar_final.py</code> e conferida contra a tabela publicada por Demšar. Dos 28 pares possíveis, o Nemenyi separa <strong>sete</strong>, e todos os sete envolvem a árvore ou o naive bayes:</p>
+<div class="tabela"><table><thead><tr><th>par</th><th>distância entre postos</th></tr></thead><tbody><tr><td>boosting × naive bayes</td><td>5,0</td></tr><tr><td>floresta × naive bayes</td><td>4,9</td></tr><tr><td>bagging × naive bayes</td><td>4,4</td></tr><tr><td>logística × naive bayes</td><td>3,6</td></tr><tr><td>MLP × naive bayes</td><td>3,6</td></tr><tr><td>boosting × árvore</td><td>3,6</td></tr><tr><td>floresta × árvore</td><td>3,5</td></tr></tbody></table></div>
+<p>Nenhum par entre os seis primeiros colocados é separado. Em grupos de modelos que o teste não consegue distinguir entre si, o resultado são três faixas sobrepostas:</p>
+<ul><li>boosting, floresta, bagging, logística, MLP, kNN</li><li>bagging, logística, MLP, kNN, árvore</li><li>kNN, árvore, naive bayes</li></ul>
+<p>A sobreposição é o resultado, não um defeito da apresentação: o kNN aparece nas três faixas, e o bagging, a logística e a MLP aparecem em duas. O que o teste autoriza a afirmar é estreito — que os três ensembles e a logística são melhores que o naive bayes, e que os dois melhores ensembles são melhores que a árvore isolada. Nada além disso.</p>
+<p>Quatro dos sete pares separados têm distância entre 3,5 e 3,6, contra uma diferença crítica de 3,320. É uma margem de menos de 10%, e a ressalva abaixo é o motivo de não tratá-los como equivalentes aos dois pares de distância 4,9 e 5,0.</p>
+<p><strong>A ressalva que acompanha o teste.</strong> O Friedman trata os folds como blocos independentes. Os nossos não são: dois folds de uma validação cruzada em 10 partes compartilham cerca de 90% dos exemplos de treino. A consequência conhecida é que a variância entre folds é subestimada e o teste é otimista — rejeita mais do que deveria. Mantemos o teste porque ele é o padrão da área para este desenho, e registramos o limite porque ele é real. Na prática, as duas separações da árvore e as duas separações do naive bayes por margem estreita devem ser lidas como sugestivas; as de distância 4,4 para cima sobrevivem com folga a qualquer correção plausível desse otimismo.</p>
+<h2>Figuras</h2>
+<figure><img src="../../../reports/figuras/final/fig-al-modelos.png" alt="Dispersão por fold"><figcaption>Dispersão por fold</figcaption></figure>
+<figure><img src="../../../reports/figuras/final/fig-al-diferenca-critica.png" alt="Diagrama de diferença crítica"><figcaption>Diagrama de diferença crítica</figcaption></figure>
+<p>A primeira existe para mostrar a sobreposição que a tabela de médias esconde. A segunda mostra os grupos indistinguíveis como faixas, que é a forma honesta de apresentar o resultado de um pós-teste com oito modelos.</p>
+<h2>O que esta seção não decide</h2>
+<p>Dois pontos ficam explicitamente em aberto aqui, cada um com o seu dono.</p>
+<p>O <strong>custo</strong> não entra no ranking acima. A floresta e o boosting empatam em acerto com a logística, que é ordens de grandeza mais barata de treinar e é o único dos três que entrega coeficientes legíveis. Essa comparação está em <code>reports/figuras/final/fig-al-custo.png</code> e é a §4.4 que a discute.</p>
+<p>A <strong>estabilidade do ranking</strong> não é testada aqui. O que medimos é desempenho sob uma partição aleatória, e a validação aleatória é otimista frente a uma partição por ano. A Entrega 2 mediu esse otimismo sobre doze combinações de pré-processamento e achou <strong>0,137 em média</strong>, variando de 0,049 a 0,239 conforme a combinação; o valor de 0,087 que circula nos documentos do projeto é da Entrega 1, de outro desenho, e não deve ser usado aqui. Como o alvo é definido pelo P75 do ano anterior, a possibilidade de o vencedor aqui não ser o vencedor sob validação temporal é concreta. É a §5 que confronta os dois.</p>
+<h2>Ligação com o resto do relatório</h2>
+<p>A §4.3 toma estes vencedores e pergunta de quanto do resultado o pré-processamento é responsável, modelo a modelo. Ela entra com uma expectativa já plantada por esta seção: a amplitude entre o melhor e o pior dos oito modelos é 0,0299, e na Entrega 2 a amplitude entre as melhores e as piores escolhas de pré-processamento, com o kNN fixo, foi <strong>0,122</strong> — quatro vezes maior. Se isso se confirmar sobre os oito modelos, a conclusão do trabalho é que a escolha de pré-processamento pesa mais que a escolha de algoritmo, e a §4.4 é onde ela é defendida.</p>
+</main>
+</body>
+</html>

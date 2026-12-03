@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 · Base de dados: EDA resumida e mudança de alvo</title>
+<style>
+:root {
+  --fundo: #fbfaf7; --papel: #ffffff; --texto: #1d1c1a; --suave: #5c5a55;
+  --linha: #e2ded5; --destaque: #7a4b16; --marca: #fdf3e0; --marca-linha: #e0b870;
+  --codigo-fundo: #f1eee8;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+    --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+    --codigo-fundo: #262319;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+  --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+  --codigo-fundo: #262319;
+}
+* { box-sizing: border-box; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--linha); border-radius: 4px; background: var(--papel);
+}
+figcaption {
+  margin-top: 0.6rem; color: var(--suave);
+  font-size: 0.92rem; line-height: 1.5;
+}
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.68 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 16px 6rem; }
+h1 {
+  font-size: 1.95rem; line-height: 1.22; margin: 0 0 1.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.32rem; margin: 3rem 0 1rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--linha); letter-spacing: -0.005em;
+}
+h3 { font-size: 1.08rem; margin: 2.1rem 0 .7rem; color: var(--destaque); }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.05rem; padding-left: 1.4rem; }
+li { margin-bottom: .5rem; }
+strong { font-weight: 700; }
+blockquote {
+  margin: 0 0 1.6rem; padding: .85rem 1.1rem; background: var(--papel);
+  border-left: 3px solid var(--destaque); border-radius: 0 4px 4px 0;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.55; color: var(--suave);
+}
+blockquote p { margin: 0 0 .4rem; }
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .85em; background: var(--codigo-fundo); padding: .12em .38em;
+  border-radius: 3px;
+}
+.tabela { overflow-x: auto; margin: 0 0 1.6rem; }
+table {
+  border-collapse: collapse; width: 100%;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.5;
+}
+th, td {
+  text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+th { font-weight: 600; color: var(--suave); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+.lacuna {
+  display: block; margin: 0 0 1.05rem; padding: .6rem .85rem;
+  background: var(--marca); border: 1px dashed var(--marca-linha);
+  border-radius: 5px;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .85rem; line-height: 1.5; color: var(--texto);
+}
+.lacuna b { color: var(--destaque); }
+.lacuna .de { color: var(--suave); }
+hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding: 2.2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>3.1 · Base de dados: EDA resumida e mudança de alvo</h1>
+<blockquote><p>Dona: Laura · Orçamento: 0,75 página</p><p>Os números vêm de <code>reports/e2/base_descricao.json</code>, <code>reports/e2/base_ausencia.csv</code>, <code>reports/e2/base_ausencia_estrutural.csv</code> e das tabelas <code>reports/alvo_*.csv</code> da auditoria do alvo. A base e os atributos são os da Entrega 2, sem alteração.</p></blockquote>
+<p><strong>Origem.</strong> A listagem oficial da ANCINE de filmes brasileiros lançados entre 1995 e 2024 é a base primária, uma linha por filme. Ela é unida pelo número do CPB aos registros de fomento direto (FSA) e indireto (leis de incentivo) da própria ANCINE; o IPCA do Banco Central deflaciona a renda e a população do IBGE dá contexto de mercado. São 2.626 filmes e 35 colunas, todas de fontes abertas, sem cadastro nem chave de API, com o bruto versionado no repositório.</p>
+<p><strong>O que a exploração mostrou.</strong> O público tem cauda muito longa: mediana de 2.806 espectadores e média de 148.399, assimetria 10,0 e curtose 135,2. O 1% de maior público concentra 36% do total e a metade de menor público fica com 0,28%. A cauda não é <em>outlier</em> a remover: ela é o fenômeno que queremos prever. No logaritmo do público, uma mistura de duas gaussianas separa os filmes de circuito limitado dos lançamentos comerciais na altura do percentil 68,7 (figura 12 da Entrega 1). O número de lançamentos cresceu catorze vezes entre 1995 e 2024 e o público mediano por filme caiu quinze vezes, boa parte por documentários de circuito limitado.</p>
+<p><strong>A mudança de alvo.</strong> O enunciado sugere sucesso como público acima da mediana. Com a mediana global, 85,6% dos filmes dos anos 1990 são sucesso e só 26,3% dos anos 2020: o modelo aprende o calendário. A mediana do próprio ano resolve isso, mas só se conhece depois de todas as estreias do ano, e separa filmes pequenos de filmes pequenos. O alvo adotado é o <strong>percentil 75 do público dos filmes brasileiros do ano anterior</strong> (D10): perto da fronteira entre as duas populações e já publicado no dia da estreia. Ficam <strong>2.590 filmes</strong> com alvo — saem 22 sem público informado e 14 de 1995, que não têm ano anterior — e <strong>25,3%</strong> deles são sucesso. A proporção fica entre 23,0% e 29,1% nas quatro décadas, porque o limiar acompanha o ano; dentro da década de 2020 ela oscila de 10,2% em 2020 a 34,9% em 2021, efeito de um limiar que vem de um ano de mercado muito diferente.</p>
+<p><strong>Os 18 atributos.</strong> Doze numéricos — o ano, as contagens de filmes anteriores da direção, da distribuidora e da produtora, coprodução, os indicadores e as contagens de fomento, e três históricos de sucesso —, quatro nominais (gênero, UF, distribuidora e origem do fomento) e dois ordinais (experiência da direção e porte da distribuidora). Os históricos são o logaritmo da mediana do público dos filmes da mesma entidade em anos estritamente anteriores; um teste no código multiplica por mil o público de um ano e confere que nenhum histórico daquele ano ou de antes muda. Renda, salas e qualquer coluna conhecida só depois da estreia ficam fora, e a montagem do X interrompe a execução se uma delas aparecer.</p>
+<p><strong>Ausentes.</strong> Fora dos históricos, a maior ausência é de 0,46%, nas colunas de fomento. Nos históricos ela é alta — 67,9% na direção, 59,6% na produtora e 20,8% na distribuidora — e <strong>estrutural</strong>: em mais de 99,8% dos casos a entidade nunca tinha lançado filme antes. Não é dado perdido, é estreia, e o tratamento precisa deixar o modelo ver isso (§2, tratamento de ausentes).</p>
+<p><strong>Cardinalidade.</strong> Distribuidora tem 455 categorias, 278 delas com um único filme, e direção tem 1.738; por isso as identidades entram pelos históricos e pelas contagens, e não como categorias. As nominais restantes passam por <em>one-hot</em> com agrupamento das raras ou por <em>encoding</em> pelo alvo, conforme o modelo.</p>
+</main>
+</body>
+</html>

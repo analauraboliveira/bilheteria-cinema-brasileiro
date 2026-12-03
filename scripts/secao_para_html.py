@@ -2,7 +2,8 @@
 """Converte uma secao do relatorio em HTML legivel, para ler fora do editor.
 
 Nao e um conversor de markdown geral, e nem tenta ser: cobre o que as minhas
-secoes usam, que e titulo, paragrafo, lista, tabela, citacao, negrito e codigo.
+secoes usam, que e titulo, paragrafo, lista, tabela, citacao, figura,
+negrito e codigo.
 Um conversor completo seria dependencia nova no projeto para resolver um
 problema que tem seis construcoes.
 
@@ -15,6 +16,7 @@ parece pronto e a lacuna passa despercebida ate a entrega.
 
 import html
 import io
+import os
 import re
 import sys
 from pathlib import Path
@@ -25,6 +27,7 @@ CODIGO = re.compile(r"`([^`]+)`")
 ITALICO = re.compile(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])")
 LISTA = re.compile(r"^(\s*)[-*]\s+(.*)$")
 NUMERADA = re.compile(r"^(\s*)\d+\.\s+(.*)$")
+FIGURA = re.compile(r"^!\[(.*)\]\(([^)]+)\)\s*$")
 
 ESTILO = """
 :root {
@@ -46,6 +49,15 @@ ESTILO = """
   --codigo-fundo: #262319;
 }
 * { box-sizing: border-box; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--linha); border-radius: 4px; background: var(--papel);
+}
+figcaption {
+  margin-top: 0.6rem; color: var(--suave);
+  font-size: 0.92rem; line-height: 1.5;
+}
 body {
   margin: 0; background: var(--fundo); color: var(--texto);
   font: 17px/1.68 Georgia, "Iowan Old Style", "Times New Roman", serif;
@@ -152,7 +164,7 @@ def celulas(l):
     return [c.strip() for c in l.strip().strip("|").split("|")]
 
 
-def converter(texto):
+def converter(texto, mover=None):
     linhas = texto.replace("\r\n", "\n").split("\n")
     saida, i = [], 0
     titulo = None
@@ -179,6 +191,20 @@ def converter(texto):
             continue
         if crua.strip() in ("---", "***", "___"):
             saida.append("<hr>")
+            i += 1
+            continue
+
+        fig = FIGURA.match(crua.strip())
+        if fig:
+            legenda, caminho = fig.group(1).strip(), fig.group(2).strip()
+            destino = mover(caminho) if mover else caminho
+            peca = ['<figure><img src="%s" alt="%s">'
+                    % (html.escape(destino, quote=True),
+                       html.escape(legenda, quote=True))]
+            if legenda:
+                peca.append("<figcaption>%s</figcaption>" % linha(legenda))
+            peca.append("</figure>")
+            saida.append("".join(peca))
             i += 1
             continue
 
@@ -245,6 +271,7 @@ def converter(texto):
         bloco = []
         while i < len(linhas) and linhas[i].strip() \
                 and not linhas[i].startswith(("#", ">", "|")) \
+                and not FIGURA.match(linhas[i].strip()) \
                 and not LISTA.match(linhas[i]) and not NUMERADA.match(linhas[i]):
             bloco.append(linhas[i].strip())
             i += 1
@@ -274,7 +301,19 @@ def main():
     if len(sys.argv) < 3:
         raise SystemExit(__doc__.strip().splitlines()[-1].strip())
     origem, destino = Path(sys.argv[1]), Path(sys.argv[2])
-    titulo, corpo = converter(io.open(origem, encoding="utf-8").read())
+    # o caminho da figura no markdown e relativo a pasta da secao, e o HTML
+    # pode sair em outra pasta. Sem reescrever, a imagem quebra em silencio
+    def mover(caminho):
+        if "://" in caminho:
+            return caminho
+        absoluto = (origem.parent / caminho).resolve()
+        try:
+            relativo = os.path.relpath(absoluto, destino.parent.resolve())
+        except ValueError:
+            return caminho
+        return relativo.replace(os.sep, "/")
+
+    titulo, corpo = converter(io.open(origem, encoding="utf-8").read(), mover)
     pagina = MOLDE % {"titulo": html.escape(titulo), "estilo": ESTILO, "corpo": corpo}
     io.open(destino, "w", encoding="utf-8").write(pagina)
     print("%s -> %s  (%d caracteres, %d lacunas)"

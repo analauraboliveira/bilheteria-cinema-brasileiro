@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conceitos: Regressão Logística e Naive Bayes</title>
+<style>
+:root {
+  --fundo: #fbfaf7; --papel: #ffffff; --texto: #1d1c1a; --suave: #5c5a55;
+  --linha: #e2ded5; --destaque: #7a4b16; --marca: #fdf3e0; --marca-linha: #e0b870;
+  --codigo-fundo: #f1eee8;
+}
+:root:not([data-theme="light"]) { }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+    --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+    --codigo-fundo: #262319;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #15140f; --papel: #1c1b16; --texto: #ebe7dc; --suave: #a09a8b;
+  --linha: #34322a; --destaque: #e0a85c; --marca: #2a2316; --marca-linha: #6b541f;
+  --codigo-fundo: #262319;
+}
+* { box-sizing: border-box; }
+figure { margin: 2rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--linha); border-radius: 4px; background: var(--papel);
+}
+figcaption {
+  margin-top: 0.6rem; color: var(--suave);
+  font-size: 0.92rem; line-height: 1.5;
+}
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.68 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 16px 6rem; }
+h1 {
+  font-size: 1.95rem; line-height: 1.22; margin: 0 0 1.6rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.32rem; margin: 3rem 0 1rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--linha); letter-spacing: -0.005em;
+}
+h3 { font-size: 1.08rem; margin: 2.1rem 0 .7rem; color: var(--destaque); }
+p { margin: 0 0 1.05rem; }
+ul, ol { margin: 0 0 1.05rem; padding-left: 1.4rem; }
+li { margin-bottom: .5rem; }
+strong { font-weight: 700; }
+blockquote {
+  margin: 0 0 1.6rem; padding: .85rem 1.1rem; background: var(--papel);
+  border-left: 3px solid var(--destaque); border-radius: 0 4px 4px 0;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.55; color: var(--suave);
+}
+blockquote p { margin: 0 0 .4rem; }
+blockquote p:last-child { margin-bottom: 0; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .85em; background: var(--codigo-fundo); padding: .12em .38em;
+  border-radius: 3px;
+}
+.tabela { overflow-x: auto; margin: 0 0 1.6rem; }
+table {
+  border-collapse: collapse; width: 100%;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .88rem; line-height: 1.5;
+}
+th, td {
+  text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+th { font-weight: 600; color: var(--suave); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+.lacuna {
+  display: block; margin: 0 0 1.05rem; padding: .6rem .85rem;
+  background: var(--marca); border: 1px dashed var(--marca-linha);
+  border-radius: 5px;
+  font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: .85rem; line-height: 1.5; color: var(--texto);
+}
+.lacuna b { color: var(--destaque); }
+.lacuna .de { color: var(--suave); }
+hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding: 2.2rem 16px 4rem; }
+  h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Conceitos: Regressão Logística e Naive Bayes</h1>
+<blockquote><p>Dona: Pessoa 1 — Ana Laura</p></blockquote>
+<h2>Regressão Logística</h2>
+<p>Embora tenha "regressão" no nome, a regressão logística é um método de <strong>classificação</strong>. Ela combina os atributos de entrada e transforma a combinação linear em uma probabilidade entre 0 e 1 pela função sigmoide. No projeto, a saída indica a chance de um filme superar o público do percentil 75 do ano anterior.</p>
+<p>A escolha da regressão logística ajuda a verificar quanto do fenômeno pode ser explicado por uma fronteira linear. O parâmetro <strong>C</strong> controla a força da regularização: quanto menor o C, maior a penalização de coeficientes elevados. A penalização <strong>L1</strong> pode zerar alguns coeficientes, enquanto a <strong>L2</strong> tende a reduzi-los sem obrigá-los a zero. Também comparamos o ajuste com e sem <strong>class_weight='balanced'</strong>, porque a classe de sucesso corresponde a aproximadamente 25,3% da base.</p>
+<p>Os coeficientes são úteis para a interpretabilidade, mas precisam ser analisados considerando as transformações e a escala de cada atributo. Eles mostram associações do modelo, não relações causais.</p>
+<h2>Naive Bayes</h2>
+<p>O Naive Bayes aplica a regra de Bayes assumindo, de modo simplificador, independência condicional entre os atributos dada a classe. O GaussianNB modela a distribuição de cada atributo numérico por uma distribuição normal em cada classe. Essa hipótese é forte para dados de bilheteria, por isso incluímos a comparação <strong>com e sem transformação por quantis</strong>, que aproxima as distribuições marginais de uma normal.</p>
+<p>Outro parâmetro é o <strong>var_smoothing</strong>, que adiciona um termo de estabilização às variâncias e evita problemas numéricos em colunas com pouca variação. São testados sete valores entre 1e-12 e 1e-6.</p>
+<h2>Por que não usamos Regressão Linear?</h2>
+<p>A variável-alvo é binária (sucesso ou não), portanto não buscamos prever um valor contínuo de público. A regressão linear não é o classificador apropriado neste protocolo.</p>
+<h2>Comparação esperada</h2>
+<p>A regressão logística é um baseline linear e interpretável. O Naive Bayes costuma ser computacionalmente simples, mas pode sofrer quando as relações entre atributos violam a hipótese de independência. <strong>A comparação real depende dos resultados dos dez folds; não antecipamos qual venceu.</strong> A seleção de hiperparâmetros acontece dentro de cada treino externo, sem olhar os filmes do teste correspondente.</p>
+</main>
+</body>
+</html>
