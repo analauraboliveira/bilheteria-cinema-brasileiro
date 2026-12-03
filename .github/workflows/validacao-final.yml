@@ -17,6 +17,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
   rodadas:
     needs: testes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
