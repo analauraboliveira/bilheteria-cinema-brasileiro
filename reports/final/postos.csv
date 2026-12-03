@@ -1,0 +1,9 @@
+modelo,posto_medio
+boosting,2.7
+floresta,2.8
+bagging,3.3
+logistica,4.1
+mlp,4.1
+knn,5.0
+arvore,6.3
+naive_bayes,7.7
