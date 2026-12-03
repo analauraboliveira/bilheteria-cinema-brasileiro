@@ -1,0 +1,27 @@
+name: Consolidar resultados oficiais
+on:
+  push:
+    branches: [feat/p1-protocolo-logistica-naive-bayes]
+    paths: [src/consolidar_final.py, .github/workflows/consolidar-final.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  consolidar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy
+      - run: gh run download 47102957802 --dir /tmp/resultados
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python src/consolidar_final.py /tmp/resultados
+      - run: |
+          git config user.name "Ana Laura"
+          git config user.email "207280291+analauraboliveira@users.noreply.github.com"
+          git add -f reports/final reports/final_repeticao
+          git commit -m "dados: consolida duas rodadas oficiais [skip ci]"
+          git push

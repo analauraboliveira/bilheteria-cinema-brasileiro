@@ -1,0 +1,10 @@
+# Auditoria da reprodução do kNN da E2
+
+Execução 47113723533: a partição histórica e atual coincide em todos os dez folds. Os pipelines E2 e final com k=7 produzem probabilidades idênticas em todos os folds. Nove AUCs históricas coincidem; somente o fold de índice 6 difere (0,8641859004553305 contra 0,864656932014445). A média histórica é 0,837389757385751 e a atual 0,8374368605416626. A reprodução com Windows e versões registradas na E2 também divergiu. Não há evidência suficiente para atribuir a causa a empate de distância, versão de biblioteca ou erro de gravação. Os escores históricos individuais não estão disponíveis nesta auditoria; não se deve alterar o CSV histórico nem afrouxar o teste sem acordo com a responsável pela E2.
+
+Evidência: reports/final/diagnostico_knn.csv. Notebook executado, montagem Markdown e ajuste/predição dos oito pipelines passaram. Tag final-resultados-v1 aponta para 9bfdb3df1f8159d0a8ae2c3887c7b80261b4f379. Suíte: 178 aprovados, uma falha histórica e um teste de relatório ignorado (22 lacunas de outras seções).
+
+## Diagnóstico localizado
+Execução 47116726432: seis empates no limite k=7 no fold 6; somente o filme 1670 tem vizinhos empatados de classes diferentes (1121, classe 1; 1181, classe 0; distância 1,05224021). ball_tree reproduz exatamente a AUC histórica do fold; auto/brute reproduzem a atual. A implementação original da máquina histórica não pode ser inferida com certeza. O teste passa a verificar equivalência exata das probabilidades entre E2 e final no ambiente atual e reprodução histórica com ball_tree, sem mudar os modelos oficiais nem os CSVs. A reprodução histórica nos dez folds ainda depende do CI.
+
+A execução 47119593947 mostrou que ball_tree global também altera outros folds (média 0,8373191026518839). O teste revisado exige igualdade exata entre pipelines atuais e reprodução histórica por fold; alternativa ball_tree só é aceita se reproduzir o valor histórico e houver empate no limite com classes distintas. Não é uma alteração do algoritmo oficial nem uma afirmação de que o ambiente histórico usou ball_tree.

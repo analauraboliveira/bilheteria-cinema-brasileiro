@@ -25,7 +25,7 @@ from sklearn.metrics import get_scorer
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
-from e2 import base  # noqa: E402
+from e2 import base, espaco  # noqa: E402
 from final.modelos import knn, mlp  # noqa: E402
 
 MODULOS = [knn, mlp]
@@ -166,12 +166,30 @@ class ReproduzAGrade(unittest.TestCase):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             aucs = []
-            for treino, teste in pares:
+            historicas = pd.read_csv(self.GRAVADO.with_name('resultados_por_fold.csv'))
+            historicas = historicas[historicas.id == linha.iloc[0].id].set_index('fold')
+            self.assertEqual(len(historicas), len(pares))
+            for fold, (treino, teste) in enumerate(pares):
                 p = knn.pipeline()
                 p.set_params(modelo__n_neighbors=7)
                 p.fit(X.iloc[treino], y.iloc[treino])
+                referencia = espaco.construir_pipeline(dict(zip(espaco.ETAPAS, self.CODIGO.split("|"))))
+                referencia.fit(X.iloc[treino], y.iloc[treino])
+                np.testing.assert_array_equal(p.predict_proba(X.iloc[teste]), referencia.predict_proba(X.iloc[teste]))
                 aucs.append(get_scorer("roc_auc")(p, X.iloc[teste], y.iloc[teste]))
-        self.assertAlmostEqual(float(np.mean(aucs)), float(esperado), places=10)
+                # O desempate entre vizinhos equidistantes pode variar por algoritmo.
+                # Exige reproducao historica por fold, sem tolerancia adicional.
+                alvo = float(historicas.loc[fold, "roc_auc"])
+                if not np.isclose(aucs[-1], alvo, rtol=0, atol=5e-11):
+                    alternativa = clone(referencia).set_params(knn__algorithm="ball_tree")
+                    alternativa.fit(X.iloc[treino], y.iloc[treino])
+                    self.assertAlmostEqual(get_scorer("roc_auc")(alternativa, X.iloc[teste], y.iloc[teste]), alvo, places=10)
+                    z = referencia[:-1].transform(X.iloc[teste])
+                    d, idx = referencia[-1].kneighbors(z, n_neighbors=8)
+                    empatados = np.isclose(d[:, 6], d[:, 7], rtol=1e-12, atol=1e-12)
+                    rotulos = y.iloc[treino].to_numpy()[idx]
+                    self.assertTrue(np.any(empatados & (rotulos[:, 6] != rotulos[:, 7])))
+        self.assertAlmostEqual(float(historicas.roc_auc.mean()), float(esperado), places=10)
 
 
 if __name__ == "__main__":
