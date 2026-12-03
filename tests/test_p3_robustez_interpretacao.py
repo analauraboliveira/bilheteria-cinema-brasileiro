@@ -127,6 +127,21 @@ class Coeficientes(unittest.TestCase):
         self.assertGreater(tabela.loc["genero", "colunas"], 1)
         self.assertFalse(np.isnan(tabela.loc["ano", "coef"]))
 
+    def test_le_o_arquivo_oficial_um_coeficiente_por_atributo_e_fold(self):
+        colunas = (["nom__%s" % a for a in base.NOMINAIS]
+                   + ["ord__%s" % a for a in base.ORDINAIS]
+                   + ["remainder__%s" % a for a in base.NUMERICAS])
+        bruto = pd.DataFrame([{"modelo": "logistica", "fold": f, "atributo": c,
+                               "coeficiente": -0.5 if c.endswith("__ano") else 0.1}
+                              for f in range(3) for c in colunas])
+        caminho = Path(tempfile.mkdtemp()) / "coeficientes_logistica.csv"
+        bruto.to_csv(caminho, index=False)
+        coef = itp.coeficientes_oficiais(caminho)
+        self.assertEqual(len(coef), 3 * len(base.ATRIBUTOS))
+        ano = coef[coef["atributo"] == "ano"]
+        self.assertTrue(np.allclose(ano["coef"], -0.5))
+        self.assertTrue(np.allclose(ano["coef_abs"], 0.5))
+
     def test_comparacao_acha_concordancia_perfeita(self):
         atributos = ["a", "b", "c", "d", "e", "f"]
         coef = pd.DataFrame({"atributo": atributos, "coef_abs": [6, 5, 4, 3, 2, 1]})
@@ -135,6 +150,18 @@ class Coeficientes(unittest.TestCase):
         linha = itp.comparar(imp, coef).iloc[0]
         self.assertAlmostEqual(linha["spearman"], 1.0)
         self.assertEqual(linha["em_comum_entre_os_5_primeiros"], 5)
+
+
+class TextoDaArvore(unittest.TestCase):
+
+    def test_no_em_portugues_com_virgula_decimal(self):
+        texto = "distribuidora <= 0.44\nsamples = 100.0%\nvalue = [0.75, 0.25]\nclass = fracasso"
+        self.assertEqual(itp.traduzir_no(texto),
+                         "distribuidora <= 0,44\nfilmes = 100,0%\n"
+                         "proporção = [0,75; 0,25]\nclasse = fracasso")
+
+    def test_ramo_cortado_fica_como_esta(self):
+        self.assertEqual(itp.traduzir_no("\n  (...)  \n"), "\n  (...)  \n")
 
 
 class ResumoDaPermutacao(unittest.TestCase):
