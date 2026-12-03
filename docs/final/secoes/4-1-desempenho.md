@@ -140,9 +140,9 @@ plausível desse otimismo.
 
 ## Figuras
 
-![Dispersão por fold](../../../reports/final/fig-al-modelos.png)
+![Dispersão por fold](../../../reports/figuras/final/fig-al-modelos.png)
 
-![Diagrama de diferença crítica](../../../reports/final/fig-al-diferenca-critica.png)
+![Diagrama de diferença crítica](../../../reports/figuras/final/fig-al-diferenca-critica.png)
 
 A primeira existe para mostrar a sobreposição que a tabela de médias esconde. A segunda
 mostra os grupos indistinguíveis como faixas, que é a forma honesta de apresentar o
@@ -154,7 +154,7 @@ Dois pontos ficam explicitamente em aberto aqui, cada um com o seu dono.
 
 O **custo** não entra no ranking acima. A floresta e o boosting empatam em acerto com a
 logística, que é ordens de grandeza mais barata de treinar e é o único dos três que entrega
-coeficientes legíveis. Essa comparação está em `reports/final/fig-al-custo.png` e é a §4.4
+coeficientes legíveis. Essa comparação está em `reports/figuras/final/fig-al-custo.png` e é a §4.4
 que a discute.
 
 A **estabilidade do ranking** não é testada aqui. O que medimos é desempenho sob uma partição

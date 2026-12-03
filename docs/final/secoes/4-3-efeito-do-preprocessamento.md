@@ -1,9 +1,6 @@
 # 4.3 · Efeito do pré-processamento
 
 > Dona: Ana Raquel · Orçamento: parte das páginas da §4
->
-> **Estado: esqueleto.** Lacunas marcadas com `«falta: … ← arquivo»`. Os números da Entrega
-> 2 citados aqui já estão medidos e não são lacuna.
 
 ## O que esta seção responde
 
@@ -159,7 +156,13 @@ pior célula está muito mais longe da referência do que a melhor: o melhor arr
 0,004 e 0,056, enquanto o pior custa entre 0,118 e 0,250. **O pré-processamento aqui é muito
 mais capaz de estragar do que de melhorar**, e a melhor célula dos oito modelos contém
 encoding pelo alvo, com ou sem padronização junto.
-«falta: figura ← `reports/figuras/final/fig-al-sensibilidade.png`»
+![Quanto cada modelo se move quando o pré-processamento muda: a barra cinza é o pior arranjo e a azul o melhor, ambos contra a célula de referência](../../../reports/figuras/final/fig-al-sensibilidade.png)
+
+A figura é a tabela acima desenhada em torno do zero, e o que ela mostra de imediato é a
+assimetria: as barras cinzas, do pior arranjo, são de duas a quase quarenta vezes mais
+longas que as azuis, do melhor. O kNN e a logística são os dois únicos casos em que a barra azul tem
+tamanho visível, e são os mesmos dois modelos que ganham com padronização por mérito
+próprio.
 
 ### Interações
 
