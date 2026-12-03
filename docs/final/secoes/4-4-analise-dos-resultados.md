@@ -2,9 +2,6 @@
 
 > Dona: Ana Raquel · Orçamento: parte das páginas da §4
 >
-> **Estado: esqueleto.** Lacuna marcada com `«falta: … ← arquivo»`. Resta uma, a última, e
-> ela não é desta seção: depende da validação temporal da Pessoa 3, que ainda não rodou.
-> As outras seis estão escritas a partir dos números medidos.
 > Esta seção **não repete tabela**. Ela explica mecanismo, e cita as tabelas das §4.1 e §4.3.
 
 ## O que esta seção responde
@@ -197,12 +194,40 @@ maior do que o fator sozinho explica.
 **O pré-processamento da MLP é herdado de uma grade medida com o kNN.** É suposição
 declarada. A ablação a testa, e a §4.3 reporta se ela se sustentou.
 
-## A conclusão que depende da Pessoa 3
+## O vencedor temporal não é o mesmo
 
-Se o modelo que vence em 10 folds não for o que vence na validação temporal, essa é a
-conclusão mais interessante do trabalho — significa que parte do ranking desta seção é
-artefato de embaralhar anos, e que a escolha de modelo para uso real deveria ser outra. A
-§5 fecha esse ponto com os números da robustez; esta seção deixa a pergunta posta e os dois
-números que a tornam plausível.
+A pergunta estava posta e a validação temporal da §4.2 respondeu: **o vencedor muda**.
+Treinando em 1.522 filmes dos anos iniciais e testando nos 1.068 seguintes, em
+`reports/final/robustez/temporal.csv`, a ordem fica boosting 0,824, MLP 0,816, bagging
+0,815, floresta 0,815, kNN 0,815, logística 0,811, árvore 0,774, naive bayes 0,772. A
+floresta, que tem a maior AUC nos 10 folds, cai para quarta; o boosting, que era segundo
+por AUC média e primeiro por posto médio, assume.
 
-«falta: o vencedor temporal é o mesmo? ← §5, Pessoa 3»
+É a conclusão que esta seção antecipava como a mais interessante, e ela precisa de duas
+qualificações para não ser lida como mais do que é.
+
+**A troca acontece dentro do bloco que o pós-teste já não separava.** A correlação de postos
+entre as duas partições é 0,67, e os seis primeiros ficam em 0,0127 de AUC uns dos outros na
+partição temporal, a mesma estreiteza que os separava por 0,012 nos 10 folds. Quem a §4.1
+declarou indistinguível continua indistinguível, só que embaralhado numa ordem diferente. O
+que o Nemenyi conseguiu separar não se mexeu: a árvore e o naive bayes são os dois últimos
+nas duas partições, com folga de 0,037 para o sexto colocado.
+
+**O otimismo é real e é menor do que o da Entrega 2.** Entre as duas partições cada modelo
+perde de 0,056 a 0,087 de AUC, média de 0,068. A Entrega 2 mediu 0,137 em doze combinações
+de pré-processamento, incluindo um baseline que desabou de 0,827 para 0,588. Os dois
+números não se contradizem: aquele media a queda média de uma grade inteira, com arranjos
+ruins dentro; este mede a queda dos oito modelos, cada um com o pipeline que a execução
+oficial escolheu. Escolher bem o pré-processamento reduz o otimismo pela metade, e não o
+elimina.
+
+Uma discordância entre arquivos, para quem for conferir: a coluna de AUC em 10 folds de
+`temporal.csv` é recalculada na §4.2 e difere de `modelos.csv` na quarta casa, o bastante
+para trocar o bagging e o boosting entre si na ordem. Os valores de 10 folds citados nesta
+seção são sempre os da §4.1; o otimismo é o da §4.2, calculado contra a coluna dela.
+
+A consequência prática é a que a seção previa. Nenhum número desta §4 é estimativa do acerto
+em produção, e a escolha de modelo para prever o próximo ano não se tira do ranking de 10
+folds. Se a decisão tivesse de ser tomada hoje, o boosting e a logística são os candidatos:
+o primeiro por liderar a partição que se parece com o uso real, a segunda por ficar a 0,013
+dele custando 9 vezes menos e entregando coeficientes legíveis.
