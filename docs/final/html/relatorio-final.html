@@ -92,6 +92,25 @@ hr { border: none; border-top: 1px solid var(--linha); margin: 2.4rem 0; }
   main { padding: 2.2rem 16px 4rem; }
   h1 { font-size: 1.6rem; }
 }
+
+:root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+  --fundo: #ffffff; --papel: #ffffff; --texto: #000000; --suave: #000000;
+  --linha: #9a9a9a; --destaque: #000000; --marca: #ffffff; --marca-linha: #9a9a9a;
+  --codigo-fundo: #f2f2f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #ffffff; --papel: #ffffff; --texto: #000000; --suave: #000000;
+    --linha: #9a9a9a; --destaque: #000000; --marca: #ffffff; --marca-linha: #9a9a9a;
+    --codigo-fundo: #f2f2f2;
+  }
+}
+body, h1, h2, h3, figcaption, table, th, td, .nota {
+  font-family: Arial, Helvetica, sans-serif;
+}
+body { font-size: 15px; line-height: 1.55; }
+h1, h2, h3 { color: #000000; }
+code, pre { font-family: "Courier New", monospace; }
 </style>
 </head>
 <body>
