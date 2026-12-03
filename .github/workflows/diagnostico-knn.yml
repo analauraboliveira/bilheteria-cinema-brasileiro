@@ -1,0 +1,19 @@
+name: Diagnostico regressao kNN
+on:
+  push:
+    branches: [feat/p1-protocolo-logistica-naive-bayes]
+    paths: [.github/workflows/diagnostico-knn.yml]
+jobs:
+  comparar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.10"
+      - run: pip install -r requirements.txt scikit-learn==1.9.0 numpy==2.5.2 pandas==3.0.5 imbalanced-learn==0.14.2
+      - run: python -m unittest discover -s tests -p test_p2_modelos.py -v
