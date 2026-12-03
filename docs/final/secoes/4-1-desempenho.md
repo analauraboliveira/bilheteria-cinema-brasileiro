@@ -158,8 +158,10 @@ coeficientes legíveis. Essa comparação está em `reports/final/fig-al-custo.p
 que a discute.
 
 A **estabilidade do ranking** não é testada aqui. O que medimos é desempenho sob uma partição
-aleatória, e a Entrega 2 mediu que o k-fold aleatório é **0,087 otimista** em relação a uma
-partição por ano. Como o alvo é definido pelo P75 do ano anterior, a possibilidade de o
+aleatória, e a validação aleatória é otimista frente a uma partição por ano. A Entrega 2
+mediu esse otimismo sobre doze combinações de pré-processamento e achou **0,137 em média**,
+variando de 0,049 a 0,239 conforme a combinação; o valor de 0,087 que circula nos documentos
+do projeto é da Entrega 1, de outro desenho, e não deve ser usado aqui. Como o alvo é definido pelo P75 do ano anterior, a possibilidade de o
 vencedor aqui não ser o vencedor sob validação temporal é concreta. É a §5 que confronta os
 dois.
 

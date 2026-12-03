@@ -88,7 +88,9 @@ caras não rendem.**
 Quatro, e estão aqui porque são reais, não por formalidade.
 
 **O k-fold aleatório é otimista.** A Entrega 2 mediu a diferença contra uma partição por
-ano: **0,087** de AUC, com o baseline caindo de 0,827 para 0,588. Todo número desta §4 vive
+ano em doze combinações de pré-processamento: **0,137 de AUC em média**, de 0,049 na
+combinação mais robusta a 0,239 no baseline, que caiu de 0,827 para 0,588. O valor de 0,087
+citado em documentos anteriores é da Entrega 1 e mede outra coisa. Todo número desta §4 vive
 dentro desse viés. O ranking é válido como comparação entre modelos sobre o mesmo protocolo;
 não é estimativa do acerto que se obteria prevendo o próximo ano.
 
