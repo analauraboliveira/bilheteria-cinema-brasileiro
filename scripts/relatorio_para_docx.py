@@ -24,10 +24,10 @@ DESTINO = None
 
 FONTE = "Arial"
 CORPO = Pt(9)
-MIUDO = Pt(7.5)
+MIUDO = Pt(7)
 PRETO = RGBColor(0, 0, 0)
 
-LARGURA_COLUNA = Inches(3.2)
+LARGURA_COLUNA = Inches(2.40)
 
 
 def pinta(run, tamanho=CORPO):
@@ -165,13 +165,13 @@ def monta():
                 duas_colunas(nova)
                 primeira_secao_feita = True
             paragrafo(doc, bruto[3:], CORPO, WD_ALIGN_PARAGRAPH.CENTER, None,
-                      10, 4, versalete=True)
+                      7, 3, versalete=True)
             i += 1
             continue
 
         if bruto.startswith("### "):
             paragrafo(doc, bruto[4:], CORPO, WD_ALIGN_PARAGRAPH.LEFT, None,
-                      8, 3, italico=True)
+                      6, 2, italico=True)
             i += 1
             continue
 
@@ -182,10 +182,10 @@ def monta():
             arquivo = (Path(ORIGEM).parent / caminho).resolve()
             p = doc.add_paragraph()
             p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.paragraph_format.space_before = Pt(6)
-            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.space_before = Pt(4)
+            p.paragraph_format.space_after = Pt(1)
             p.add_run().add_picture(str(arquivo), width=LARGURA_COLUNA)
-            paragrafo(doc, legenda, MIUDO, WD_ALIGN_PARAGRAPH.JUSTIFY, None, 0, 8)
+            paragrafo(doc, legenda, MIUDO, WD_ALIGN_PARAGRAPH.JUSTIFY, None, 0, 5)
             i += 1
             continue
 
@@ -199,7 +199,7 @@ def monta():
             celulas = [c for c in celulas if not all(set(x) <= set("-: ") for x in c)]
             if legenda_pendente:
                 paragrafo(doc, legenda_pendente, MIUDO, WD_ALIGN_PARAGRAPH.CENTER,
-                          None, 8, 3)
+                          None, 6, 2)
                 legenda_pendente = None
             colunas = len(celulas[0])
             corpo_tab = MIUDO if colunas <= 5 else Pt(MIUDO.pt - (1 if colunas <= 6 else 1.5))
@@ -212,8 +212,8 @@ def monta():
                 for j, valor in enumerate(fila[:len(celulas[0])]):
                     cl[j].text = ""
                     p = cl[j].paragraphs[0]
-                    p.paragraph_format.space_before = Pt(1)
-                    p.paragraph_format.space_after = Pt(1)
+                    p.paragraph_format.space_before = Pt(0)
+                    p.paragraph_format.space_after = Pt(0)
                     escreve(p, valor, corpo_tab)
                     if k == 0:
                         for r in p.runs:
@@ -221,7 +221,7 @@ def monta():
                     ppr = p._p.get_or_add_pPr()
                     kin = OxmlElement("w:suppressAutoHyphens")
                     ppr.append(kin)
-            paragrafo(doc, "", MIUDO, WD_ALIGN_PARAGRAPH.LEFT, None, 0, 6)
+            paragrafo(doc, "", Pt(4), WD_ALIGN_PARAGRAPH.LEFT, None, 0, 3)
             continue
 
         # paragrafo: junta ate a linha em branco
@@ -249,7 +249,7 @@ def monta():
             p.paragraph_format.left_indent = Inches(0.18)
             continue
 
-        paragrafo(doc, texto, CORPO, WD_ALIGN_PARAGRAPH.JUSTIFY, Inches(0.2), 0, 2)
+        paragrafo(doc, texto, CORPO, WD_ALIGN_PARAGRAPH.JUSTIFY, Inches(0.18), 0, 1)
 
     doc.save(DESTINO)
     print("ok: %s" % DESTINO)
