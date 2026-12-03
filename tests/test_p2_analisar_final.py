@@ -36,6 +36,26 @@ def sintetico(medias, dp=0.01, folds=10, semente=42):
     return pd.DataFrame(linhas)
 
 
+def pareado(medias, dp_fold=0.03, dp_modelo=0.002, folds=10, semente=7):
+    """Folds com um efeito comum, que e o que torna a comparacao pareada.
+
+    O sintetico acima sorteia ruido independente por modelo, e nessa condicao a
+    diferenca entre dois modelos tem desvio maior que o de cada um. A realidade
+    e o contrario: fold dificil e dificil para todos, entao o desvio da
+    diferenca e bem menor que o desvio de cada modelo, e e exatamente ai que a
+    regra antiga declara empate onde um modelo perde sempre.
+    """
+    rng = np.random.default_rng(semente)
+    efeito = rng.normal(0, dp_fold, folds)
+    linhas = []
+    for modelo, media in medias.items():
+        for f in range(folds):
+            linhas.append({"modelo": modelo, "fold": f,
+                           "roc_auc": float(media + efeito[f]
+                                            + rng.normal(0, dp_modelo))})
+    return pd.DataFrame(linhas)
+
+
 class Tabela(unittest.TestCase):
 
     def test_ordena_do_melhor_para_o_pior(self):
@@ -43,14 +63,30 @@ class Tabela(unittest.TestCase):
         self.assertEqual(list(t["modelo"]), ["a", "c", "b"])
         self.assertEqual(list(t["posicao"]), [1, 2, 3])
 
-    def test_o_empate_e_o_mesmo_da_entrega_2(self):
-        """A regra mora em e2.analise; duas implementacoes divergiriam calado."""
+    def test_o_empate_e_o_do_posteste_que_a_secao_imprime(self):
+        """Uma regra so na pagina: a tabela e o Nemenyi logo abaixo dela."""
         folds = sintetico({"a": 0.90, "b": 0.899, "c": 0.70})
         t = af.tabela(folds)
-        melhor = t.iloc[0]
+        p = af.postos(folds)
+        cd = af.diferenca_critica(len(p), 10)
         for _, linha in t.iterrows():
-            self.assertEqual(linha["empata_com_o_melhor"],
-                             bool(analise.empata(linha, melhor, "roc_auc")))
+            distancia = abs(p[linha["modelo"]] - p.iloc[0])
+            self.assertEqual(bool(linha["empata_com_o_melhor"]), distancia <= cd)
+
+    def test_quem_perde_em_todos_os_folds_nao_empata(self):
+        """O defeito que a regra da entrega 2 deixava passar nesta base.
+
+        O caso so prova alguma coisa se a regra antiga tivesse declarado empate,
+        e a primeira asercao existe para garantir que ele continue sendo esse
+        caso se alguem mexer nos numeros.
+        """
+        folds = pareado({"a": 0.88, "b": 0.87, "c": 0.86})
+        r = af.resumo(folds).set_index("modelo")
+        self.assertTrue(bool(analise.empata(r.loc["c"], r.loc["a"], "roc_auc")))
+
+        t = af.tabela(folds).set_index("modelo")
+        self.assertEqual(int(t.loc["c", "derrotas_para_o_melhor"]), 10)
+        self.assertFalse(bool(t.loc["c", "empata_com_o_melhor"]))
 
     def test_quem_fica_longe_nao_empata(self):
         t = af.tabela(sintetico({"a": 0.90, "b": 0.60}, dp=0.002))

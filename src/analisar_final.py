@@ -76,16 +76,56 @@ def resumo(folds, metricas=None):
 # Tabela e empate
 # ---------------------------------------------------------------------------
 
+def empate_pelo_posteste(folds, m=PRINCIPAL, alfa=ALFA):
+    """Quem o Nemenyi nao consegue separar do modelo de melhor posto medio.
+
+    POR QUE NAO A REGRA DA ENTREGA 2
+    La o empate era a diferenca entre medias comparada com o maior desvio entre
+    folds dos dois modelos, e aquilo servia: eram 144 pipelines com o modelo
+    fixo, sem pos-teste nenhum para consultar. Aqui a regra erra, e erra sempre
+    para o mesmo lado, porque joga fora o pareamento. Os oito modelos correm nos
+    mesmos dez folds, entao o que separa dois deles e o desvio da diferenca, nao
+    o desvio de cada um. Medido nesta base: o naive_bayes fica 0,0299 abaixo da
+    floresta, o desvio proprio dele e 0,0306 e a regra antiga declarava empate,
+    enquanto o desvio da diferenca e 0,0159 e a floresta ganha dele nos dez
+    folds. Perder em todos os folds nao e empatar.
+
+    A escolha aqui e deixar o pos-teste decidir em vez de inventar um terceiro
+    criterio. O protocolo ja declara Friedman mais Nemenyi, e e o Nemenyi que a
+    secao 4.1 imprime logo abaixo da tabela. Com duas regras diferentes na mesma
+    pagina, uma delas esta errada e nenhuma leitora sabe qual.
+    """
+    p = postos(folds, m)
+    if len(p) < 2:
+        return {nome: True for nome in p.index}, 0.0
+    cd = diferenca_critica(len(p), matriz(folds, m).shape[0], alfa)
+    melhor = p.index[0]
+    return {nome: bool(abs(p[nome] - p[melhor]) <= cd) for nome in p.index}, cd
+
+
+def derrotas_para_o_melhor(folds, m=PRINCIPAL):
+    """Em quantos folds cada modelo perde para o de maior media.
+
+    E a evidencia pareada em estado bruto, e vale na tabela porque dispensa
+    teste: um modelo que perde nos dez folds nao precisa de valor de p para
+    ninguem acreditar que ele e pior.
+    """
+    tab = matriz(folds, m)
+    melhor = tab.mean().idxmax()
+    return {c: int((tab[melhor] > tab[c]).sum()) for c in tab.columns}
+
+
 def tabela(folds, m=PRINCIPAL):
     """Os modelos do melhor para o pior, com quem empata com o primeiro.
 
-    empata vem de e2.analise, a mesma funcao que leu as 144 combinacoes.
+    O empate vem do pos-teste declarado no protocolo, nao da regra da entrega 2.
+    O motivo esta inteiro em empate_pelo_posteste.
     """
     r = resumo(folds).sort_values(m + "_media", ascending=False).reset_index(drop=True)
-    melhor = r.iloc[0]
     r.insert(0, "posicao", range(1, len(r) + 1))
-    r["empata_com_o_melhor"] = r.apply(
-        lambda linha: bool(analise.empata(linha, melhor, m)), axis=1)
+    empata, _ = empate_pelo_posteste(folds, m)
+    r["empata_com_o_melhor"] = r["modelo"].map(empata).astype(bool)
+    r["derrotas_para_o_melhor"] = r["modelo"].map(derrotas_para_o_melhor(folds, m))
     return r
 
 
