@@ -111,9 +111,23 @@ def _estilo():
     return plt
 
 
+def _virgula(fig):
+    """Virgula decimal nos eixos numericos, como no texto do relatorio.
+
+    So troca o formatador padrao: eixo com rotulo de categoria fica como esta.
+    """
+    from matplotlib import ticker
+    formato = ticker.FuncFormatter(lambda v, _: ("%g" % v).replace(".", ","))
+    for ax in fig.axes:
+        for eixo in (ax.xaxis, ax.yaxis):
+            if type(eixo.get_major_formatter()) is ticker.ScalarFormatter:
+                eixo.set_major_formatter(formato)
+
+
 def _salva(plt, fig, destino, nome):
     destino.mkdir(parents=True, exist_ok=True)
     caminho = destino / ("fig-lf-%s.png" % nome)
+    _virgula(fig)
     fig.tight_layout()
     fig.savefig(caminho, bbox_inches="tight")
     plt.close(fig)

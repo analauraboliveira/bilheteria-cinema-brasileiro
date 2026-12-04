@@ -22,7 +22,8 @@ ajustada na base inteira so para ser lida: e o unico dos oito modelos cuja regra
 cabe numa figura. Os primeiros niveis mostram os cortes que mais separam, e e
 deles que a figura trata; a regra completa vai em texto.
 
-Coeficientes da logistica. Com as colunas padronizadas, o tamanho do
+Coeficientes da logistica, os que a execucao oficial gravou em
+coeficientes_logistica.csv. Com as colunas padronizadas, o tamanho do
 coeficiente diz quanto a chance de sucesso muda por desvio-padrao do atributo,
 mantidos os outros. Somados por atributo, os modulos dos coeficientes viram uma
 segunda ordem de importancia, de outro tipo: a do modelo linear, que nao ve
@@ -33,7 +34,8 @@ Uma ressalva que vale para as tres: atributos correlacionados dividem a
 importancia. Embaralhar filmes_diretor_antes pouco importa se
 experiencia_da_direcao, que diz quase o mesmo, continua intacto.
 
-Le reports/final/folds.csv e reports/final/melhores.json, da execucao oficial.
+Le reports/final/folds.csv, melhores.json e coeficientes_logistica.csv, da
+execucao oficial.
 Grava em reports/final/interpretacao/ e as figuras fig-lf-* em
 reports/figuras/final/.
 """
@@ -57,10 +59,13 @@ from final import oficial  # noqa: E402
 
 SAIDA = RAIZ / "reports" / "final" / "interpretacao"
 FIGURAS = RAIZ / "reports" / "figuras" / "final"
+COEFICIENTES = RAIZ / "reports" / "final" / "coeficientes_logistica.csv"
 REPETICOES = 10
 # niveis da arvore que entram na figura; abaixo disso as caixas ficam ilegiveis
 NIVEIS_DESENHADOS = 3
 NIVEIS_EM_TEXTO = 6
+# pontos com nome na figura logistica contra permutacao, pelos dois eixos
+ROTULADOS = 5
 PREFIXO_INDICADORA = "missingindicator_"
 
 
@@ -135,14 +140,29 @@ def atributo_de(nome):
 # Coeficientes da logistica
 # ---------------------------------------------------------------------------
 
-def coeficientes_por_atributo(pipeline_ajustado, colunas):
-    """Soma dos modulos dos coeficientes de cada atributo original.
+def agregar_coeficientes(tabela, atributos=ATRIBUTOS):
+    """Soma dos modulos dos coeficientes de cada atributo original, por fold.
 
+    Recebe uma linha por fold e coluna, com as colunas fold, coluna e coef.
     Soma porque um atributo que virou varias colunas, as dummies de uma nominal
     ou o valor e a indicadora de um historico, age pelo conjunto delas. O sinal
     so e reportado quando o atributo tem uma coluna so; com varias, ele depende
     da categoria e nao resume nada.
     """
+    tabela = tabela.assign(atributo=tabela["coluna"].map(atributo_de))
+    linhas = []
+    for fold, sub in tabela.groupby("fold"):
+        por_atributo = sub.groupby("atributo").agg(
+            coef_abs=("coef", lambda c: float(np.abs(c).sum())),
+            colunas=("coef", "size"),
+            coef=("coef", lambda c: float(c.iloc[0]) if len(c) == 1 else np.nan))
+        por_atributo = por_atributo.reindex(pd.Index(list(atributos), name="atributo"))
+        linhas.append(por_atributo.reset_index().assign(fold=fold))
+    return pd.concat(linhas, ignore_index=True)
+
+
+def coeficientes_por_atributo(pipeline_ajustado, colunas):
+    """Os coeficientes de uma logistica ja ajustada, somados por atributo."""
     modelo = pipeline_ajustado.steps[-1][1]
     if not hasattr(modelo, "coef_"):
         raise ValueError("o ultimo passo nao tem coeficientes")
@@ -150,22 +170,21 @@ def coeficientes_por_atributo(pipeline_ajustado, colunas):
     coef = np.ravel(modelo.coef_)
     if len(coef) != len(nomes):
         raise ValueError("%d coeficientes para %d colunas" % (len(coef), len(nomes)))
-    tabela = pd.DataFrame({"coluna": nomes, "coef": coef})
-    tabela["atributo"] = tabela["coluna"].map(atributo_de)
-    por_atributo = tabela.groupby("atributo").agg(
-        coef_abs=("coef", lambda c: float(np.abs(c).sum())),
-        colunas=("coef", "size"),
-        coef=("coef", lambda c: float(c.iloc[0]) if len(c) == 1 else np.nan))
-    return por_atributo.reindex(pd.Index(list(colunas), name="atributo")).reset_index()
+    tabela = pd.DataFrame({"fold": 0, "coluna": nomes, "coef": coef})
+    return agregar_coeficientes(tabela, colunas).drop(columns="fold")
 
 
-def coeficientes(pipeline, X, y, pares):
-    """Os coeficientes por atributo da logistica ajustada em cada fold externo."""
-    linhas = []
-    for f, (treino, _) in enumerate(pares):
-        modelo = clone(pipeline).fit(X.iloc[treino], y.iloc[treino])
-        linhas.append(coeficientes_por_atributo(modelo, X.columns).assign(fold=f))
-    return pd.concat(linhas, ignore_index=True)
+def coeficientes_oficiais(caminho=COEFICIENTES):
+    """Os coeficientes que a execucao oficial gravou, somados por atributo.
+
+    Sao os da logistica escolhida pela busca aninhada em cada fold externo, e
+    nao de um reajuste com o hiperparametro consolidado: a comparacao usa o
+    mesmo modelo que a tabela de resultados avaliou.
+    """
+    bruto = pd.read_csv(oficial.exigir(caminho))
+    bruto = bruto[bruto["modelo"] == "logistica"]
+    tabela = bruto.rename(columns={"atributo": "coluna", "coeficiente": "coef"})
+    return agregar_coeficientes(tabela[["fold", "coluna", "coef"]])
 
 
 def comparar(importancia, coef):
@@ -218,9 +237,23 @@ def _estilo():
     return plt
 
 
+def _virgula(fig):
+    """Virgula decimal nos eixos numericos, como no texto do relatorio.
+
+    So troca o formatador padrao: eixo com rotulo de categoria fica como esta.
+    """
+    from matplotlib import ticker
+    formato = ticker.FuncFormatter(lambda v, _: ("%g" % v).replace(".", ","))
+    for ax in fig.axes:
+        for eixo in (ax.xaxis, ax.yaxis):
+            if type(eixo.get_major_formatter()) is ticker.ScalarFormatter:
+                eixo.set_major_formatter(formato)
+
+
 def _salva(plt, fig, destino, nome):
     destino.mkdir(parents=True, exist_ok=True)
     caminho = destino / ("fig-lf-%s.png" % nome)
+    _virgula(fig)
     fig.tight_layout()
     fig.savefig(caminho, bbox_inches="tight")
     plt.close(fig)
@@ -241,7 +274,8 @@ def figura_importancia(importancia, destino=FIGURAS):
     ax.set_yticks(range(len(ordem)), ordem)
     for i in range(tabela.shape[0]):
         for j in range(tabela.shape[1]):
-            ax.text(j, i, "%.3f" % tabela.iat[i, j], ha="center", va="center", fontsize=7)
+            ax.text(j, i, ("%.3f" % tabela.iat[i, j]).replace(".", ","),
+                    ha="center", va="center", fontsize=7)
     ax.grid(False)
     fig.colorbar(im, ax=ax, shrink=.7, label="queda média de AUC ao embaralhar")
     ax.set_title("Importância por permutação nos folds externos", loc="left",
@@ -256,7 +290,9 @@ def figura_logistica(importancia, coef, destino=FIGURAS):
     media = importancia.groupby("atributo")["media"].mean().reindex(ref.index)
     fig, ax = plt.subplots(figsize=(6.5, 5))
     ax.scatter(ref, media, color=COR, zorder=3)
-    for atributo in ref.index:
+    # no canto de baixo os pontos se amontoam; o nome vai so nos que se destacam
+    destaque = set(media.nlargest(ROTULADOS).index) | set(ref.nlargest(ROTULADOS).index)
+    for atributo in sorted(destaque):
         ax.annotate(atributo, (ref[atributo], media[atributo]), xytext=(4, 2),
                     textcoords="offset points", fontsize=7, color=CINZA)
     ax.axhline(0, color=COR2, lw=.8)
@@ -267,14 +303,30 @@ def figura_logistica(importancia, coef, destino=FIGURAS):
     return _salva(plt, fig, destino, "logistica-vs-permutacao")
 
 
+def traduzir_no(texto):
+    """O texto de um no do plot_tree em portugues e com virgula decimal.
+
+    O ponto-e-virgula separa as duas proporcoes, que com virgula decimal ficariam
+    ambiguas; o "(...)" dos ramos cortados fica como esta.
+    """
+    if texto.strip() == "(...)":
+        return texto
+    for de, para in (("samples", "filmes"), ("value", "proporção"), ("class", "classe"),
+                     (", ", "; "), (".", ","), ("True", "sim"), ("False", "não")):
+        texto = texto.replace(de, para)
+    return texto
+
+
 def figura_arvore(modelo, nomes, destino=FIGURAS, niveis=NIVEIS_DESENHADOS):
     """Os primeiros niveis da arvore ajustada na base inteira."""
     from sklearn.tree import plot_tree
     plt = _estilo()
     fig, ax = plt.subplots(figsize=(19, 7.5))
-    plot_tree(modelo.steps[-1][1], max_depth=niveis, feature_names=nomes,
-              class_names=["fracasso", "sucesso"], filled=True, impurity=False,
-              proportion=True, rounded=True, precision=2, fontsize=8, ax=ax)
+    caixas = plot_tree(modelo.steps[-1][1], max_depth=niveis, feature_names=nomes,
+                       class_names=["fracasso", "sucesso"], filled=True, impurity=False,
+                       proportion=True, rounded=True, precision=2, fontsize=8, ax=ax)
+    for caixa in caixas:
+        caixa.set_text(traduzir_no(caixa.get_text()))
     ax.set_title("Árvore de decisão com o hiperparâmetro escolhido, primeiros %d níveis"
                  % niveis, loc="left", fontweight="bold")
     return _salva(plt, fig, destino, "arvore")
@@ -314,8 +366,8 @@ def main():
     if not args.sem_figuras:
         caminhos.append(figura_importancia(importancia))
 
-    if "logistica" in pipelines:
-        coef = coeficientes(pipelines["logistica"], X, y, pares)
+    if COEFICIENTES.exists():
+        coef = coeficientes_oficiais()
         coef.to_csv(SAIDA / "logistica_coeficientes_por_fold.csv", index=False)
         coef.groupby("atributo")[["coef_abs", "coef"]].agg(["mean", "std"]).to_csv(
             SAIDA / "logistica_coeficientes.csv")
@@ -323,7 +375,7 @@ def main():
         if not args.sem_figuras:
             caminhos.append(figura_logistica(importancia, coef))
     else:
-        print("sem logistica em melhores.json: a comparacao com os coeficientes fica de fora")
+        print("sem coeficientes_logistica.csv: a comparacao com os coeficientes fica de fora")
 
     if "arvore" in pipelines:
         modelo, nomes = arvore_na_base_inteira(pipelines["arvore"], X, y)

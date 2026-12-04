@@ -42,6 +42,10 @@ METRICAS = [PRINCIPAL, "average_precision", "f1", "recall", "precision", "accura
 ALFA = 0.05
 
 ENTRADA = base.RAIZ / "reports" / "final"
+# A ablacao grava em uma subpasta da entrada, e a figura sai para a pasta de
+# figuras do projeto, que e a convencao da E2 e a que as secoes citam.
+SUBPASTA_ABLACAO = "analise"
+FIGURAS = base.RAIZ / "reports" / "figuras" / "final"
 PREFIXO = "fig-al-"
 
 
@@ -76,16 +80,56 @@ def resumo(folds, metricas=None):
 # Tabela e empate
 # ---------------------------------------------------------------------------
 
+def empate_pelo_posteste(folds, m=PRINCIPAL, alfa=ALFA):
+    """Quem o Nemenyi nao consegue separar do modelo de melhor posto medio.
+
+    POR QUE NAO A REGRA DA ENTREGA 2
+    La o empate era a diferenca entre medias comparada com o maior desvio entre
+    folds dos dois modelos, e aquilo servia: eram 144 pipelines com o modelo
+    fixo, sem pos-teste nenhum para consultar. Aqui a regra erra, e erra sempre
+    para o mesmo lado, porque joga fora o pareamento. Os oito modelos correm nos
+    mesmos dez folds, entao o que separa dois deles e o desvio da diferenca, nao
+    o desvio de cada um. Medido nesta base: o naive_bayes fica 0,0299 abaixo da
+    floresta, o desvio proprio dele e 0,0306 e a regra antiga declarava empate,
+    enquanto o desvio da diferenca e 0,0159 e a floresta ganha dele nos dez
+    folds. Perder em todos os folds nao e empatar.
+
+    A escolha aqui e deixar o pos-teste decidir em vez de inventar um terceiro
+    criterio. O protocolo ja declara Friedman mais Nemenyi, e e o Nemenyi que a
+    secao 4.1 imprime logo abaixo da tabela. Com duas regras diferentes na mesma
+    pagina, uma delas esta errada e nenhuma leitora sabe qual.
+    """
+    p = postos(folds, m)
+    if len(p) < 2:
+        return {nome: True for nome in p.index}, 0.0
+    cd = diferenca_critica(len(p), matriz(folds, m).shape[0], alfa)
+    melhor = p.index[0]
+    return {nome: bool(abs(p[nome] - p[melhor]) <= cd) for nome in p.index}, cd
+
+
+def derrotas_para_o_melhor(folds, m=PRINCIPAL):
+    """Em quantos folds cada modelo perde para o de maior media.
+
+    E a evidencia pareada em estado bruto, e vale na tabela porque dispensa
+    teste: um modelo que perde nos dez folds nao precisa de valor de p para
+    ninguem acreditar que ele e pior.
+    """
+    tab = matriz(folds, m)
+    melhor = tab.mean().idxmax()
+    return {c: int((tab[melhor] > tab[c]).sum()) for c in tab.columns}
+
+
 def tabela(folds, m=PRINCIPAL):
     """Os modelos do melhor para o pior, com quem empata com o primeiro.
 
-    empata vem de e2.analise, a mesma funcao que leu as 144 combinacoes.
+    O empate vem do pos-teste declarado no protocolo, nao da regra da entrega 2.
+    O motivo esta inteiro em empate_pelo_posteste.
     """
     r = resumo(folds).sort_values(m + "_media", ascending=False).reset_index(drop=True)
-    melhor = r.iloc[0]
     r.insert(0, "posicao", range(1, len(r) + 1))
-    r["empata_com_o_melhor"] = r.apply(
-        lambda linha: bool(analise.empata(linha, melhor, m)), axis=1)
+    empata, _ = empate_pelo_posteste(folds, m)
+    r["empata_com_o_melhor"] = r["modelo"].map(empata).astype(bool)
+    r["derrotas_para_o_melhor"] = r["modelo"].map(derrotas_para_o_melhor(folds, m))
     return r
 
 
@@ -179,7 +223,7 @@ def grupos_indistintos(folds, m=PRINCIPAL, alfa=ALFA):
 # Figuras
 # ---------------------------------------------------------------------------
 
-def figuras(folds, destino, ablacao=None, m=PRINCIPAL):
+def figuras(folds, destino=FIGURAS, ablacao=None, m=PRINCIPAL):
     """As figuras fig-al-* do projeto final. Devolve os caminhos gravados."""
     import matplotlib
     matplotlib.use("Agg")
@@ -228,21 +272,25 @@ def figuras(folds, destino, ablacao=None, m=PRINCIPAL):
     ax.invert_xaxis()
     grava(fig, "diferenca-critica")
 
-    # 3. a sensibilidade ao pre-processamento, modelo por eixo
+    # 3. a sensibilidade ao pre-processamento: de quanto cada modelo cai e sobe
+    # Uma linha por modelo, nao um mapa de calor por eixo: a ablacao resume cada
+    # modelo em uma amplitude so, e a assimetria entre o pior e o melhor arranjo
+    # e justamente a leitura que a secao 4.3 faz.
     if ablacao is not None and not ablacao.empty:
-        tab = ablacao.pivot(index="modelo", columns="eixo", values="amplitude")
-        tab = tab.loc[tab.sum(axis=1).sort_values(ascending=False).index]
-        fig, ax = plt.subplots(figsize=(1.3 * tab.shape[1] + 2.6, 0.45 * len(tab) + 1.6))
-        im = ax.imshow(tab.values, cmap="BuPu", aspect="auto")
-        ax.set_xticks(range(tab.shape[1]), tab.columns)
-        ax.set_yticks(range(len(tab)), tab.index)
-        for i in range(len(tab)):
-            for j in range(tab.shape[1]):
-                v = tab.values[i, j]
-                ax.text(j, i, "%.3f" % v, ha="center", va="center", fontsize=8,
-                        color="white" if v > np.nanmax(tab.values) * 0.6 else "#1a202c")
-        ax.grid(False)
-        fig.colorbar(im, ax=ax, label="amplitude em %s" % m.upper())
+        tab = ablacao.sort_values("amplitude")
+        y = list(range(len(tab)))
+        fig, ax = plt.subplots(figsize=(7.2, 0.45 * len(tab) + 1.6))
+        ax.barh(y, tab["pior"], color=analise.CINZA, label="pior arranjo")
+        ax.barh(y, tab["melhor"], color=analise.COR, label="melhor arranjo")
+        ax.set_yticks(y, list(tab["modelo"]))
+        ax.axvline(0, color="#1a202c", linewidth=1)
+        for i, linha in enumerate(tab.itertuples()):
+            ax.annotate("%.3f" % linha.amplitude, (linha.melhor, i),
+                        xytext=(5, 0), textcoords="offset points",
+                        va="center", fontsize=8)
+        ax.set_xlabel("%s da celula menos a da referencia  |  o numero e a amplitude"
+                      % m.upper())
+        ax.legend(loc="lower left", frameon=False, fontsize=8)
         ax.set_title("Quanto cada modelo se move quando o pre-processamento muda")
         grava(fig, "sensibilidade")
 
@@ -270,6 +318,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--entrada", default=str(ENTRADA))
     p.add_argument("--metrica", default=PRINCIPAL)
+    p.add_argument("--figuras", default=str(FIGURAS))
     p.add_argument("--sem-figuras", action="store_true")
     args = p.parse_args()
 
@@ -310,11 +359,13 @@ def main():
             print("  %s" % " = ".join(bloco))
 
     ablacao = None
-    caminho = pasta / "ablacao_sensibilidade.csv"
-    if caminho.exists():
-        ablacao = pd.read_csv(caminho)
-        print("\n== SENSIBILIDADE AO PRE-PROCESSAMENTO ==")
-        print(ablacao.to_string(index=False))
+    for caminho in (pasta / SUBPASTA_ABLACAO / "ablacao_sensibilidade.csv",
+                    pasta / "ablacao_sensibilidade.csv"):
+        if caminho.exists():
+            ablacao = pd.read_csv(caminho)
+            print("\n== SENSIBILIDADE AO PRE-PROCESSAMENTO ==")
+            print(ablacao.to_string(index=False))
+            break
 
     pasta.mkdir(parents=True, exist_ok=True)
     tabela(folds, m).to_csv(pasta / "modelos.csv", index=False)
@@ -323,7 +374,7 @@ def main():
     pd.DataFrame([f]).to_csv(pasta / "friedman.csv", index=False)
 
     if not args.sem_figuras:
-        for c in figuras(folds, pasta, ablacao, m):
+        for c in figuras(folds, Path(args.figuras), ablacao, m):
             print("figura: %s" % c)
 
 

@@ -1,0 +1,21 @@
+{
+  "python": "3.12.16",
+  "sistema": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.9.1",
+  "imbalanced-learn": "0.14.2",
+  "semente": 42,
+  "alvo": "P75 do público do ano anterior",
+  "externos": 10,
+  "internos": 5,
+  "metrica_busca": "roc_auc",
+  "ordem_pipeline": [
+    "ausentes",
+    "encoding",
+    "normalizacao",
+    "reducao",
+    "balanceamento",
+    "modelo"
+  ]
+}

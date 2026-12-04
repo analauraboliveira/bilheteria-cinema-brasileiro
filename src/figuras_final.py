@@ -136,13 +136,32 @@ def _estilo():
     return plt
 
 
+def _virgula(fig):
+    """Virgula decimal nos eixos numericos, como no texto do relatorio.
+
+    So troca o formatador padrao: eixo com rotulo de categoria fica como esta.
+    """
+    from matplotlib import ticker
+    formato = ticker.FuncFormatter(lambda v, _: ("%g" % v).replace(".", ","))
+    for ax in fig.axes:
+        for eixo in (ax.xaxis, ax.yaxis):
+            if type(eixo.get_major_formatter()) is ticker.ScalarFormatter:
+                eixo.set_major_formatter(formato)
+
+
 def _salva(plt, fig, destino, nome):
     destino.mkdir(parents=True, exist_ok=True)
     caminho = destino / ("fig-lf-%s.png" % nome)
+    _virgula(fig)
     fig.tight_layout()
     fig.savefig(caminho, bbox_inches="tight")
     plt.close(fig)
     return caminho
+
+
+def _num(valor, casas=3):
+    """Numero com virgula decimal, como no texto do relatorio."""
+    return ("%.*f" % (casas, valor)).replace(".", ",")
 
 
 def _ordem(aucs):
@@ -173,8 +192,8 @@ def figuras(media, aucs, matrizes, destino=FIGURAS):
     for i, modelo in enumerate(ordem):
         sub = media[media["modelo"] == modelo]
         ax.plot(sub["fpr"], sub["tpr_media"], color=cores(i % 10), lw=1.5,
-                label="%s  %.3f ± %.3f" % (modelo, resumo_auc.loc[modelo, "media"],
-                                           resumo_auc.loc[modelo, "dp"]))
+                label="%s  %s ± %s" % (modelo, _num(resumo_auc.loc[modelo, "media"]),
+                                       _num(resumo_auc.loc[modelo, "dp"])))
     ax.plot([0, 1], [0, 1], ls="--", color=CINZA, lw=1, label="acaso  0,500")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1.01)
@@ -193,7 +212,7 @@ def figuras(media, aucs, matrizes, destino=FIGURAS):
         ax.fill_between(sub["fpr"], baixo, alto, color=cores(i % 10), alpha=.2, lw=0)
         ax.plot(sub["fpr"], sub["tpr_media"], color=cores(i % 10), lw=1.5)
         ax.plot([0, 1], [0, 1], ls="--", color=CINZA, lw=.8)
-        ax.set_title("%s, AUC %.3f" % (modelo, resumo_auc.loc[modelo, "media"]),
+        ax.set_title("%s, AUC %s" % (modelo, _num(resumo_auc.loc[modelo, "media"])),
                      loc="left", fontsize=9)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1.01)
