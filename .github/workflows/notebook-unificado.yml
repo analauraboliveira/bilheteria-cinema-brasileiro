@@ -2,7 +2,9 @@ name: Validar notebook final unificado
 on:
   push:
     branches: [notebook-final-exclusivo]
-    paths: ['notebooks/Projeto_Final_Grupo_11_Cinema.ipynb', '.github/workflows/notebook-unificado.yml']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
