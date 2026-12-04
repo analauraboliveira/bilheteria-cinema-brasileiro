@@ -1,10 +1,10 @@
 name: Validar notebook final unificado
 on:
   push:
-    branches: [feat/notebook-final-unificado]
-    paths: ['notebooks/Projeto_Final_Grupo_11_Cinema.ipynb', '.github/workflows/notebook-unificado.yml']
+    branches: [revisao-notebook-final]
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   notebook:
     runs-on: ubuntu-latest
@@ -14,11 +14,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt nbconvert ipykernel matplotlib
-      - run: jupyter nbconvert --to notebook --execute --inplace notebooks/Projeto_Final_Grupo_11_Cinema.ipynb
-      - run: |
-          python -c "import nbformat; n=nbformat.read('notebooks/Projeto_Final_Grupo_11_Cinema.ipynb',4); assert all(c.execution_count is not None and not any(o.output_type=='error' for o in c.outputs) for c in n.cells if c.cell_type=='code')"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notebooks/Projeto_Final_Grupo_11_Cinema.ipynb
-          git commit -m "docs: registra execução do notebook final"
-          git push
+      - run: jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/Projeto_Final_Grupo_11_Cinema.ipynb
+      - run: python -c "import nbformat; n=nbformat.read('notebooks/Projeto_Final_Grupo_11_Cinema.ipynb',4); assert all(c.execution_count is not None and not any(o.output_type=='error' for o in c.outputs) for c in n.cells if c.cell_type=='code')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notebook-validado
+          path: notebooks/Projeto_Final_Grupo_11_Cinema.ipynb
