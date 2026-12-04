@@ -1,0 +1,30 @@
+name: Reexecutar notebook final
+on:
+  push:
+    branches: [revisao-notebook-final]
+    paths: ['.github/workflows/reexecutar-notebook-temporario.yml']
+permissions:
+  contents: read
+jobs:
+  notebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt nbconvert ipykernel matplotlib
+      - run: jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 --inplace notebooks/Projeto_Final_Grupo_11_Cinema.ipynb
+      - run: |
+          python - <<'PY'
+          import nbformat
+          n = nbformat.read('notebooks/Projeto_Final_Grupo_11_Cinema.ipynb', 4)
+          cells = [c for c in n.cells if c.cell_type == 'code']
+          assert all(c.execution_count is not None and not any(o.output_type == 'error' for o in c.outputs) for c in cells)
+          print(f'{len(cells)} células executadas sem erros')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notebook-final-executado
+          path: notebooks/Projeto_Final_Grupo_11_Cinema.ipynb
